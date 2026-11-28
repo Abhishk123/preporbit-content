@@ -1,0 +1,178 @@
+{
+  "id": "js_coding_quiz",
+  "title": "JavaScript Mock Test",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-28T16:11:40.046Z",
+  "questions": [
+    {
+      "id": "js_001",
+      "topic": "Closures",
+      "states": [
+        "All"
+      ],
+      "question": "What does a JavaScript closure allow an inner function to access?",
+      "options": [
+        "Only global variables",
+        "Its own scope, outer function variables, and global scope even after the outer function returns",
+        "Only variables declared with var",
+        "Only private class fields"
+      ],
+      "correctIndex": 1,
+      "explanation": "A closure bundles a function together with references to its surrounding lexical environment.",
+      "hash": "js001hash001"
+    },
+    {
+      "id": "js_002",
+      "topic": "Async JS",
+      "states": [
+        "All"
+      ],
+      "question": "Which queue executes Promise .then() callbacks before setTimeout(..., 0)?",
+      "options": [
+        "Macrotask (Callback) queue",
+        "Microtask queue",
+        "Render queue",
+        "Call stack"
+      ],
+      "correctIndex": 1,
+      "explanation": "Promise callbacks run in the Microtask queue, which is drained completely before the next Macrotask (like setTimeout).",
+      "hash": "js002hash002"
+    },
+    {
+      "id": "js_003",
+      "topic": "Arrays",
+      "states": [
+        "All"
+      ],
+      "question": "Which Array method returns a new array without mutating the original array?",
+      "options": [
+        "splice()",
+        "sort()",
+        "map()",
+        "reverse()"
+      ],
+      "correctIndex": 2,
+      "explanation": "Array.prototype.map() creates and returns a new array, whereas splice, sort, and reverse mutate in place.",
+      "hash": "js003hash003"
+    },
+    {
+      "id": "js_004",
+      "topic": "Types",
+      "states": [
+        "All"
+      ],
+      "question": "What is the result of typeof null in JavaScript?",
+      "options": [
+        "\"null\"",
+        "\"undefined\"",
+        "\"object\"",
+        "\"boolean\""
+      ],
+      "correctIndex": 2,
+      "explanation": "Due to a historical quirk in JS, typeof null returns \"object\". Always check val === null explicitly.",
+      "hash": "js004hash004"
+    },
+    {
+      "id": "js_005",
+      "topic": "ES6+",
+      "states": [
+        "All"
+      ],
+      "question": "What does the nullish coalescing operator (??) check for?",
+      "options": [
+        "Any falsy value (0, '', false, null, undefined)",
+        "Only null or undefined",
+        "Only NaN",
+        "Only empty arrays"
+      ],
+      "correctIndex": 1,
+      "explanation": "a ?? b returns b only when a is null or undefined, preserving valid falsy values like 0 or ''.",
+      "hash": "js005hash005"
+    },
+    {
+      "id": "js_001",
+      "topic": "Closures",
+      "states": [
+        "All"
+      ],
+      "question": "What does a JavaScript closure allow an inner function to access?",
+      "options": [
+        "Only global variables",
+        "Its own scope, outer function variables, and global scope even after the outer function returns",
+        "Only variables declared with var",
+        "Only private class fields"
+      ],
+      "correctIndex": 1,
+      "explanation": "A closure bundles a function together with references to its surrounding lexical environment.",
+      "hash": "770963db6952"
+    },
+    {
+      "id": "js_002",
+      "topic": "Async JS",
+      "states": [
+        "All"
+      ],
+      "question": "Which queue executes Promise .then() callbacks before setTimeout(..., 0)?",
+      "options": [
+        "Macrotask (Callback) queue",
+        "Microtask queue",
+        "Render queue",
+        "Call stack"
+      ],
+      "correctIndex": 1,
+      "explanation": "Promise callbacks run in the Microtask queue, which is drained completely before the next Macrotask (like setTimeout).",
+      "hash": "d5cb61b3627c"
+    },
+    {
+      "id": "js_003",
+      "topic": "Arrays",
+      "states": [
+        "All"
+      ],
+      "question": "Which Array method returns a new array without mutating the original array?",
+      "options": [
+        "splice()",
+        "sort()",
+        "map()",
+        "reverse()"
+      ],
+      "correctIndex": 2,
+      "explanation": "Array.prototype.map() creates and returns a new array, whereas splice, sort, and reverse mutate in place.",
+      "hash": "1c5763dd9f94"
+    },
+    {
+      "id": "js_004",
+      "topic": "Types",
+      "states": [
+        "All"
+      ],
+      "question": "What is the result of typeof null in JavaScript?",
+      "options": [
+        "\"null\"",
+        "\"undefined\"",
+        "\"object\"",
+        "\"boolean\""
+      ],
+      "correctIndex": 2,
+      "explanation": "Due to a historical quirk in JS, typeof null returns \"object\". Always check val === null explicitly.",
+      "hash": "ce3da2febd40"
+    },
+    {
+      "id": "js_005",
+      "topic": "ES6+",
+      "states": [
+        "All"
+      ],
+      "question": "What does the nullish coalescing operator (??) check for?",
+      "options": [
+        "Any falsy value (0, '', false, null, undefined)",
+        "Only null or undefined",
+        "Only NaN",
+        "Only empty arrays"
+      ],
+      "correctIndex": 1,
+      "explanation": "a ?? b returns b only when a is null or undefined, preserving valid falsy values like 0 or ''.",
+      "hash": "fcf424f0861b"
+    }
+  ]
+}

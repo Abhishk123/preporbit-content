@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T00:00:00Z",
+  "modules": [
+    {
+      "id": "learn_rto",
+      "title": "Road Rules",
+      "subtitle": "Traffic signs, MV Act rules, documents & exam instructions",
+      "category": "Driving & RTO",
+      "icon": "traffic",
+      "isBundled": true,
+      "assetPath": "assets/packs/learn_rto.json",
+      "status": "active"
+    },
+    {
+      "id": "learn_js_guide",
+      "title": "JavaScript Complete Guide",
+      "subtitle": "Closures, Async/Await, Array methods & copyable code examples",
+      "category": "Programming & Coding",
+      "icon": "code",
+      "isBundled": false,
+      "assetPath": "assets/packs/learn_js_guide.json",
+      "status": "active"
+    },
+    {
+      "id": "learn_java",
+      "title": "Java Concepts",
+      "subtitle": "OOP, Collections & Streams (OTA)",
+      "category": "Programming & Coding",
+      "icon": "code",
+      "isBundled": false,
+      "assetPath": "assets/packs/learn_java.json",
+      "status": "coming_soon"
+    }
+  ]
+}

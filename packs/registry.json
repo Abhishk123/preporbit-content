@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "updatedAt": "2026-11-28T16:11:40.052Z",
+  "categories": [
+    {
+      "id": "driving_rto",
+      "title": "RTO Driving Tests",
+      "subtitle": "State-specific LLR, DL & traffic regulation mock tests",
+      "icon": "directions_car",
+      "requiresState": true,
+      "status": "active"
+    },
+    {
+      "id": "programming",
+      "title": "Programming & Coding",
+      "subtitle": "JavaScript, Java & coding interview mock tests",
+      "icon": "code",
+      "requiresState": false,
+      "status": "active"
+    }
+  ],
+  "packs": [
+    {
+      "id": "llr_rto_in",
+      "categoryId": "driving_rto",
+      "title": "LLR Mock Test",
+      "subtitle": "Learner's License: traffic signs, road rules & signals",
+      "category": "Driving & RTO",
+      "questionCount": 26,
+      "mockExamQuestionCount": 15,
+      "secondsPerQuestion": 30,
+      "passPercentage": 60,
+      "assetPath": "assets/packs/llr_rto_in.json",
+      "status": "active"
+    },
+    {
+      "id": "dl_rto_in",
+      "categoryId": "driving_rto",
+      "title": "DL Theory Test",
+      "subtitle": "Permanent license, defensive driving & highway rules",
+      "category": "Driving & RTO",
+      "questionCount": 0,
+      "mockExamQuestionCount": 20,
+      "secondsPerQuestion": 30,
+      "passPercentage": 70,
+      "assetPath": "assets/packs/dl_rto_in.json",
+      "status": "coming_soon"
+    },
+    {
+      "id": "js_coding_quiz",
+      "categoryId": "programming",
+      "title": "JavaScript Mock Test",
+      "subtitle": "Closures, async/await, ES6+ & output prediction",
+      "category": "Programming & Coding",
+      "questionCount": 10,
+      "mockExamQuestionCount": 5,
+      "secondsPerQuestion": 45,
+      "passPercentage": 60,
+      "assetPath": "assets/packs/js_coding_quiz.json",
+      "status": "active"
+    },
+    {
+      "id": "java_quiz",
+      "categoryId": "programming",
+      "title": "Java Core Test",
+      "subtitle": "OOP, Collections, Streams & concurrency",
+      "category": "Programming & Coding",
+      "questionCount": 0,
+      "mockExamQuestionCount": 15,
+      "secondsPerQuestion": 45,
+      "passPercentage": 60,
+      "assetPath": "assets/packs/java_quiz.json",
+      "status": "coming_soon"
+    }
+  ]
+}

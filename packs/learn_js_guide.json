@@ -1,0 +1,49 @@
+{
+  "id": "learn_js_guide",
+  "title": "JavaScript Complete Guide",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-28T00:00:00Z",
+  "lessons": [
+    {
+      "id": "js_lesson_001",
+      "section": "Core Concepts",
+      "title": "Closures & Lexical Scope",
+      "summary": "A closure is created when an inner function remembers variables from its outer function even after the outer function has finished executing.",
+      "bullets": [
+        "Useful for data privacy and factory functions",
+        "Each call to the outer function creates a fresh lexical scope",
+        "Avoid accidental memory leaks by not retaining huge objects unnecessarily"
+      ],
+      "code": "function createCounter() {\n  let count = 0;\n  return {\n    increment: () => ++count,\n    value: () => count,\n  };\n}\n\nconst counter = createCounter();\nconsole.log(counter.increment()); // 1\nconsole.log(counter.increment()); // 2",
+      "codeLanguage": "javascript",
+      "hash": "jslesson001"
+    },
+    {
+      "id": "js_lesson_002",
+      "section": "Async JavaScript",
+      "title": "Async / Await with Error Handling",
+      "summary": "async/await provides clean, readable syntax over Promises. Always wrap awaited network calls in try/catch blocks.",
+      "bullets": [
+        "An async function always returns a Promise",
+        "Use Promise.all() to run independent requests in parallel",
+        "Check response.ok before calling response.json()"
+      ],
+      "code": "async function fetchUser(userId) {\n  try {\n    const res = await fetch(`https://api.example.com/users/${userId}`);\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    const data = await res.json();\n    return data;\n  } catch (err) {\n    console.error('Failed to load user:', err.message);\n    return null;\n  }\n}",
+      "codeLanguage": "javascript",
+      "hash": "jslesson002"
+    },
+    {
+      "id": "js_lesson_003",
+      "section": "Coding Examples",
+      "title": "Debounce Utility Function",
+      "summary": "Debouncing delays a function call until a pause in rapid events (like search input typing), preventing excessive API requests.",
+      "bullets": [
+        "Clears the previous timer on every new call",
+        "Ideal for search boxes and window resize handlers"
+      ],
+      "code": "function debounce(fn, delayMs = 300) {\n  let timerId;\n  return (...args) => {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn(...args), delayMs);\n  };\n}\n\nconst onSearch = debounce((q) => console.log('Searching:', q), 400);\nonSearch('flutter');",
+      "codeLanguage": "javascript",
+      "hash": "jslesson003"
+    }
+  ]
+}

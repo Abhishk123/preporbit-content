@@ -1,0 +1,60 @@
+name: Update PrepOrbit Content Packs
+
+on:
+  schedule:
+    - cron: '0 3 * * 1' # Every Monday 03:00 UTC
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'Content type (exam or learn)'
+        required: true
+        default: 'learn'
+        type: choice
+        options:
+          - learn
+          - exam
+      id:
+        description: 'Pack/Module ID (e.g. learn_js_guide, js_coding_quiz, llr_rto_in)'
+        required: true
+        default: 'learn_js_guide'
+      url:
+        description: 'Optional webpage URL to scrape'
+        required: false
+        default: ''
+      topic:
+        description: 'Optional topic prompt if no URL is provided'
+        required: false
+        default: 'JavaScript closures, promises, and array methods'
+
+jobs:
+  scrape-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Scraper & Gemini Extractor
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ -n "${{ github.event.inputs.url }}" ]; then
+              node scripts/scrape_and_generate.mjs --kind "${{ github.event.inputs.kind }}" --id "${{ github.event.inputs.id }}" --url "${{ github.event.inputs.url }}" --gemini
+            else
+              node scripts/scrape_and_generate.mjs --kind "${{ github.event.inputs.kind }}" --id "${{ github.event.inputs.id }}" --topic "${{ github.event.inputs.topic }}" --gemini
+            fi
+          else
+            node scripts/scrape_and_generate.mjs --kind learn --id learn_js_guide --topic "JavaScript ES6+ features and coding examples" --gemini
+          fi
+
+      - name: Commit Updated Packs
+        run: |
+          git config user.name "PrepOrbit Content Bot"
+          git config user.email "bot@jsnsworks.site"
+          git add packs/
+          git diff --staged --quiet || git commit -m "chore: update OTA content packs"
+          git push
