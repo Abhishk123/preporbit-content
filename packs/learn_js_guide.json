@@ -2,7 +2,7 @@
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
   "version": "1.0.0",
-  "updatedAt": "2026-11-28T00:00:00Z",
+  "updatedAt": "2026-11-28T17:37:27.006Z",
   "lessons": [
     {
       "id": "js_lesson_001",
@@ -44,6 +44,48 @@
       "code": "function debounce(fn, delayMs = 300) {\n  let timerId;\n  return (...args) => {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn(...args), delayMs);\n  };\n}\n\nconst onSearch = debounce((q) => console.log('Searching:', q), 400);\nonSearch('flutter');",
       "codeLanguage": "javascript",
       "hash": "jslesson003"
+    },
+    {
+      "id": "learn_js_guide_004",
+      "section": "Advanced Functions",
+      "title": "Understanding Closures",
+      "summary": "A closure is the combination of a function bundled together with references to its surrounding state (the lexical environment). This allows an inner function to access the scope of an outer function even after the outer function has finished executing.",
+      "bullets": [
+        "Enables data privacy by creating private variables",
+        "Remembers the environment in which it was created",
+        "Commonly used in factory functions and event handlers"
+      ],
+      "code": "function createCounter() {\n  let count = 0;\n  return function() {\n    count++;\n    return count;\n  };\n}\n\nconst counter = createCounter();\nconsole.log(counter()); // 1\nconsole.log(counter()); // 2",
+      "codeLanguage": "javascript",
+      "hash": "5cb429151f65"
+    },
+    {
+      "id": "learn_js_guide_006",
+      "section": "Asynchronous JS",
+      "title": "Managing Async with Promises",
+      "summary": "Promises represent the eventual completion or failure of an asynchronous operation and its resulting value. They provide a robust way to handle asynchronous logic without falling into 'callback hell'.",
+      "bullets": [
+        "Exists in one of three states: pending, fulfilled, or rejected",
+        "Allows chaining using .then() and .catch() methods",
+        "Provides a cleaner syntax for handling sequential async tasks"
+      ],
+      "code": "const fetchData = new Promise((resolve, reject) => {\n  const success = true;\n  setTimeout(() => {\n    if (success) resolve('Data loaded');\n    else reject('Error occurred');\n  }, 1000);\n});\n\nfetchData\n  .then(res => console.log(res))\n  .catch(err => console.error(err));",
+      "codeLanguage": "javascript",
+      "hash": "5bfd59ececca"
+    },
+    {
+      "id": "learn_js_guide_008",
+      "section": "Data Manipulation",
+      "title": "Essential Array Methods",
+      "summary": "JavaScript provides high-order array methods like map, filter, and reduce to transform and iterate over data efficiently. These methods promote a functional programming style and produce more readable code.",
+      "bullets": [
+        "map() creates a new array by applying a function to every element",
+        "filter() returns a subset of elements that pass a specific test",
+        "reduce() executes a reducer function to result in a single output value"
+      ],
+      "code": "const numbers = [1, 2, 3, 4, 5];\n\nconst doubled = numbers.map(n => n * 2);\nconst evens = numbers.filter(n => n % 2 === 0);\nconst sum = numbers.reduce((acc, curr) => acc + curr, 0);\n\nconsole.log(doubled, evens, sum);",
+      "codeLanguage": "javascript",
+      "hash": "66d71a926e75"
     }
   ]
 }
