@@ -115,7 +115,8 @@ async function callGemini({ kind, id, contentText, topic }) {
     throw new Error('GEMINI_API_KEY environment variable is required for --gemini.');
   }
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const model = process.env.GEMINI_MODEL || 'gemini-3.0-flash';
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const sourceBlock = contentText
     ? `Source content:\n${contentText.slice(0, 24000)}`
     : `Topic to generate accurate educational content for: "${topic}"`;
