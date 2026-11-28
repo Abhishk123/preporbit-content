@@ -109,13 +109,48 @@ function validateLearnLesson(raw, index, moduleId) {
   };
 }
 
+async function resolveGeminiModel(apiKey) {
+  if (process.env.GEMINI_MODEL) return process.env.GEMINI_MODEL;
+
+  const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(listUrl);
+  if (!res.ok) {
+    throw new Error(`Gemini ListModels HTTP ${res.status}: ${await res.text()}`);
+  }
+  const data = await res.json();
+  const available = (data.models ?? [])
+    .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+    .map((m) => String(m.name || '').replace(/^models\//, ''))
+    .filter(Boolean);
+
+  if (available.length === 0) {
+    throw new Error('No Gemini models supporting generateContent are available for this API key.');
+  }
+
+  const preferences = [
+    (n) => /^gemini-3.*flash/i.test(n),
+    (n) => /^gemini-2\.5-flash/i.test(n),
+    (n) => /^gemini-2\.0-flash/i.test(n),
+    (n) => /flash/i.test(n) && !/lite|8b/i.test(n),
+    (n) => /flash/i.test(n),
+    (n) => /^gemini/i.test(n),
+  ];
+
+  for (const match of preferences) {
+    const found = available.find(match);
+    if (found) return found;
+  }
+  return available[0];
+}
+
 async function callGemini({ kind, id, contentText, topic }) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY environment variable is required for --gemini.');
   }
 
-  const model = process.env.GEMINI_MODEL || 'gemini-3.0-flash';
+  const model = await resolveGeminiModel(apiKey);
+  console.log(`Using Gemini model: ${model}`);
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const sourceBlock = contentText
     ? `Source content:\n${contentText.slice(0, 24000)}`
