@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-28T16:11:40.052Z",
+  "updatedAt": "2026-11-28T17:39:46.636Z",
   "categories": [
     {
       "id": "driving_rto",
@@ -26,7 +26,7 @@
       "title": "LLR Mock Test",
       "subtitle": "Learner's License: traffic signs, road rules & signals",
       "category": "Driving & RTO",
-      "questionCount": 26,
+      "questionCount": 5,
       "mockExamQuestionCount": 15,
       "secondsPerQuestion": 30,
       "passPercentage": 60,
