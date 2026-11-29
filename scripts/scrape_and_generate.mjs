@@ -279,7 +279,7 @@ async function discoverMenuWithGemini({ id, subject, menuPath, scrapedIndexText 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   const prompt = `You are designing a complete, industry-standard curriculum for "${subject || existingMenu.title || id}".
-Already covered topics (DO NOT repeat these, only add genuinely missing essential or advanced topics):
+Already covered topics (DO NOT repeat these exact titles, but DO add missing granular sub-topics so every concept gets its own focused lesson — e.g. if only an overview of Functions exists, still add Default Parameters, Callback Functions, Higher-Order Functions, IIFE, Recursion, Generator Functions, etc.):
 ${existingTitles.length > 0 ? existingTitles.map((t) => `- ${t}`).join('\n') : '(none yet)'}
 ${scrapedIndexText ? `\nReference index text:\n${scrapedIndexText.slice(0, 12000)}` : ''}
 
@@ -289,12 +289,12 @@ Return ONLY a JSON object with exact shape:
     {
       "section": "Section Name",
       "topics": [
-        { "title": "Concise Topic Title", "hint": "key subtopics to cover" }
+        { "title": "Concise Single-Concept Topic Title", "hint": "specific subtopics & examples to cover" }
       ]
     }
   ]
 }
-Include up to 12 high-value missing topics grouped into logical sections.`;
+Include up to 12 high-value missing topics or sub-topics grouped into logical sections.`;
 
   const data = await geminiPostWithRetry(endpoint, {
     contents: [{ parts: [{ text: prompt }] }],
