@@ -224,17 +224,128 @@ ${sourceBlock}`;
   return Array.isArray(parsed) ? parsed : [];
 }
 
+async function discoverMenuWithGemini({ id, subject, menuPath, scrapedIndexText = '' }) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY environment variable is required for --discover.');
+  }
+
+  const existingMenu = fs.existsSync(menuPath)
+    ? JSON.parse(fs.readFileSync(menuPath, 'utf8'))
+    : { id, title: subject || id, sections: [] };
+
+  const existingTitles = [];
+  for (const sec of existingMenu.sections ?? []) {
+    for (const t of sec.topics ?? []) {
+      existingTitles.push(typeof t === 'string' ? t : t.title);
+    }
+  }
+
+  const model = await resolveGeminiModel(apiKey);
+  console.log(`[Discover] Using Gemini model: ${model}`);
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const prompt = `You are designing a complete, industry-standard curriculum for "${subject || existingMenu.title || id}".
+Already covered topics (DO NOT repeat these, only add genuinely missing essential or advanced topics):
+${existingTitles.length > 0 ? existingTitles.map((t) => `- ${t}`).join('\n') : '(none yet)'}
+${scrapedIndexText ? `\nReference index text:\n${scrapedIndexText.slice(0, 12000)}` : ''}
+
+Return ONLY a JSON object with exact shape:
+{
+  "sections": [
+    {
+      "section": "Section Name",
+      "topics": [
+        { "title": "Concise Topic Title", "hint": "key subtopics to cover" }
+      ]
+    }
+  ]
+}
+Include up to 12 high-value missing topics grouped into logical sections.`;
+
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseMimeType: 'application/json',
+        temperature: 0.2,
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    throw new Error(`Gemini Discover HTTP ${res.status}: ${await res.text()}`);
+  }
+
+  const data = await res.json();
+  const textOut = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '{}';
+  const discovered = JSON.parse(textOut);
+
+  const knownSet = new Set(existingTitles.map((t) => t.toLowerCase().trim()));
+  let addedTopics = 0;
+
+  for (const newSec of discovered.sections ?? []) {
+    const secName = String(newSec.section ?? '').trim();
+    if (!secName || !Array.isArray(newSec.topics)) continue;
+
+    let targetSec = existingMenu.sections.find(
+      (s) => s.section.toLowerCase().trim() === secName.toLowerCase()
+    );
+    if (!targetSec) {
+      targetSec = { section: secName, topics: [] };
+      existingMenu.sections.push(targetSec);
+    }
+
+    for (const t of newSec.topics) {
+      const title = String(t?.title ?? '').trim();
+      if (!title || knownSet.has(title.toLowerCase())) continue;
+      knownSet.add(title.toLowerCase());
+      targetSec.topics.push({
+        title,
+        ...(t.hint ? { hint: String(t.hint).trim() } : {}),
+      });
+      addedTopics++;
+    }
+  }
+
+  fs.mkdirSync(path.dirname(menuPath), { recursive: true });
+  fs.writeFileSync(menuPath, JSON.stringify(existingMenu, null, 2) + '\n', 'utf8');
+  console.log(`[Discover] Added ${addedTopics} new topics to ${path.relative(ROOT_DIR, menuPath)}.`);
+  return menuPath;
+}
+
 async function main() {
   const args = parseArgs(process.argv);
   const kind = args.kind ?? 'exam';
   const id = args.id;
-  const limit = Number(args.limit) || 15;
+  const limit = Number(args.limit) || 12;
 
-  if (!id || (!args.url && !args.input && !args.topic && !args.menu)) {
+  if (!id || (!args.url && !args.input && !args.topic && !args.menu && !args.discover)) {
     console.error(
-      'Usage: node scripts/scrape_and_generate.mjs --kind <exam|learn> --id <id> (--url <url> [--crawl-menu] | --menu <menu.json> | --input <file> | --topic "<topic>") [--gemini]'
+      'Usage: node scripts/scrape_and_generate.mjs --kind <exam|learn> --id <id> (--discover [--subject "..."] | --menu <menu.json> | --url <url> [--crawl-menu] | --input <file> | --topic "<topic>") [--gemini]'
     );
     process.exit(1);
+  }
+
+  if (args.discover) {
+    const defaultMenuPath = args.menu
+      ? path.resolve(ROOT_DIR, args.menu)
+      : path.join(ROOT_DIR, 'menus', `${id}.json`);
+    let scrapedIndexText = '';
+    if (args.url) {
+      const page = await fetchCleanPage(args.url);
+      scrapedIndexText = page.text;
+    }
+    await discoverMenuWithGemini({
+      id,
+      subject: args.subject ?? args.topic ?? id,
+      menuPath: defaultMenuPath,
+      scrapedIndexText,
+    });
+    args.menu = path.relative(ROOT_DIR, defaultMenuPath);
+    args.gemini = true;
   }
 
   fs.mkdirSync(PACKS_DIR, { recursive: true });

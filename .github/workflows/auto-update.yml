@@ -17,10 +17,19 @@ on:
         description: 'Pack/Module ID (e.g. learn_js_guide, js_coding_quiz, llr_rto_in)'
         required: true
         default: 'learn_js_guide'
+      discover:
+        description: 'Use AI to discover missing topics first, then generate their content'
+        required: false
+        default: true
+        type: boolean
+      subject:
+        description: 'Subject name for AI discovery (e.g. JavaScript Complete Guide)'
+        required: false
+        default: 'JavaScript Complete Guide'
       menu:
         description: 'Optional menu JSON path (e.g. menus/js_complete_guide.json)'
         required: false
-        default: ''
+        default: 'menus/js_complete_guide.json'
       url:
         description: 'Optional webpage URL to scrape'
         required: false
@@ -28,7 +37,7 @@ on:
       topic:
         description: 'Optional topic prompt if no URL or menu is provided'
         required: false
-        default: 'JavaScript closures, promises, and array methods'
+        default: ''
 
 jobs:
   scrape-and-publish:
@@ -46,15 +55,21 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            DISCOVER_FLAG=""
+            if [ "${{ github.event.inputs.discover }}" = "true" ]; then
+              DISCOVER_FLAG="--discover --subject \"${{ github.event.inputs.subject }}\""
+            fi
             if [ -n "${{ github.event.inputs.menu }}" ]; then
-              node scripts/scrape_and_generate.mjs --kind "${{ github.event.inputs.kind }}" --id "${{ github.event.inputs.id }}" --menu "${{ github.event.inputs.menu }}" --gemini
+              eval node scripts/scrape_and_generate.mjs --kind "${{ github.event.inputs.kind }}" --id "${{ github.event.inputs.id }}" --menu "${{ github.event.inputs.menu }}" $DISCOVER_FLAG --gemini
             elif [ -n "${{ github.event.inputs.url }}" ]; then
-              node scripts/scrape_and_generate.mjs --kind "${{ github.event.inputs.kind }}" --id "${{ github.event.inputs.id }}" --url "${{ github.event.inputs.url }}" --gemini
+              eval node scripts/scrape_and_generate.mjs --kind "${{ github.event.inputs.kind }}" --id "${{ github.event.inputs.id }}" --url "${{ github.event.inputs.url }}" $DISCOVER_FLAG --gemini
+            elif [ "${{ github.event.inputs.discover }}" = "true" ]; then
+              node scripts/scrape_and_generate.mjs --kind "${{ github.event.inputs.kind }}" --id "${{ github.event.inputs.id }}" --discover --subject "${{ github.event.inputs.subject }}" --gemini
             else
               node scripts/scrape_and_generate.mjs --kind "${{ github.event.inputs.kind }}" --id "${{ github.event.inputs.id }}" --topic "${{ github.event.inputs.topic }}" --gemini
             fi
           else
-            node scripts/scrape_and_generate.mjs --kind learn --id learn_js_guide --menu menus/js_complete_guide.json --gemini
+            node scripts/scrape_and_generate.mjs --kind learn --id learn_js_guide --menu menus/js_complete_guide.json --discover --subject "JavaScript Complete Guide" --gemini
           fi
 
       - name: Run Content Quality Analyzer
@@ -64,6 +79,6 @@ jobs:
         run: |
           git config user.name "PrepOrbit Content Bot"
           git config user.email "bot@jsnsworks.site"
-          git add packs/
-          git diff --staged --quiet || git commit -m "chore: update OTA content packs"
+          git add packs/ menus/
+          git diff --staged --quiet || git commit -m "chore: update OTA content packs and menus"
           git push
