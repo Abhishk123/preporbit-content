@@ -2,7 +2,7 @@
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
   "version": "2.0.0",
-  "updatedAt": "2026-11-29T16:51:37.501Z",
+  "updatedAt": "2026-11-29T16:53:59.664Z",
   "lessons": [
     {
       "id": "js_lesson_001",
@@ -546,6 +546,228 @@
       "output": "Extracted Price: 150\nIs valid email: true",
       "proTip": "Use the 'y' (sticky) flag for high-performance parsing when you need to match starting exactly at the current index.",
       "hash": "10c80472a4e7"
+    },
+    {
+      "id": "learn_js_guide_031",
+      "section": "Performance and Specialized Tools",
+      "title": "Internationalization (Intl API)",
+      "summary": "The Intl object provides a standard way to format dates, numbers, and currencies based on specific language and regional preferences. It eliminates the need for heavy external libraries for basic localization tasks by using the browser's built-in capabilities.",
+      "bullets": [
+        "Use Intl.DateTimeFormat for locale-aware date and time strings",
+        "Use Intl.NumberFormat for currency, percentages, and unit formatting",
+        "Supports automatic pluralization and list formatting via specialized constructors"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 4,
+      "code": "const amount = 123456.78;\nconst formatter = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });\nconsole.log(formatter.format(amount));\n\nconst date = new Date(2023, 11, 25);\nconst dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };\nconsole.log(new Intl.DateTimeFormat('fr-FR', dateOptions).format(date));",
+      "codeLanguage": "javascript",
+      "output": "123.456,78 €\nlundi 25 décembre 2023",
+      "proTip": "Always specify a fallback locale or use 'undefined' to default to the user's browser settings while ensuring consistent formatting across environments.",
+      "hash": "dba37310d926"
+    },
+    {
+      "id": "learn_js_guide_033",
+      "section": "Functional Programming Patterns",
+      "title": "Functional Programming Fundamentals",
+      "summary": "Functional programming is a paradigm that treats computation as the evaluation of mathematical functions and avoids changing-state and mutable data. It emphasizes the use of pure functions that produce the same output for the same input without side effects.",
+      "bullets": [
+        "Pure functions have no side effects and depend only on their inputs",
+        "Immutability ensures that data is never modified after it is created",
+        "Function composition allows building complex logic by combining simpler functions"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 5,
+      "code": "const numbers = [1, 2, 3];\nconst double = (n) => n * 2;\nconst increment = (n) => n + 1;\n\nconst newNumbers = numbers.map(double).map(increment);\nconsole.log('Original:', numbers);\nconsole.log('Transformed:', newNumbers);",
+      "codeLanguage": "javascript",
+      "output": "Original: [1, 2, 3]\nTransformed: [3, 5, 7]",
+      "proTip": "Use methods like .map(), .filter(), and .reduce() instead of for-loops to maintain a declarative style and avoid manual state management.",
+      "hash": "96b4420eff33"
+    },
+    {
+      "id": "learn_js_guide_035",
+      "section": "Functional Programming Patterns",
+      "title": "Currying and Partial Application",
+      "summary": "Currying is the process of transforming a function that takes multiple arguments into a sequence of functions that each take a single argument. Partial application refers to fixing a number of arguments to a function, producing another function of smaller arity.",
+      "bullets": [
+        "Currying helps in creating highly reusable and specialized utility functions",
+        "Partial application allows you to pre-fill function arguments for later use",
+        "Arity refers to the number of arguments or operands a function takes"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "const multiply = (a) => (b) => a * b;\nconst double = multiply(2);\nconst triple = multiply(3);\n\nconsole.log(double(5));\nconsole.log(triple(5));\n\nconst greet = (greeting, name) => `${greeting}, ${name}!`;\nconst sayHello = (name) => greet('Hello', name);\nconsole.log(sayHello('Alice'));",
+      "codeLanguage": "javascript",
+      "output": "10\n15\nHello, Alice!",
+      "proTip": "Currying is particularly useful in event handling and configuration-heavy logic where some data is known upfront and other data arrives later.",
+      "hash": "aaaf40cdae77"
+    },
+    {
+      "id": "learn_js_guide_037",
+      "section": "Advanced Networking and Streams",
+      "title": "Advanced Fetch and AbortController",
+      "summary": "The AbortController interface allows you to abort one or more Web requests as and when desired. This is essential for cleaning up network requests in components that unmount or for implementing custom request timeouts.",
+      "bullets": [
+        "Create an AbortController instance and pass its signal to the fetch options",
+        "Call controller.abort() to cancel the request and trigger a catch block",
+        "Useful for preventing race conditions when multiple requests are fired rapidly"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 6,
+      "code": "const controller = new AbortController();\nconst signal = controller.signal;\n\nsetTimeout(() => controller.abort(), 100);\n\nfetch('https://jsonplaceholder.typicode.com/posts/1', { signal })\n  .then(res => res.json())\n  .then(data => console.log(data))\n  .catch(err => {\n    if (err.name === 'AbortError') {\n      console.log('Fetch aborted successfully');\n    } else {\n      console.error('Fetch error:', err);\n    }\n  });",
+      "codeLanguage": "javascript",
+      "output": "Fetch aborted successfully",
+      "proTip": "Always check if the error name is 'AbortError' in your catch block to distinguish between network failures and intentional cancellations.",
+      "hash": "3e16f20d6577"
+    },
+    {
+      "id": "learn_js_guide_039",
+      "section": "Advanced Networking and Streams",
+      "title": "WebSockets API",
+      "summary": "WebSockets provide a persistent connection between a client and server, allowing for real-time, two-way data exchange. Unlike standard HTTP requests, WebSockets stay open, making them ideal for live chat applications, gaming, and financial tickers.",
+      "bullets": [
+        "Establishes a persistent full-duplex TCP connection",
+        "Uses event listeners like onopen, onmessage, and onerror",
+        "Reduces overhead by eliminating the need for constant HTTP headers",
+        "Heartbeat mechanisms (ping/pong) ensure the connection remains active"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const socket = new WebSocket('wss://echo.websocket.org');\n\nsocket.onopen = () => {\n  console.log('Connected');\n  socket.send('Hello Server!');\n};\n\nsocket.onmessage = (event) => {\n  console.log('Received:', event.data);\n  socket.close();\n};\n\nsocket.onclose = () => console.log('Disconnected');",
+      "codeLanguage": "javascript",
+      "output": "Connected\nReceived: Hello Server!\nDisconnected",
+      "proTip": "Always implement a heartbeat or 'ping' interval to detect 'ghost' connections where the socket appears open but the network path is actually broken.",
+      "hash": "3476e35e02c5"
+    },
+    {
+      "id": "learn_js_guide_041",
+      "section": "Advanced Networking and Streams",
+      "title": "Streams API",
+      "summary": "The Streams API allows JavaScript to programmatically access and manipulate streams of data received over the network or created locally. It enables processing data in small chunks as they arrive, rather than waiting for the entire resource to download into memory.",
+      "bullets": [
+        "ReadableStreams allow you to read data chunks sequentially",
+        "WritableStreams provide a standard interface for writing data to a sink",
+        "TransformStreams can modify data chunks as they pass through the pipeline",
+        "Piping allows you to chain streams together for efficient data flow"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "const stream = new ReadableStream({\n  start(controller) {\n    controller.enqueue('Stream Chunk A');\n    controller.enqueue('Stream Chunk B');\n    controller.close();\n  }\n});\n\nconst reader = stream.getReader();\nreader.read().then(({ value, done }) => {\n  if (!done) console.log(value);\n});",
+      "codeLanguage": "javascript",
+      "output": "Stream Chunk A",
+      "proTip": "Use the pipeThrough() method to keep your code modular by separating data fetching, transformation, and final output logic.",
+      "hash": "4ae9e8b0cb45"
+    },
+    {
+      "id": "learn_js_guide_043",
+      "section": "Binary Data and File Handling",
+      "title": "TypedArrays and ArrayBuffer",
+      "summary": "ArrayBuffer represents a generic, fixed-length raw binary data buffer. Because you cannot directly manipulate an ArrayBuffer, you use TypedArray views (like Uint8Array) or a DataView to read and write the underlying memory efficiently.",
+      "bullets": [
+        "ArrayBuffer allocates a specific block of memory in bytes",
+        "TypedArrays (Uint8, Int32, Float64) provide structured views of the buffer",
+        "DataView offers a low-level interface for reading different types regardless of endianness",
+        "Significantly faster and more memory-efficient than standard JavaScript arrays"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const buffer = new ArrayBuffer(16);\nconst view = new Uint32Array(buffer);\n\nview[0] = 100;\nview[1] = 200;\n\nconsole.log('First element:', view[0]);\nconsole.log('Buffer byte length:', buffer.byteLength);",
+      "codeLanguage": "javascript",
+      "output": "First element: 100\nBuffer byte length: 16",
+      "proTip": "Use TypedArrays when performing heavy mathematical computations or processing image/audio data to avoid the performance overhead of dynamic arrays.",
+      "hash": "0d20cbd85b09"
+    },
+    {
+      "id": "learn_js_guide_045",
+      "section": "Binary Data and File Handling",
+      "title": "Blobs and File API",
+      "summary": "Blobs (Binary Large Objects) represent file-like data that isn't necessarily in a JavaScript-native format. The File API extends Blobs to represent files on the user's system, allowing web apps to read, slice, and manipulate local files securely.",
+      "bullets": [
+        "Blobs store raw data and include a MIME type for identification",
+        "FileReader objects read Blobs as text, Data URLs, or ArrayBuffers",
+        "URL.createObjectURL creates a temporary string representing the file",
+        "The slice() method allows you to split large files into smaller Blobs"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const blob = new Blob(['Hello World'], { type: 'text/plain' });\nconst reader = new FileReader();\n\nreader.onload = (event) => {\n  console.log('File content:', event.target.result);\n};\n\nreader.readAsText(blob);",
+      "codeLanguage": "javascript",
+      "output": "File content: Hello World",
+      "proTip": "Always call URL.revokeObjectURL() when you are finished with a temporary Blob URL to free up memory and prevent leaks.",
+      "hash": "aa3184ce404e"
+    },
+    {
+      "id": "learn_js_guide_047",
+      "section": "Web Components",
+      "title": "Custom Elements and Shadow DOM",
+      "summary": "Custom Elements allow you to define your own HTML tags, while Shadow DOM provides encapsulation for styles and markup. This ensures that your component's internal logic and design do not leak out or get affected by external CSS, creating truly modular UI pieces.",
+      "bullets": [
+        "Extend the HTMLElement class to create custom tags with unique behavior",
+        "Use attachShadow({mode: 'open'}) to isolate component styles from the main document",
+        "Lifecycle callbacks like connectedCallback handle setup when the element enters the DOM",
+        "Scoped CSS inside the Shadow DOM prevents global styles from breaking your component"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "class MyButton extends HTMLElement {\n  constructor() {\n    super();\n    const shadow = this.attachShadow({mode: 'open'});\n    const btn = document.createElement('button');\n    btn.textContent = 'Shadow Button';\n    const style = document.createElement('style');\n    style.textContent = 'button { background: #3498db; color: white; border: none; padding: 10px; }';\n    shadow.appendChild(style);\n    shadow.appendChild(btn);\n  }\n}\ncustomElements.define('my-button', MyButton);",
+      "codeLanguage": "javascript",
+      "proTip": "Always call super() first in your constructor to ensure the correct prototype chain is established for your custom element.",
+      "hash": "29deb38cf15e"
+    },
+    {
+      "id": "learn_js_guide_049",
+      "section": "Web Components",
+      "title": "HTML Templates and Slots",
+      "summary": "HTML templates allow you to define markup that is not rendered until it is instantiated, while slots enable content projection into components. This combination makes components highly reusable by allowing users to inject their own content into specific placeholders within the component's structure.",
+      "bullets": [
+        "The <template> tag holds HTML fragments that are ignored by the parser until cloned",
+        "Slots act as placeholders for user-provided content inside a Shadow Root",
+        "Named slots allow you to map specific pieces of content to specific locations in the template",
+        "Use cloneNode(true) to efficiently create new instances of a template's content"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const template = document.createElement('template');\ntemplate.innerHTML = `\n  <div class='card'>\n    <h3><slot name='title'>Default Title</slot></h3>\n    <p><slot>Default description text</slot></p>\n  </div>\n`;\n\nclass InfoCard extends HTMLElement {\n  constructor() {\n    super();\n    this.attachShadow({mode: 'open'}).appendChild(template.content.cloneNode(true));\n  }\n}\ncustomElements.define('info-card', InfoCard);",
+      "codeLanguage": "javascript",
+      "proTip": "Use the 'slotchange' event to detect when the content inside a slot has been added or updated by the parent component.",
+      "hash": "76572bb2054c"
+    },
+    {
+      "id": "learn_js_guide_051",
+      "section": "Architecture and Security",
+      "title": "JavaScript Design Patterns",
+      "summary": "Design patterns are proven solutions to common software development problems, helping to organize code for better maintainability and scalability. Key patterns like Singleton, Factory, and Observer provide structured ways to manage object creation and communication.",
+      "bullets": [
+        "Singleton ensures a class has only one instance and provides a global point of access",
+        "Factory pattern abstracts the process of object creation to handle complex logic",
+        "Observer pattern allows objects to subscribe and react to events from a subject",
+        "Module pattern uses closures to keep internal logic private while exposing a public API"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 6,
+      "code": "const Database = (function() {\n  let instance;\n  function createInstance() {\n    return { connection: 'Connected to DB' };\n  }\n  return {\n    getInstance: function() {\n      if (!instance) {\n        instance = createInstance();\n      }\n      return instance;\n    }\n  };\n})();\n\nconst db1 = Database.getInstance();\nconst db2 = Database.getInstance();\nconsole.log(db1 === db2);",
+      "codeLanguage": "javascript",
+      "output": "true",
+      "proTip": "Don't over-engineer; only apply design patterns when they solve a specific complexity or scalability issue in your project.",
+      "hash": "4761a92f42d4"
+    },
+    {
+      "id": "learn_js_guide_053",
+      "section": "Architecture and Security",
+      "title": "Web Security Essentials",
+      "summary": "Securing JavaScript applications involves protecting against common vulnerabilities like Cross-Site Scripting (XSS) and Cross-Site Request Forgery (CSRF). Implementing a strong Content Security Policy (CSP) and sanitizing user input are critical steps for any modern web developer.",
+      "bullets": [
+        "Sanitize all user-generated content to prevent malicious scripts from executing (XSS)",
+        "Use HttpOnly and Secure flags on cookies to prevent session hijacking via scripts",
+        "Implement CSRF tokens for state-changing requests to verify the origin of the action",
+        "Define a Content Security Policy (CSP) to restrict which sources can execute scripts"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "function sanitizeInput(str) {\n  const temp = document.createElement('div');\n  temp.textContent = str;\n  return temp.innerHTML;\n}\n\nconst maliciousInput = '<img src=x onerror=alert(1)>';\nconst safeHTML = sanitizeInput(maliciousInput);\nconsole.log(safeHTML);",
+      "codeLanguage": "javascript",
+      "output": "<img src=\"x\" onerror=\"alert(1)\">",
+      "proTip": "Never use innerHTML with untrusted user data; always prefer textContent or a dedicated sanitization library like DOMPurify.",
+      "hash": "a2ddf1d2ce13"
     }
   ]
 }

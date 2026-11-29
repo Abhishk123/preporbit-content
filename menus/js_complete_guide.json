@@ -171,6 +171,79 @@
           "hint": "Formatting dates, numbers, and currencies for global locales"
         }
       ]
+    },
+    {
+      "section": "Functional Programming Patterns",
+      "topics": [
+        {
+          "title": "Functional Programming Fundamentals",
+          "hint": "Pure functions, immutability, and function composition"
+        },
+        {
+          "title": "Currying and Partial Application",
+          "hint": "Arity, function transformation, and specialized function creation"
+        }
+      ]
+    },
+    {
+      "section": "Advanced Networking and Streams",
+      "topics": [
+        {
+          "title": "Advanced Fetch and AbortController",
+          "hint": "Request cancellation, signals, and timeout implementation"
+        },
+        {
+          "title": "WebSockets API",
+          "hint": "Full-duplex communication, connection lifecycle, and heartbeat mechanisms"
+        },
+        {
+          "title": "Streams API",
+          "hint": "Readable, Writable, and Transform streams for processing large data chunks"
+        }
+      ]
+    },
+    {
+      "section": "Binary Data and File Handling",
+      "topics": [
+        {
+          "title": "TypedArrays and ArrayBuffer",
+          "hint": "Handling raw binary data, DataView, and memory-efficient buffers"
+        },
+        {
+          "title": "Blobs and File API",
+          "hint": "Object URLs, file reading, and client-side binary manipulation"
+        }
+      ]
+    },
+    {
+      "section": "Web Components",
+      "topics": [
+        {
+          "title": "Custom Elements and Shadow DOM",
+          "hint": "Encapsulation, lifecycle callbacks, and scoped CSS"
+        },
+        {
+          "title": "HTML Templates and Slots",
+          "hint": "Reusable markup structures and content projection"
+        }
+      ]
+    },
+    {
+      "section": "Architecture and Security",
+      "topics": [
+        {
+          "title": "JavaScript Design Patterns",
+          "hint": "Singleton, Factory, Observer, and Module patterns"
+        },
+        {
+          "title": "Web Security Essentials",
+          "hint": "XSS prevention, CSRF mitigation, and Content Security Policy (CSP)"
+        },
+        {
+          "title": "Memoization and Optimization",
+          "hint": "Result caching, computational efficiency, and expensive task optimization"
+        }
+      ]
     }
   ]
 }
