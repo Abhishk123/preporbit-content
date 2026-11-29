@@ -2,7 +2,7 @@
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
   "version": "2.0.0",
-  "updatedAt": "2026-11-29T17:15:31.769Z",
+  "updatedAt": "2026-11-29T17:25:02.900Z",
   "lessons": [
     {
       "id": "js_lesson_001",
@@ -1169,6 +1169,202 @@
       "output": "Beacon queued",
       "proTip": "The sendBeacon method is limited to small payloads (usually under 64KB) and only supports POST requests to ensure it doesn't block the UI.",
       "hash": "b2745e743544"
+    },
+    {
+      "id": "learn_js_guide_065",
+      "section": "Low-Level Performance & DOM",
+      "title": "Garbage Collection Internals",
+      "summary": "JavaScript engines use automatic memory management to reclaim memory no longer in use. This is primarily achieved through the Mark-and-Sweep algorithm, which identifies unreachable objects, and generational collection which separates short-lived objects (Scavenge) from long-lived ones (Mark-Sweep-Compact).",
+      "bullets": [
+        "The Scavenge algorithm quickly clears short-lived objects in the 'Young Generation' memory space.",
+        "Mark-Sweep-Compact handles long-lived objects by identifying unreachable nodes and compacting memory.",
+        "Memory leaks often occur when closures or global variables hold onto large objects unnecessarily."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "function createLeak() {\n  const largeData = new Array(1000000).fill('data');\n  return function() {\n    // This closure keeps largeData in memory even if not used\n    console.log('Closure active');\n  };\n}\nconst leak = createLeak();",
+      "codeLanguage": "javascript",
+      "proTip": "Use the Chrome DevTools Memory tab to take heap snapshots and identify detached DOM nodes or lingering closures that prevent garbage collection.",
+      "hash": "b693ea04243c"
+    },
+    {
+      "id": "learn_js_guide_067",
+      "section": "Low-Level Performance & DOM",
+      "title": "DocumentFragment and Batch DOM Updates",
+      "summary": "Frequent DOM manipulations cause 'layout thrashing' as the browser recalculates styles and positions for every change. DocumentFragment allows you to build a DOM subtree in memory and inject it into the live document in a single operation, significantly improving performance.",
+      "bullets": [
+        "DocumentFragment is a lightweight container that exists outside the main DOM tree.",
+        "Appending children to a fragment does not trigger expensive browser reflows or repaints.",
+        "When the fragment is appended to the DOM, only its children are moved, leaving the fragment empty."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const list = document.getElementById('myList');\nconst fragment = document.createDocumentFragment();\n\n['Item 1', 'Item 2', 'Item 3'].forEach(text => {\n  const li = document.createElement('li');\n  li.textContent = text;\n  fragment.appendChild(li);\n});\n\nlist.appendChild(fragment); // Single reflow instead of three",
+      "codeLanguage": "javascript",
+      "proTip": "Use DocumentFragment whenever you need to append more than two elements to the DOM at once to keep your UI responsive.",
+      "hash": "7114245e9662"
+    },
+    {
+      "id": "learn_js_guide_069",
+      "section": "Modern Language Enhancements",
+      "title": "Logical Assignment Operators",
+      "summary": "Logical assignment operators combine logical operations (&&, ||, ??) with assignment (=). They provide a concise way to assign values to variables only if a specific condition regarding the current value is met, reducing boilerplate code.",
+      "bullets": [
+        "??= (Nullish Coalescing Assignment) assigns only if the current value is null or undefined.",
+        "||= (Logical OR Assignment) assigns if the current value is falsy (0, empty string, false).",
+        "&&= (Logical AND Assignment) assigns only if the current value is truthy."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "let settings = { theme: 'dark', timeout: 0 };\n\nsettings.theme ||= 'light'; // Remains 'dark'\nsettings.timeout ??= 3000; // Remains 0 (0 is not null/undefined)\nsettings.user &&= 'Guest'; // Remains undefined\n\nconsole.log(settings.theme);\nconsole.log(settings.timeout);",
+      "codeLanguage": "javascript",
+      "output": "dark\n0",
+      "proTip": "Prefer ??= over ||= when dealing with numeric inputs or empty strings to avoid accidentally overwriting valid 'falsy' values like 0.",
+      "hash": "858a0aa9fc36"
+    },
+    {
+      "id": "learn_js_guide_071",
+      "section": "Modern Language Enhancements",
+      "title": "BigInt and Arbitrary-Precision Math",
+      "summary": "JavaScript's standard Number type cannot safely represent integers larger than 2^53 - 1. BigInt is a built-in object that provides a way to represent whole numbers larger than that limit, while numeric separators improve code readability for large values.",
+      "bullets": [
+        "Create a BigInt by appending 'n' to an integer literal or calling BigInt()",
+        "Numeric separators (_) can be placed between digits to act as visual delimiters",
+        "BigInt cannot be mixed with regular Numbers in arithmetic operations without explicit conversion"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const maxSafe = Number.MAX_SAFE_INTEGER;\nconst bigNum = 9_007_199_254_740_991n + 1n;\nconst billion = 1_000_000_000;\nconsole.log('Safe Limit:', maxSafe);\nconsole.log('BigInt Result:', bigNum);\nconsole.log('Readable Number:', billion);",
+      "codeLanguage": "javascript",
+      "output": "Safe Limit: 9007199254740991\nBigInt Result: 9007199254740992n\nReadable Number: 1000000000",
+      "proTip": "Always use BigInt for financial calculations or high-precision IDs to avoid rounding errors inherent in floating-point numbers.",
+      "hash": "ab533a3f47f3"
+    },
+    {
+      "id": "learn_js_guide_073",
+      "section": "Modern Language Enhancements",
+      "title": "JSON Replacer and Reviver",
+      "summary": "The JSON.stringify and JSON.parse methods accept optional transformation arguments. The 'replacer' filters or modifies values during serialization, while the 'reviver' allows you to transform data back into complex objects during parsing.",
+      "bullets": [
+        "The replacer can be an array of allowed keys or a function that modifies values",
+        "The reviver function is ideal for converting ISO date strings back into Date objects",
+        "These parameters provide a powerful way to handle non-serializable data like Maps or Sets"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const user = { id: 1, name: 'Alice', joined: new Date('2023-05-01') };\nconst json = JSON.stringify(user, ['name', 'joined']);\nconst parsed = JSON.parse(json, (key, value) => {\n  return key === 'joined' ? new Date(value) : value;\n});\nconsole.log(json);\nconsole.log('Is Date object:', parsed.joined instanceof Date);",
+      "codeLanguage": "javascript",
+      "output": "{\"name\":\"Alice\",\"joined\":\"2023-05-01T00:00:00.000Z\"}\nIs Date object: true",
+      "proTip": "Use the replacer function to strip out sensitive information like passwords or internal IDs before sending objects to the frontend.",
+      "hash": "998e0e42e458"
+    },
+    {
+      "id": "learn_js_guide_075",
+      "section": "Granular Function Patterns",
+      "title": "Default Parameters and Parameter Destructuring",
+      "summary": "Modern JavaScript allows you to set fallback values for function arguments and extract properties from objects directly within the function signature. This pattern reduces boilerplate code and makes function interfaces more descriptive.",
+      "bullets": [
+        "Default parameters ensure a variable has a value if 'undefined' is passed",
+        "Destructuring in parameters allows you to pull specific keys out of an object argument",
+        "Combining both allows for highly flexible functions that handle missing configuration objects"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "function configure({ theme = 'light', width = 800, height = 600 } = {}) {\n  console.log(`Setting: ${theme}, Size: ${width}x${height}`);\n}\nconfigure({ theme: 'dark', width: 1024 });\nconfigure();",
+      "codeLanguage": "javascript",
+      "output": "Setting: dark, Size: 1024x600\nSetting: light, Size: 800x600",
+      "proTip": "Always assign an empty object default (= {}) to the entire destructured parameter to prevent the function from crashing if no argument is provided.",
+      "hash": "bf0b40975db0"
+    },
+    {
+      "id": "learn_js_guide_077",
+      "section": "Granular Function Patterns",
+      "title": "IIFE (Immediately Invoked Function Expressions)",
+      "summary": "An IIFE is a JavaScript function that runs as soon as it is defined. Historically, it was the primary method for creating private scopes and implementing the Module Pattern, ensuring that internal variables do not leak into the global namespace.",
+      "bullets": [
+        "Defined using a function expression wrapped in parentheses followed by () to execute it",
+        "Variables declared inside an IIFE cannot be accessed from the outside world",
+        "Useful for one-time initialization logic or creating closures with private state"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const counter = (function() {\n  let privateCount = 0;\n  return {\n    increment: () => ++privateCount,\n    getValue: () => privateCount\n  };\n})();\nconsole.log(counter.increment());\nconsole.log(typeof privateCount);",
+      "codeLanguage": "javascript",
+      "output": "1\nundefined",
+      "proTip": "While ES Modules have largely replaced IIFEs for file-level scoping, IIFEs are still useful for executing async code at the top level of a script.",
+      "hash": "0221c7c52458"
+    },
+    {
+      "id": "learn_js_guide_079",
+      "section": "Granular Function Patterns",
+      "title": "Callback Functions and Higher-Order Logic",
+      "summary": "Higher-order functions are functions that take other functions as arguments or return them as results. This pattern allows for powerful abstractions, enabling developers to write more reusable and modular code by separating logic from execution.",
+      "bullets": [
+        "Callbacks are functions passed into other functions to be executed later.",
+        "Higher-order functions enable functional programming patterns like map and filter.",
+        "Returning a function from another function creates a closure for private state."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "function processUserInput(callback) { const name = \"Alice\"; callback(name); } function greet(name) { console.log(\"Hello, \" + name); } processUserInput(greet);",
+      "codeLanguage": "javascript",
+      "output": "Hello, Alice",
+      "proTip": "Avoid 'callback hell' by keeping your callback functions shallow or using Promises for complex asynchronous flows.",
+      "hash": "2c7a174787df"
+    },
+    {
+      "id": "learn_js_guide_081",
+      "section": "Advanced Data Management",
+      "title": "Deep Cloning with structuredClone",
+      "summary": "The structuredClone method provides a native way to create deep copies of complex objects and arrays, including nested structures. Unlike shallow copies or the JSON.parse(JSON.stringify()) hack, it correctly handles types like Date, Map, and Set.",
+      "bullets": [
+        "Shallow copies only duplicate the top-level properties, leaving nested objects linked.",
+        "structuredClone creates a completely independent copy of the entire data tree.",
+        "It supports circular references and many built-in JS types that JSON methods fail on."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const original = { user: { id: 1 }, dates: [new Date(\"2023-01-01\")] }; const clone = structuredClone(original); clone.user.id = 2; console.log(original.user.id); console.log(clone.user.id);",
+      "codeLanguage": "javascript",
+      "output": "1\n2",
+      "proTip": "Use structuredClone instead of JSON hacks to preserve special objects like Dates and RegExps during the cloning process.",
+      "hash": "bb854ab994d8"
+    },
+    {
+      "id": "learn_js_guide_083",
+      "section": "Advanced Data Management",
+      "title": "Object Immutability: Freeze vs Seal",
+      "summary": "JavaScript provides methods to restrict how objects can be modified to ensure data integrity. Object.freeze makes an object completely immutable, while Object.seal prevents adding or removing properties but allows changing existing values.",
+      "bullets": [
+        "Object.freeze prevents all changes: no additions, deletions, or value updates.",
+        "Object.seal prevents adding or removing properties but allows modifying existing ones.",
+        "Both methods are shallow, meaning nested objects can still be modified unless frozen individually."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const config = { status: \"active\" }; Object.freeze(config); config.status = \"inactive\"; console.log(config.status); const user = { name: \"Bob\" }; Object.seal(user); user.name = \"Alice\"; user.age = 25; console.log(user.name); console.log(user.age);",
+      "codeLanguage": "javascript",
+      "output": "active\nAlice\nundefined",
+      "proTip": "Always check if an object is frozen using Object.isFrozen() before attempting modifications in complex state management systems.",
+      "hash": "98ad1b63d182"
+    },
+    {
+      "id": "learn_js_guide_085",
+      "section": "Advanced Data Management",
+      "title": "URL and URLSearchParams API",
+      "summary": "The URL and URLSearchParams APIs provide a robust, built-in way to parse and manipulate web addresses and their query parameters. This replaces manual string splitting and regex for handling complex URL structures and search queries.",
+      "bullets": [
+        "The URL constructor validates and breaks down a string into components like host and pathname.",
+        "URLSearchParams allows you to easily get, set, and delete query parameters.",
+        "These APIs automatically handle URL encoding and decoding for special characters."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const myUrl = new URL(\"https://example.com/search?q=js&page=1\"); const params = myUrl.searchParams; params.set(\"q\", \"javascript\"); params.append(\"sort\", \"desc\"); console.log(myUrl.toString()); console.log(params.get(\"page\"));",
+      "codeLanguage": "javascript",
+      "output": "https://example.com/search?q=javascript&page=1&sort=desc\n1",
+      "proTip": "Use the .toString() method on a URL object to get a properly formatted and encoded URL string for network requests.",
+      "hash": "f4c3309c20ac"
     }
   ]
 }

@@ -380,6 +380,74 @@
           "hint": "Reducing layout thrashing by performing off-screen DOM manipulation before injection."
         }
       ]
+    },
+    {
+      "section": "Modern Language Enhancements",
+      "topics": [
+        {
+          "title": "Logical Assignment Operators",
+          "hint": "Using ??=, ||=, and &&= for concise conditional assignments"
+        },
+        {
+          "title": "BigInt and Arbitrary-Precision Math",
+          "hint": "Handling integers beyond the safe limit and numeric separators for readability"
+        },
+        {
+          "title": "JSON Replacer and Reviver",
+          "hint": "Advanced serialization and parsing using the second argument of stringify and parse"
+        }
+      ]
+    },
+    {
+      "section": "Granular Function Patterns",
+      "topics": [
+        {
+          "title": "Default Parameters and Parameter Destructuring",
+          "hint": "Setting fallback values and extracting properties directly within function signatures"
+        },
+        {
+          "title": "IIFE (Immediately Invoked Function Expressions)",
+          "hint": "Creating private scopes and the module pattern before ES modules"
+        },
+        {
+          "title": "Callback Functions and Higher-Order Logic",
+          "hint": "Passing functions as arguments and returning functions to create abstractions"
+        }
+      ]
+    },
+    {
+      "section": "Advanced Data Management",
+      "topics": [
+        {
+          "title": "Deep Cloning with structuredClone",
+          "hint": "Native deep copying of objects and arrays vs shallow copies and JSON hacks"
+        },
+        {
+          "title": "Object Immutability: Freeze vs Seal",
+          "hint": "Preventing extensions, deletions, and modifications with Object.freeze and Object.seal"
+        },
+        {
+          "title": "URL and URLSearchParams API",
+          "hint": "Parsing, constructing, and manipulating browser URLs and query strings programmatically"
+        }
+      ]
+    },
+    {
+      "section": "Browser Environment & Navigation",
+      "topics": [
+        {
+          "title": "History API and Client-Side Routing",
+          "hint": "Managing the session history stack with pushState, replaceState, and popstate events"
+        },
+        {
+          "title": "Pointer Events and Gesture Handling",
+          "hint": "Unified handling of mouse, touch, and pen input for responsive interfaces"
+        },
+        {
+          "title": "Scheduling with requestIdleCallback",
+          "hint": "Executing non-essential background tasks during browser idle periods to improve responsiveness"
+        }
+      ]
     }
   ]
 }
