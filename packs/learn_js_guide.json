@@ -2,7 +2,7 @@
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
   "version": "2.0.0",
-  "updatedAt": "2026-11-29T16:53:59.664Z",
+  "updatedAt": "2026-11-29T17:02:07.467Z",
   "lessons": [
     {
       "id": "js_lesson_001",
@@ -768,6 +768,209 @@
       "output": "<img src=\"x\" onerror=\"alert(1)\">",
       "proTip": "Never use innerHTML with untrusted user data; always prefer textContent or a dedicated sanitization library like DOMPurify.",
       "hash": "a2ddf1d2ce13"
+    },
+    {
+      "id": "learn_js_guide_043",
+      "section": "Architecture and Security",
+      "title": "Memoization and Optimization",
+      "summary": "Memoization is an optimization technique that speeds up applications by caching the results of expensive function calls. When the function is called again with the same arguments, the system returns the cached result instead of re-calculating it. This is essential for performance in data-heavy or recursive operations.",
+      "bullets": [
+        "Reduces redundant CPU cycles by storing previous outputs in a lookup table",
+        "Ideal for pure functions where the same input always produces the same output",
+        "Significantly improves the performance of recursive algorithms like Fibonacci sequences",
+        "Balances time complexity against space complexity by using more memory for faster speed"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const memoize = (fn) => {\n  const cache = {};\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (key in cache) {\n      console.log('Fetching from cache');\n      return cache[key];\n    }\n    console.log('Calculating result');\n    const result = fn(...args);\n    cache[key] = result;\n    return result;\n  };\n};\n\nconst add = (a, b) => a + b;\nconst memoizedAdd = memoize(add);\n\nconsole.log(memoizedAdd(10, 5));\nconsole.log(memoizedAdd(10, 5));",
+      "codeLanguage": "javascript",
+      "output": "Calculating result\n15\nFetching from cache\n15",
+      "proTip": "Only memoize pure functions; if a function depends on external variables that change, the cache will become stale and return incorrect data.",
+      "hash": "914ef9fd31ae"
+    },
+    {
+      "id": "learn_js_guide_045",
+      "section": "JavaScript Engine & Performance Internals",
+      "title": "JavaScript Engines & V8 Architecture",
+      "summary": "Modern engines like V8 use Just-In-Time (JIT) compilation to transform JavaScript into highly optimized machine code. The process involves the Ignition interpreter for fast startup and the TurboFan compiler for optimizing 'hot' code paths based on runtime data.",
+      "bullets": [
+        "Ignition generates bytecode from source code to allow immediate execution",
+        "TurboFan monitors frequently run code and recompiles it into optimized machine code",
+        "Hidden Classes (Shapes) allow the engine to optimize property access in objects",
+        "Deoptimization occurs when the engine's assumptions about data types are proven wrong"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 6,
+      "code": "function User(name, age) {\n  this.name = name;\n  this.age = age;\n}\n\nconst user1 = new User('Alice', 25);\nconst user2 = new User('Bob', 30);\n\n// Adding a property in a different order breaks the Hidden Class optimization\nuser2.email = 'bob@example.com';\n\nconsole.log(user1.name);\nconsole.log(user2.name);",
+      "codeLanguage": "javascript",
+      "output": "Alice\nBob",
+      "proTip": "Always initialize object properties in the constructor in the same order to help V8 reuse Hidden Classes and optimize property lookups.",
+      "hash": "7b266598897d"
+    },
+    {
+      "id": "learn_js_guide_047",
+      "section": "JavaScript Engine & Performance Internals",
+      "title": "Performance Profiling & Optimization",
+      "summary": "Performance profiling is the practice of analyzing code execution to identify bottlenecks, memory leaks, and rendering delays. Using tools like Chrome DevTools, developers can visualize the call stack and measure Core Web Vitals to ensure a smooth user experience.",
+      "bullets": [
+        "Flame Graphs help identify 'Long Tasks' that block the main thread for over 50ms",
+        "Layout Thrashing happens when you read and write DOM properties in a tight loop",
+        "Core Web Vitals like LCP and CLS measure perceived loading speed and visual stability",
+        "Memory snapshots help detect detached DOM nodes and memory leaks"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "// Bad Practice: Layout Thrashing\nfunction resizeAll(elements) {\n  for (let i = 0; i < elements.length; i++) {\n    // Reading offsetWidth triggers a reflow\n    const width = elements[i].offsetWidth;\n    // Writing style triggers another reflow\n    elements[i].style.height = width + 'px';\n  }\n}\n\nconsole.log('Profiling identifies this loop as a bottleneck');",
+      "codeLanguage": "javascript",
+      "output": "Profiling identifies this loop as a bottleneck",
+      "proTip": "Use the 'Performance' tab in Chrome DevTools to record a trace; look for red bars at the top which indicate frame drops and main-thread blocking.",
+      "hash": "6a8526e9c39d"
+    },
+    {
+      "id": "learn_js_guide_049",
+      "section": "JavaScript Engine & Performance Internals",
+      "title": "High-Performance Animations",
+      "summary": "Creating smooth animations requires staying within the browser's frame budget, typically 16.6ms for 60fps. By using requestAnimationFrame instead of setTimeout, you ensure that visual updates are synchronized with the display's refresh rate.",
+      "bullets": [
+        "requestAnimationFrame pauses when the user switches tabs, saving CPU and battery",
+        "Hardware acceleration can be triggered by using CSS transforms and opacity",
+        "Avoid animating properties like 'top', 'left', or 'margin' as they trigger layout reflows",
+        "The compositor thread handles transforms separately from the main execution thread"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "let position = 0;\nconst element = { style: { transform: '' } };\n\nfunction animate(timestamp) {\n  position += 2;\n  element.style.transform = `translateX(${position}px)`;\n\n  if (position < 100) {\n    window.requestAnimationFrame(animate);\n  } else {\n    console.log('Animation Complete');\n  }\n}\n\nwindow.requestAnimationFrame(animate);",
+      "codeLanguage": "javascript",
+      "output": "Animation Complete",
+      "proTip": "Use the CSS property 'will-change: transform' to inform the browser to promote an element to its own layer, reducing the cost of repaints.",
+      "hash": "996364157985"
+    },
+    {
+      "id": "learn_js_guide_051",
+      "section": "Modern Tooling & Development Workflow",
+      "title": "Module Bundlers & Transpilation",
+      "summary": "Modern web development uses tools like Vite and Webpack to combine multiple JavaScript files and assets into optimized bundles for the browser. Transpilers like Babel convert modern ES6+ code into older versions for compatibility, while tree shaking removes unused code to reduce file size.",
+      "bullets": [
+        "Bundlers combine JS, CSS, and images into optimized files to reduce HTTP requests.",
+        "Babel ensures modern syntax runs on older browsers by transpiling it to ES5.",
+        "Tree shaking improves performance by automatically eliminating dead or unused code.",
+        "Vite uses native ES modules to provide an extremely fast development experience."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "// Example of an ES Module export/import that a bundler processes\n// math.js\nexport const add = (a, b) => a + b;\nexport const unused = () => 'I will be tree-shaken';\n\n// main.js\nimport { add } from './math.js';\nconsole.log(add(5, 10));",
+      "codeLanguage": "javascript",
+      "output": "15",
+      "proTip": "Use Vite for new projects; its 'Hot Module Replacement' is significantly faster than older tools like Webpack because it doesn't rebuild the entire bundle on every save.",
+      "hash": "3b06877bbaf7"
+    },
+    {
+      "id": "learn_js_guide_053",
+      "section": "Modern Tooling & Development Workflow",
+      "title": "Testing Methodologies",
+      "summary": "Testing ensures code reliability through Unit tests for individual functions and End-to-End (E2E) tests for user journeys. Tools like Jest provide frameworks for assertions and mocking, while Playwright automates real browsers to simulate user interactions.",
+      "bullets": [
+        "Unit tests focus on small, isolated pieces of logic using frameworks like Jest or Vitest.",
+        "Mocking allows you to simulate external dependencies like API calls or databases.",
+        "Test-Driven Development (TDD) is a workflow where you write tests before the actual code.",
+        "E2E testing with Playwright verifies that the entire application works from the user's perspective."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "// A simple Jest unit test example\nconst calculateTotal = (price, tax) => price + (price * tax);\n\ntest('calculates total with 10% tax', () => {\n  expect(calculateTotal(100, 0.1)).toBe(110);\n});",
+      "codeLanguage": "javascript",
+      "output": "PASS ./math.test.js\n✓ calculates total with 10% tax (3 ms)",
+      "proTip": "Don't aim for 100% test coverage; focus your testing efforts on complex business logic and edge cases rather than trivial code.",
+      "hash": "3965a1d4811a"
+    },
+    {
+      "id": "learn_js_guide_055",
+      "section": "Advanced Web Platform APIs",
+      "title": "Service Workers & PWA",
+      "summary": "Service Workers are background scripts that enable Progressive Web App (PWA) features like offline support and push notifications. They act as a proxy between the browser and the network, allowing developers to intercept requests and manage the Cache API for instant loading.",
+      "bullets": [
+        "Service Workers run in a separate thread from the UI and cannot access the DOM directly.",
+        "The Cache API allows you to store network responses for offline-first strategies.",
+        "PWAs can be installed on mobile home screens and provide a native-app-like experience.",
+        "Push Notifications allow apps to re-engage users even when the browser tab is closed."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 6,
+      "code": "// Registering a Service Worker in the main script\nif ('serviceWorker' in navigator) {\n  window.addEventListener('load', () => {\n    navigator.serviceWorker.register('/sw.js')\n      .then(reg => console.log('Service Worker registered!'))\n      .catch(err => console.log('Registration failed:', err));\n  });\n}",
+      "codeLanguage": "javascript",
+      "output": "Service Worker registered!",
+      "proTip": "Service Workers require HTTPS to function (except on localhost) because they have the power to intercept and modify all network requests.",
+      "hash": "9c8aba9f6d83"
+    },
+    {
+      "id": "learn_js_guide_057",
+      "section": "Advanced Web Platform APIs",
+      "title": "Web Animations API (WAAPI)",
+      "summary": "The Web Animations API provides a common language for browsers and developers to describe animations on DOM elements. It combines the power of CSS animations with the flexibility of JavaScript, allowing for programmatic control over playback, timing, and keyframes.",
+      "bullets": [
+        "Uses the animate() method to define keyframes and timing options directly on elements.",
+        "Returns an Animation object that provides methods like play(), pause(), and reverse().",
+        "Offers better performance and control than traditional setInterval or requestAnimationFrame for simple transitions."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const box = document.querySelector('.box');\nconst animation = box.animate([\n  { transform: 'translateX(0px)', opacity: 1 },\n  { transform: 'translateX(100px)', opacity: 0 }\n], {\n  duration: 1000,\n  iterations: Infinity,\n  direction: 'alternate'\n});\n\nanimation.pause();\nsetTimeout(() => animation.play(), 2000);",
+      "codeLanguage": "javascript",
+      "proTip": "Use the 'finished' promise on the animation object to trigger logic exactly when an animation completes without using event listeners.",
+      "hash": "5ff1b52d86e3"
+    },
+    {
+      "id": "learn_js_guide_059",
+      "section": "Advanced Web Platform APIs",
+      "title": "Accessibility (A11y) in JavaScript",
+      "summary": "Accessibility in JavaScript involves managing how assistive technologies interact with dynamic content. This includes handling focus transitions, updating ARIA attributes, and ensuring that custom widgets are fully navigable via keyboard.",
+      "bullets": [
+        "Manage focus manually using element.focus() when modals open or content changes dynamically.",
+        "Use aria-live regions to announce dynamic updates to screen reader users without moving their focus.",
+        "Ensure all interactive elements are reachable via the Tab key and respond to Enter and Space keys."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "const status = document.getElementById('status-message');\nfunction updateStatus(text) {\n  status.textContent = text;\n  status.setAttribute('aria-live', 'polite');\n}\n\nconst closeBtn = document.querySelector('.close-modal');\ncloseBtn.addEventListener('keydown', (e) => {\n  if (e.key === 'Escape') closeModal();\n});",
+      "codeLanguage": "javascript",
+      "proTip": "Never remove focus from the page entirely; always move it to a logical next element to prevent 'focus traps' that frustrate keyboard users.",
+      "hash": "b232dd2629ed"
+    },
+    {
+      "id": "learn_js_guide_061",
+      "section": "Architecture & Environment",
+      "title": "State Management Patterns",
+      "summary": "State management patterns provide a structured way to handle data changes across an application. By using unidirectional data flow or reactive patterns like Signals and Observables, developers can ensure that the UI stays in sync with the underlying data model predictably.",
+      "bullets": [
+        "Unidirectional data flow ensures data moves in one direction, making debugging and state tracking easier.",
+        "The Pub/Sub pattern allows different parts of an app to communicate without being tightly coupled.",
+        "Signals and Observables provide reactive ways to automatically update the UI when specific data points change."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "class Store {\n  constructor(initialState) {\n    this.state = initialState;\n    this.listeners = [];\n  }\n  subscribe(fn) {\n    this.listeners.push(fn);\n  }\n  setState(newState) {\n    this.state = { ...this.state, ...newState };\n    this.listeners.forEach(fn => fn(this.state));\n  }\n}\n\nconst myStore = new Store({ count: 0 });\nmyStore.subscribe(state => console.log('State changed:', state.count));\nmyStore.setState({ count: 1 });",
+      "codeLanguage": "javascript",
+      "output": "State changed: 1",
+      "proTip": "Keep your state 'normalized' or flat to avoid complex nested updates that can lead to performance bottlenecks and difficult bugs.",
+      "hash": "664e87a43ceb"
+    },
+    {
+      "id": "learn_js_guide_063",
+      "section": "Architecture & Environment",
+      "title": "Node.js & Server-Side JavaScript",
+      "summary": "Node.js allows JavaScript to run on the server, providing access to the file system, network, and operating system. It uses an event-driven, non-blocking I/O model, making it efficient for data-intensive real-time applications.",
+      "bullets": [
+        "The Event Emitter class is core to Node.js, allowing objects to emit and listen for custom events.",
+        "CommonJS (require) and ES Modules (import) are the two primary ways to manage code dependencies.",
+        "The 'fs' module provides APIs for interacting with the file system in both synchronous and asynchronous ways."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 6,
+      "code": "const fs = require('fs');\nconst EventEmitter = require('events');\nconst myEmitter = new EventEmitter();\n\nmyEmitter.on('done', () => console.log('File operation finished!'));\n\nfs.writeFile('test.txt', 'Hello Node!', (err) => {\n  if (err) throw err;\n  myEmitter.emit('done');\n});",
+      "codeLanguage": "javascript",
+      "output": "File operation finished!",
+      "proTip": "Always prefer asynchronous (non-blocking) methods in Node.js to prevent the event loop from stalling and keeping your server responsive.",
+      "hash": "ff0cd618567e"
     }
   ]
 }

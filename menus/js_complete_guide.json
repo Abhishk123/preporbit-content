@@ -244,6 +244,74 @@
           "hint": "Result caching, computational efficiency, and expensive task optimization"
         }
       ]
+    },
+    {
+      "section": "JavaScript Engine & Performance Internals",
+      "topics": [
+        {
+          "title": "JavaScript Engines & V8 Architecture",
+          "hint": "JIT compilation, Ignition interpreter, TurboFan compiler, and Hidden Classes"
+        },
+        {
+          "title": "Performance Profiling & Optimization",
+          "hint": "Chrome DevTools Flame Graphs, Layout Thrashing, and Core Web Vitals"
+        },
+        {
+          "title": "High-Performance Animations",
+          "hint": "requestAnimationFrame, frame budget, and hardware acceleration"
+        }
+      ]
+    },
+    {
+      "section": "Modern Tooling & Development Workflow",
+      "topics": [
+        {
+          "title": "Module Bundlers & Transpilation",
+          "hint": "Vite, Webpack, Babel, Tree Shaking, and Code Splitting"
+        },
+        {
+          "title": "Package Management & Ecosystem",
+          "hint": "npm/yarn/pnpm, Semantic Versioning (SemVer), and lockfiles"
+        },
+        {
+          "title": "Testing Methodologies",
+          "hint": "Unit testing with Jest, Mocking, TDD, and E2E testing with Playwright"
+        }
+      ]
+    },
+    {
+      "section": "Advanced Web Platform APIs",
+      "topics": [
+        {
+          "title": "Service Workers & PWA",
+          "hint": "Cache API, Offline-first strategies, and Push Notifications"
+        },
+        {
+          "title": "Web Animations API (WAAPI)",
+          "hint": "KeyframeEffect, Animation objects, and programmatic playback control"
+        },
+        {
+          "title": "Accessibility (A11y) in JavaScript",
+          "hint": "Focus management, ARIA live regions, and keyboard navigation patterns"
+        }
+      ]
+    },
+    {
+      "section": "Architecture & Environment",
+      "topics": [
+        {
+          "title": "State Management Patterns",
+          "hint": "Unidirectional data flow, Signals, Observables, and Pub/Sub"
+        },
+        {
+          "title": "Node.js & Server-Side JavaScript",
+          "hint": "Event Emitter, CommonJS vs ESM, and basic File System (fs) operations"
+        },
+        {
+          "title": "Web Components Lifecycle",
+          "hint": "connectedCallback, disconnectedCallback, and attributeChangedCallback"
+        }
+      ]
     }
   ]
 }
