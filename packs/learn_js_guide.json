@@ -2,7 +2,7 @@
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
   "version": "2.0.0",
-  "updatedAt": "2026-11-29T15:45:00Z",
+  "updatedAt": "2026-11-29T16:51:37.501Z",
   "lessons": [
     {
       "id": "js_lesson_001",
@@ -327,6 +327,225 @@
       "output": "Query: js",
       "proTip": "Notice that 'j' was cancelled and only 'js' ran after the 200ms pause — saving unnecessary API calls.",
       "hash": "js18debounce"
+    },
+    {
+      "id": "learn_js_guide_019",
+      "section": "Functions & Scope",
+      "title": "Function Declarations, Expressions & Arrow Functions",
+      "summary": "JavaScript offers multiple ways to define functions, each with unique behavior regarding hoisting and 'this' binding. Arrow functions provide a concise syntax and inherit 'this' from their surrounding lexical scope, unlike traditional functions which define their own context.",
+      "bullets": [
+        "Function declarations are hoisted, while expressions and arrow functions are not.",
+        "Arrow functions do not have their own 'this' context, making them ideal for callbacks.",
+        "Arrow functions allow for implicit returns in single-line expressions without the return keyword.",
+        "Use declarations for general utility and arrows for methods needing lexical 'this' or short logic."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const add = (a, b) => a + b;\nconst person = {\n  name: 'Alice',\n  greet: function() {\n    setTimeout(() => console.log('Hi ' + this.name), 100);\n  }\n};\nperson.greet();\nconsole.log(add(5, 3));",
+      "codeLanguage": "javascript",
+      "output": "Hi Alice\n8",
+      "proTip": "Use arrow functions for callbacks to avoid 'that = this' or '.bind(this)' hacks when accessing the outer scope's context.",
+      "hash": "e1611ab344ba"
+    },
+    {
+      "id": "learn_js_guide_021",
+      "section": "Object-Oriented Programming (OOP)",
+      "title": "Prototypes and Prototype Chain",
+      "summary": "JavaScript uses a prototype-based inheritance model where objects inherit properties and methods from a prototype object. The prototype chain is the series of links from an object to its prototype, ending at null, which the engine traverses to find properties.",
+      "bullets": [
+        "Every object has a hidden __proto__ property pointing to its prototype object.",
+        "The 'prototype' property on constructor functions defines what instances will inherit.",
+        "Property shadowing occurs when an object has a property with the same name as its prototype.",
+        "The chain is traversed upwards until the property is found or the end (null) is reached."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "function Animal(name) {\n  this.name = name;\n}\nAnimal.prototype.speak = function() {\n  return this.name + ' makes a noise.';\n};\nconst dog = new Animal('Dog');\nconsole.log(dog.speak());\nconsole.log(Object.getPrototypeOf(dog) === Animal.prototype);",
+      "codeLanguage": "javascript",
+      "output": "Dog makes a noise.\ntrue",
+      "proTip": "Avoid modifying built-in prototypes like Array.prototype as it can cause unexpected bugs and compatibility issues with other libraries.",
+      "hash": "f3b7c46426e5"
+    },
+    {
+      "id": "learn_js_guide_023",
+      "section": "Object-Oriented Programming (OOP)",
+      "title": "ES6 Classes and Private Fields",
+      "summary": "ES6 Classes provide a cleaner syntax for creating objects and handling inheritance compared to prototype-based syntax. Modern JavaScript now supports private fields using the '#' prefix, ensuring true encapsulation within the class structure.",
+      "bullets": [
+        "The constructor method initializes new instances and super() calls the parent constructor.",
+        "Getters and setters allow controlled access and validation for object properties.",
+        "Private fields (e.g., #balance) cannot be accessed or modified from outside the class scope.",
+        "Classes are 'syntactic sugar' over JavaScript's existing prototype-based inheritance system."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "class BankAccount {\n  #balance = 0;\n  constructor(owner) {\n    this.owner = owner;\n  }\n  deposit(amount) {\n    this.#balance += amount;\n  }\n  get balance() {\n    return `Balance: ${this.#balance}`;\n  }\n}\nconst myAcc = new BankAccount('John');\nmyAcc.deposit(150);\nconsole.log(myAcc.balance);",
+      "codeLanguage": "javascript",
+      "output": "Balance: 150",
+      "proTip": "Use private fields (#) instead of underscore conventions (_variable) to enforce hard privacy that the engine actually protects.",
+      "hash": "a24cd3137a28"
+    },
+    {
+      "id": "learn_js_guide_025",
+      "section": "Advanced Functional & Meta-programming",
+      "title": "Recursion and Stack Management",
+      "summary": "Recursion is a technique where a function calls itself to solve smaller instances of the same problem. To prevent infinite loops and stack overflow errors, every recursive function must have a base case and manage the execution stack efficiently.",
+      "bullets": [
+        "A base case is essential to stop the recursion and return a final value.",
+        "Each recursive call adds a new frame to the execution stack, consuming memory.",
+        "Tail Call Optimization (TCO) can optimize specific recursive patterns in supported environments.",
+        "Recursion is often cleaner than loops for processing hierarchical data like trees or nested objects."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 6,
+      "code": "function factorial(n) {\n  if (n <= 1) return 1;\n  return n * factorial(n - 1);\n}\nconsole.log(factorial(5));\n\nfunction countDown(n) {\n  if (n < 0) return;\n  console.log(n);\n  countDown(n - 1);\n}\ncountDown(2);",
+      "codeLanguage": "javascript",
+      "output": "120\n2\n1\n0",
+      "proTip": "Always identify and test your base case first to avoid the 'Maximum call stack size exceeded' error.",
+      "hash": "f8f007cb62b8"
+    },
+    {
+      "id": "learn_js_guide_027",
+      "section": "Advanced Functional & Meta-programming",
+      "title": "Generators and Iterators",
+      "summary": "Generators are special functions that can be paused and resumed, allowing for efficient handling of data streams and custom iteration logic. By using the function* syntax and the yield keyword, developers can produce a sequence of values over time rather than all at once.",
+      "bullets": [
+        "Generators return an Iterator object which follows the next() protocol.",
+        "The Symbol.iterator property allows any object to become iterable for use in for...of loops.",
+        "Yielding values allows for lazy evaluation, which saves memory when dealing with large datasets."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "function* countSteps() {\n  yield 'Step 1';\n  yield 'Step 2';\n  return 'Finished';\n}\n\nconst iterator = countSteps();\nconsole.log(iterator.next().value);\nconsole.log(iterator.next().value);\nconsole.log(iterator.next().done);",
+      "codeLanguage": "javascript",
+      "output": "Step 1\nStep 2\ntrue",
+      "proTip": "Use generators to handle infinite sequences or to pause asynchronous workflows without blocking the main execution thread.",
+      "hash": "bf979edcd482"
+    },
+    {
+      "id": "learn_js_guide_029",
+      "section": "Advanced Functional & Meta-programming",
+      "title": "Proxy and Reflect APIs",
+      "summary": "The Proxy object allows you to create a wrapper for another object to intercept and redefine fundamental operations like property lookup, assignment, and enumeration. The Reflect API provides static methods for these same operations, making it easier to forward actions to the original target object.",
+      "bullets": [
+        "Traps are methods in the handler object that intercept operations like 'get', 'set', and 'deleteProperty'.",
+        "Reflect methods return booleans or the requested values, providing a cleaner alternative to older Object methods.",
+        "Proxies are ideal for data validation, logging, and implementing reactive state management."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 6,
+      "code": "const user = { name: 'John' };\nconst handler = {\n  get: (target, prop) => {\n    return prop in target ? target[prop] : 'Property does not exist';\n  }\n};\n\nconst proxyUser = new Proxy(user, handler);\nconsole.log(proxyUser.name);\nconsole.log(proxyUser.age);",
+      "codeLanguage": "javascript",
+      "output": "John\nProperty does not exist",
+      "proTip": "Always use Reflect inside your Proxy traps to ensure the default behavior of the operation is preserved if you don't intend to change it.",
+      "hash": "5a22cb305b82"
+    },
+    {
+      "id": "learn_js_guide_031",
+      "section": "Browser APIs and DOM Deep Dive",
+      "title": "DOM Event Flow",
+      "summary": "Events in the DOM follow a specific lifecycle: Capturing (moving down from the root), Target (reaching the element), and Bubbling (moving back up to the root). Understanding this flow allows developers to manage interactions efficiently across nested elements.",
+      "bullets": [
+        "Event Bubbling is the default behavior where an event triggers on the child and then its parents.",
+        "Event Delegation involves attaching a single listener to a parent to manage events for multiple children.",
+        "stopPropagation() can be used to prevent an event from continuing its journey through the capture or bubble phases."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const parent = { addEventListener: (type, cb) => {} }; // Mock DOM\n// Real usage:\ndocument.addEventListener('click', (event) => {\n  if (event.target.matches('.btn-delete')) {\n    console.log('Delete button clicked via delegation');\n  }\n});",
+      "codeLanguage": "javascript",
+      "output": "Delete button clicked via delegation",
+      "proTip": "Prefer event delegation for dynamic lists; it uses less memory and handles new items automatically without needing new listeners.",
+      "hash": "bad36a007998"
+    },
+    {
+      "id": "learn_js_guide_033",
+      "section": "Browser APIs and DOM Deep Dive",
+      "title": "Web Storage and Persistence",
+      "summary": "Web Storage provides mechanisms for browsers to store key-value pairs locally. LocalStorage persists data indefinitely until manually cleared, while SessionStorage only maintains data for the duration of the page session.",
+      "bullets": [
+        "LocalStorage is shared across all tabs from the same origin and survives browser restarts.",
+        "SessionStorage is unique to a specific tab and is destroyed when the tab is closed.",
+        "IndexedDB is a more powerful, asynchronous database for storing large amounts of structured data."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "localStorage.setItem('theme', 'dark');\nconst currentTheme = localStorage.getItem('theme');\nconsole.log('Theme is:', currentTheme);\n\n// Storing objects requires JSON conversion\nconst settings = { volume: 80 };\nlocalStorage.setItem('settings', JSON.stringify(settings));\nconsole.log(JSON.parse(localStorage.getItem('settings')).volume);",
+      "codeLanguage": "javascript",
+      "output": "Theme is: dark\n80",
+      "proTip": "Web Storage only stores strings. Always use JSON.stringify() when saving objects and JSON.parse() when retrieving them.",
+      "hash": "035a322ec71a"
+    },
+    {
+      "id": "learn_js_guide_035",
+      "section": "Browser APIs and DOM Deep Dive",
+      "title": "Intersection and Resize Observers",
+      "summary": "These modern APIs provide an efficient way to track element visibility and size changes without the performance overhead of scroll or resize event listeners. IntersectionObserver detects when an element enters or leaves the viewport, while ResizeObserver monitors changes to an element's content box or border box dimensions.",
+      "bullets": [
+        "IntersectionObserver is ideal for lazy-loading images and implementing infinite scroll.",
+        "ResizeObserver allows components to respond to their own size changes rather than the window size.",
+        "Both observers run asynchronously, preventing main-thread jank during heavy UI updates."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      console.log('Element is now visible!');\n    }\n  });\n}, { threshold: 0.5 });\n\nconst target = document.createElement('div');\ndocument.body.appendChild(target);\nobserver.observe(target);",
+      "codeLanguage": "javascript",
+      "output": "Element is now visible!",
+      "proTip": "Always call observer.disconnect() when a component unmounts to prevent memory leaks and unnecessary background processing.",
+      "hash": "4848dbdb9afa"
+    },
+    {
+      "id": "learn_js_guide_037",
+      "section": "Performance and Specialized Tools",
+      "title": "Memory Management",
+      "summary": "JavaScript uses an automatic process called Garbage Collection to manage memory, primarily utilizing the 'Mark-and-Sweep' algorithm. It identifies objects that are no longer 'reachable' from the root (global object) and reclaims their space to prevent the application from crashing.",
+      "bullets": [
+        "Memory leaks often occur due to forgotten global variables, active timers, or detached DOM nodes.",
+        "Reachability is the core concept: if an object cannot be accessed via a chain of references, it is deleted.",
+        "Closures can inadvertently keep large objects in memory if not handled carefully."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "let user = { name: 'Alex', data: new Array(1000).fill('data') };\nuser = null; // The object is now unreachable\n\nfunction createLeak() {\n  const largeData = new Array(1000).fill('leak');\n  return () => console.log('Closure active');\n}\nconst leakFunc = createLeak(); // largeData stays in memory because of the returned function",
+      "codeLanguage": "javascript",
+      "proTip": "Use WeakMap and WeakSet for object references that should not prevent garbage collection when the object is otherwise unreferenced.",
+      "hash": "86214afd666c"
+    },
+    {
+      "id": "learn_js_guide_039",
+      "section": "Performance and Specialized Tools",
+      "title": "Web Workers",
+      "summary": "Web Workers allow you to run script operations in a background thread separate from the main execution thread of a web application. This enables heavy computations to be performed without blocking the user interface, ensuring the page remains responsive.",
+      "bullets": [
+        "Workers run in a different global context and cannot access the DOM directly.",
+        "Communication between the main thread and workers happens via the postMessage() method.",
+        "They are perfect for tasks like image processing, large dataset sorting, or complex mathematical calculations."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "// Main Thread Logic\nconst workerCode = 'onmessage = (e) => postMessage(e.data * 2);';\nconst blob = new Blob([workerCode], { type: 'application/javascript' });\nconst worker = new Worker(URL.createObjectURL(blob));\n\nworker.onmessage = (e) => console.log('Result from worker:', e.data);\nworker.postMessage(25);",
+      "codeLanguage": "javascript",
+      "output": "Result from worker: 50",
+      "proTip": "Avoid passing massive objects to workers frequently; the data is cloned by default, which can be slow. Use Transferable Objects for high-performance data transfer.",
+      "hash": "99644360cc44"
+    },
+    {
+      "id": "learn_js_guide_041",
+      "section": "Performance and Specialized Tools",
+      "title": "Regular Expressions (RegExp)",
+      "summary": "Regular Expressions are patterns used to match character combinations in strings. In JavaScript, they are powerful tools for searching, replacing, and validating text using a specialized syntax that includes quantifiers, character classes, and assertions.",
+      "bullets": [
+        "Capture groups (parentheses) allow you to extract specific portions of a matched string.",
+        "Lookaheads (?=) and lookbehinds (?<=) verify patterns without including them in the final match result.",
+        "Flags like 'g' (global), 'i' (case-insensitive), and 'u' (unicode) modify how the search is performed."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 6,
+      "code": "const text = 'Price: $150.00';\nconst regex = /(?<=\\$)\\d+/; // Positive lookbehind for '$' followed by digits\n\nconst match = text.match(regex);\nif (match) {\n  console.log('Extracted Price:', match[0]);\n}\n\nconst emailRegex = /^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$/;\nconsole.log('Is valid email:', emailRegex.test('test@example.com'));",
+      "codeLanguage": "javascript",
+      "output": "Extracted Price: 150\nIs valid email: true",
+      "proTip": "Use the 'y' (sticky) flag for high-performance parsing when you need to match starting exactly at the current index.",
+      "hash": "10c80472a4e7"
     }
   ]
 }

@@ -5,49 +5,171 @@
     {
       "section": "Fundamentals",
       "topics": [
-        { "title": "Variables: var, let, and const", "hint": "block scope, hoisting, and reassignment" },
-        { "title": "Data Types & typeof Operator", "hint": "primitives vs reference types, null quirk" },
-        { "title": "Operators & Type Coercion", "hint": "== vs ===, nullish coalescing ??, optional chaining ?." }
+        {
+          "title": "Variables: var, let, and const",
+          "hint": "block scope, hoisting, and reassignment"
+        },
+        {
+          "title": "Data Types & typeof Operator",
+          "hint": "primitives vs reference types, null quirk"
+        },
+        {
+          "title": "Operators & Type Coercion",
+          "hint": "== vs ===, nullish coalescing ??, optional chaining ?."
+        }
       ]
     },
     {
       "section": "Control Flow & Loops",
       "topics": [
-        { "title": "Conditionals: if/else, switch & Ternary", "hint": "truthy/falsy values and clean branching" },
-        { "title": "Loops: for, while, for...of & for...in", "hint": "when to use for...of vs for...in, break & continue" },
-        { "title": "Error Handling with try / catch / finally", "hint": "throwing custom Error objects and cleanup" }
+        {
+          "title": "Conditionals: if/else, switch & Ternary",
+          "hint": "truthy/falsy values and clean branching"
+        },
+        {
+          "title": "Loops: for, while, for...of & for...in",
+          "hint": "when to use for...of vs for...in, break & continue"
+        },
+        {
+          "title": "Error Handling with try / catch / finally",
+          "hint": "throwing custom Error objects and cleanup"
+        }
       ]
     },
     {
       "section": "Functions & Scope",
       "topics": [
-        { "title": "Function Declarations, Expressions & Arrow Functions", "hint": "this binding differences and implicit return" },
-        { "title": "Closures & Lexical Scope", "hint": "data privacy, factory functions, and memory awareness" },
-        { "title": "Hoisting & Temporal Dead Zone (TDZ)", "hint": "how JS allocates memory before execution" }
+        {
+          "title": "Function Declarations, Expressions & Arrow Functions",
+          "hint": "this binding differences and implicit return"
+        },
+        {
+          "title": "Closures & Lexical Scope",
+          "hint": "data privacy, factory functions, and memory awareness"
+        },
+        {
+          "title": "Hoisting & Temporal Dead Zone (TDZ)",
+          "hint": "how JS allocates memory before execution"
+        }
       ]
     },
     {
       "section": "Arrays & Objects",
       "topics": [
-        { "title": "Array Essentials: map, filter & reduce", "hint": "immutable transformations and chaining" },
-        { "title": "Objects, Methods & the this Keyword", "hint": "object literals, call/apply/bind" },
-        { "title": "Destructuring, Spread & Rest Operators", "hint": "cloning objects/arrays and default values" }
+        {
+          "title": "Array Essentials: map, filter & reduce",
+          "hint": "immutable transformations and chaining"
+        },
+        {
+          "title": "Objects, Methods & the this Keyword",
+          "hint": "object literals, call/apply/bind"
+        },
+        {
+          "title": "Destructuring, Spread & Rest Operators",
+          "hint": "cloning objects/arrays and default values"
+        }
       ]
     },
     {
       "section": "Async JavaScript",
       "topics": [
-        { "title": "Event Loop, Call Stack & Microtasks", "hint": "sync vs macrotasks (setTimeout) vs microtasks (Promises)" },
-        { "title": "Promises & Promise Combinators", "hint": "then/catch/finally, Promise.all, Promise.race, allSettled" },
-        { "title": "Async / Await with Error Handling", "hint": "clean async flows, fetch API, and parallel awaits" }
+        {
+          "title": "Event Loop, Call Stack & Microtasks",
+          "hint": "sync vs macrotasks (setTimeout) vs microtasks (Promises)"
+        },
+        {
+          "title": "Promises & Promise Combinators",
+          "hint": "then/catch/finally, Promise.all, Promise.race, allSettled"
+        },
+        {
+          "title": "Async / Await with Error Handling",
+          "hint": "clean async flows, fetch API, and parallel awaits"
+        }
       ]
     },
     {
       "section": "ES6+ & Patterns",
       "topics": [
-        { "title": "ES Modules: import & export", "hint": "named vs default exports and tree shaking" },
-        { "title": "Map, Set & WeakMap", "hint": "unique collections and non-string keys" },
-        { "title": "Debounce & Throttle Utilities", "hint": "rate-limiting search input and scroll handlers" }
+        {
+          "title": "ES Modules: import & export",
+          "hint": "named vs default exports and tree shaking"
+        },
+        {
+          "title": "Map, Set & WeakMap",
+          "hint": "unique collections and non-string keys"
+        },
+        {
+          "title": "Debounce & Throttle Utilities",
+          "hint": "rate-limiting search input and scroll handlers"
+        }
+      ]
+    },
+    {
+      "section": "Object-Oriented Programming (OOP)",
+      "topics": [
+        {
+          "title": "Prototypes and Prototype Chain",
+          "hint": "Prototype property, __proto__, shadowing, and inheritance mechanisms"
+        },
+        {
+          "title": "ES6 Classes and Private Fields",
+          "hint": "Constructor, super(), getters/setters, and private class members (#)"
+        }
+      ]
+    },
+    {
+      "section": "Advanced Functional & Meta-programming",
+      "topics": [
+        {
+          "title": "Recursion and Stack Management",
+          "hint": "Base cases, recursive patterns, and tail call optimization"
+        },
+        {
+          "title": "Generators and Iterators",
+          "hint": "Symbol.iterator, yield keyword, and custom iteration protocols"
+        },
+        {
+          "title": "Proxy and Reflect APIs",
+          "hint": "Traps, intercepting object operations, and meta-programming use cases"
+        }
+      ]
+    },
+    {
+      "section": "Browser APIs and DOM Deep Dive",
+      "topics": [
+        {
+          "title": "DOM Event Flow",
+          "hint": "Event bubbling, capturing, and efficient event delegation"
+        },
+        {
+          "title": "Web Storage and Persistence",
+          "hint": "LocalStorage, SessionStorage, and IndexedDB for complex data"
+        },
+        {
+          "title": "Intersection and Resize Observers",
+          "hint": "Efficiently tracking element visibility and dimension changes"
+        }
+      ]
+    },
+    {
+      "section": "Performance and Specialized Tools",
+      "topics": [
+        {
+          "title": "Memory Management",
+          "hint": "Garbage collection cycles, reachability, and identifying memory leaks"
+        },
+        {
+          "title": "Web Workers",
+          "hint": "Offloading heavy computations to background threads"
+        },
+        {
+          "title": "Regular Expressions (RegExp)",
+          "hint": "Pattern matching, lookaheads, lookbehinds, and capture groups"
+        },
+        {
+          "title": "Internationalization (Intl API)",
+          "hint": "Formatting dates, numbers, and currencies for global locales"
+        }
       ]
     }
   ]
