@@ -236,15 +236,25 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
     .filter((f) => f.endsWith('.json') && f !== 'registry.json' && f !== 'learn_registry.json');
 
   let hasErrors = false;
+  const summaryRows = [
+    '## Content Quality Analyzer',
+    '| Pack | Status | Valid / Total | Warnings | Failed |',
+    '| :--- | :--- | :--- | :--- | :--- |',
+  ];
   console.log('=== PrepOrbit Content Analyzer ===');
   for (const file of files) {
     const r = analyzePackFile(path.join(PACKS_DIR, file), { fix });
     const status = r.failed > 0 ? 'FAIL' : 'PASS';
     console.log(`${status} | ${r.fileName}: ${r.passed}/${r.total} valid, ${r.warnings} warnings, ${r.failed} failed`);
+    summaryRows.push(`| \`${r.fileName}\` | ${status === 'PASS' ? 'PASS' : 'FAIL'} | ${r.passed}/${r.total} | ${r.warnings} | ${r.failed} |`);
     for (const issue of r.issues) {
       console.log(`   -> ${issue}`);
     }
     if (r.failed > 0) hasErrors = true;
+  }
+
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryRows.join('\n') + '\n\n', 'utf8');
   }
 
   if (hasErrors) {

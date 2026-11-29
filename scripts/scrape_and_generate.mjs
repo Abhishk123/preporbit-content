@@ -455,6 +455,7 @@ async function main() {
 
   let added = 0;
   let skipped = 0;
+  const addedItems = [];
   for (const raw of rawItems) {
     const item =
       kind === 'exam'
@@ -468,6 +469,7 @@ async function main() {
     seen.add(item.hash);
     if (titleKey) seenTitles.add(titleKey);
     existingList.push(item);
+    addedItems.push(item);
     added++;
   }
 
@@ -494,6 +496,29 @@ async function main() {
   console.log(
     `[${kind}] "${id}": added ${added}, skipped ${skipped}. Total ${listKey}: ${existingList.length}.`
   );
+
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const lines = [
+      `## PrepOrbit Content Update (\`${id}\`)`,
+      `- **Kind:** \`${kind}\``,
+      `- **Added:** ${added} | **Skipped/Duplicates:** ${skipped} | **Total ${listKey}:** ${existingList.length}`,
+      '',
+    ];
+    if (addedItems.length > 0) {
+      lines.push('### Newly Added Items');
+      for (const item of addedItems) {
+        if (kind === 'learn') {
+          lines.push(`- **${item.section}** → ${item.title} *(${item.difficulty ?? 'Beginner'})*`);
+        } else {
+          lines.push(`- **${item.topic}** → ${item.question}`);
+        }
+      }
+      lines.push('');
+    } else {
+      lines.push('_No new items added (all topics already up to date)._\n');
+    }
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n', 'utf8');
+  }
 }
 
 main().catch((err) => {
