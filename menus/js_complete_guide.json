@@ -312,6 +312,74 @@
           "hint": "connectedCallback, disconnectedCallback, and attributeChangedCallback"
         }
       ]
+    },
+    {
+      "section": "Advanced Function & Object Control",
+      "topics": [
+        {
+          "title": "Explicit Binding: Call, Apply, and Bind",
+          "hint": "Manually setting execution context, borrowing methods, and partial application with bind."
+        },
+        {
+          "title": "Property Descriptors and Object Metadata",
+          "hint": "Object.defineProperty, enumerable, configurable, writable, and creating read-only properties."
+        },
+        {
+          "title": "Symbols and Well-Known Symbols",
+          "hint": "Creating unique object keys, Global Symbol Registry, and using Symbol.iterator or Symbol.species."
+        }
+      ]
+    },
+    {
+      "section": "Advanced Asynchronous & Iteration",
+      "topics": [
+        {
+          "title": "Asynchronous Iteration and for-await-of",
+          "hint": "Consuming asynchronous data streams and implementing Symbol.asyncIterator."
+        },
+        {
+          "title": "Custom Error Classes and AggregateError",
+          "hint": "Extending the Error object for domain-specific errors and handling multiple errors in Promise.any."
+        },
+        {
+          "title": "Static Array Utilities",
+          "hint": "Deep dive into Array.from for array-like objects and Array.of for consistent construction."
+        }
+      ]
+    },
+    {
+      "section": "Specialized Browser APIs",
+      "topics": [
+        {
+          "title": "MutationObserver API",
+          "hint": "Efficiently reacting to DOM tree changes, attribute modifications, and text content updates."
+        },
+        {
+          "title": "Broadcast Channel API",
+          "hint": "Implementing same-origin communication between different browser tabs, windows, or iframes."
+        },
+        {
+          "title": "Web Cryptography API",
+          "hint": "Generating cryptographically strong random values, hashing (SHA-256), and digital signatures."
+        },
+        {
+          "title": "Beacon API and Background Sync",
+          "hint": "Sending non-blocking analytics data on page unload and scheduling tasks with Service Workers."
+        }
+      ]
+    },
+    {
+      "section": "Low-Level Performance & DOM",
+      "topics": [
+        {
+          "title": "Garbage Collection Internals",
+          "hint": "Understanding the Scavenge algorithm, Mark-Sweep-Compact, and identifying memory leaks in closures."
+        },
+        {
+          "title": "DocumentFragment and Batch DOM Updates",
+          "hint": "Reducing layout thrashing by performing off-screen DOM manipulation before injection."
+        }
+      ]
     }
   ]
 }

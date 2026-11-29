@@ -2,7 +2,7 @@
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
   "version": "2.0.0",
-  "updatedAt": "2026-11-29T17:02:07.467Z",
+  "updatedAt": "2026-11-29T17:15:31.769Z",
   "lessons": [
     {
       "id": "js_lesson_001",
@@ -971,6 +971,204 @@
       "output": "File operation finished!",
       "proTip": "Always prefer asynchronous (non-blocking) methods in Node.js to prevent the event loop from stalling and keeping your server responsive.",
       "hash": "ff0cd618567e"
+    },
+    {
+      "id": "learn_js_guide_054",
+      "section": "Architecture & Environment",
+      "title": "Web Components Lifecycle",
+      "summary": "Web Components provide specific lifecycle hooks that trigger at different stages of an element's existence in the DOM. These methods allow you to manage setup, cleanup, and reactive updates to attributes without external frameworks.",
+      "bullets": [
+        "connectedCallback runs when the element is first appended to the DOM",
+        "disconnectedCallback handles cleanup like removing event listeners",
+        "attributeChangedCallback reacts to changes in observed attributes"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "class MyElement extends HTMLElement {\n  static get observedAttributes() { return ['count']; }\n  \n  connectedCallback() {\n    console.log('Element added');\n  }\n\n  attributeChangedCallback(name, oldVal, newVal) {\n    console.log(`Attribute ${name} changed to ${newVal}`);\n  }\n}\ncustomElements.define('my-element', MyElement);",
+      "codeLanguage": "javascript",
+      "output": "Element added",
+      "proTip": "Use attributeChangedCallback in conjunction with static observedAttributes to optimize performance and only track specific data.",
+      "hash": "a9a3b18ef436"
+    },
+    {
+      "id": "learn_js_guide_056",
+      "section": "Advanced Function & Object Control",
+      "title": "Explicit Binding: Call, Apply, and Bind",
+      "summary": "JavaScript allows you to manually set the value of 'this' using call, apply, and bind. This is essential for borrowing methods from other objects or ensuring a function maintains its context when passed as a callback.",
+      "bullets": [
+        "call() executes a function immediately with comma-separated arguments",
+        "apply() executes a function immediately using an array for arguments",
+        "bind() returns a new function with a permanently fixed context"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const user = { name: 'Alice' };\nfunction greet(greeting, punctuation) {\n  return greeting + ', ' + this.name + punctuation;\n}\n\nconst message = greet.call(user, 'Hello', '!');\nconst boundGreet = greet.bind(user, 'Hi');\n\nconsole.log(message);\nconsole.log(boundGreet('.'));",
+      "codeLanguage": "javascript",
+      "output": "Hello, Alice!\nHi, Alice.",
+      "proTip": "Use .bind() when passing class methods to event listeners to prevent 'this' from defaulting to the DOM element.",
+      "hash": "59bb874c19fb"
+    },
+    {
+      "id": "learn_js_guide_058",
+      "section": "Advanced Function & Object Control",
+      "title": "Property Descriptors and Object Metadata",
+      "summary": "Beyond simple key-value pairs, JavaScript objects have hidden metadata called property descriptors. These control whether a property can be changed, deleted, or seen during loops, providing fine-grained control over object behavior.",
+      "bullets": [
+        "writable: false makes a property read-only",
+        "enumerable: false hides the property from for...in loops and Object.keys",
+        "configurable: false prevents the property from being deleted or modified"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 4,
+      "code": "const car = {};\nObject.defineProperty(car, 'id', {\n  value: 101,\n  writable: false,\n  enumerable: true,\n  configurable: false\n});\n\ncar.id = 202; // Fails silently or throws in strict mode\nconsole.log(car.id);",
+      "codeLanguage": "javascript",
+      "output": "101",
+      "proTip": "Use Object.freeze() if you want to make an entire object immutable quickly, rather than defining every property descriptor manually.",
+      "hash": "37f42ca0e2b8"
+    },
+    {
+      "id": "learn_js_guide_060",
+      "section": "Advanced Function & Object Control",
+      "title": "Symbols and Well-Known Symbols",
+      "summary": "Symbols are a unique primitive data type used to create non-colliding object keys. They are essential for adding metadata to objects or hooking into internal language behaviors using Well-Known Symbols like Symbol.iterator.",
+      "bullets": [
+        "Symbols are guaranteed to be unique, even if created with the same description string.",
+        "The Global Symbol Registry (Symbol.for) allows sharing symbols across different scripts or modules.",
+        "Well-Known Symbols like Symbol.iterator allow you to define how your custom objects behave in loops."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "const INTERNAL_KEY = Symbol('id');\nconst user = { [INTERNAL_KEY]: 101, name: 'Alice' };\nconsole.log(user[INTERNAL_KEY]);\n\nconst globalSym = Symbol.for('app.config');\nconsole.log(Symbol.keyFor(globalSym));\n\nconst myIterable = { [Symbol.iterator]: function* () { yield 1; yield 2; } };\nconsole.log([...myIterable]);",
+      "codeLanguage": "javascript",
+      "output": "101\napp.config\n[1, 2]",
+      "proTip": "Use Symbols for 'private' properties to prevent them from being accidentally overwritten or showing up in standard loops like for...in.",
+      "hash": "0efb37351b82"
+    },
+    {
+      "id": "learn_js_guide_062",
+      "section": "Advanced Asynchronous & Iteration",
+      "title": "Asynchronous Iteration and for-await-of",
+      "summary": "Asynchronous iteration allows you to process data streams where each chunk is delivered via a Promise. By using the for-await-of loop, you can iterate over these streams sequentially as they resolve.",
+      "bullets": [
+        "The for-await-of loop pauses execution at each iteration until the current promise resolves.",
+        "Objects must implement the Symbol.asyncIterator method to be compatible with this syntax.",
+        "This is the standard way to consume Node.js readable streams or paginated API responses in the browser."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 4,
+      "code": "const asyncSource = {\n  [Symbol.asyncIterator]: async function* () {\n    yield await Promise.resolve('Data A');\n    yield await Promise.resolve('Data B');\n  }\n};\n\n(async () => {\n  for await (const item of asyncSource) {\n    console.log(item);\n  }\n})();",
+      "codeLanguage": "javascript",
+      "output": "Data A\nData B",
+      "proTip": "Always wrap for-await-of in an async function or use top-level await; otherwise, it will throw a syntax error.",
+      "hash": "44a1592cf960"
+    },
+    {
+      "id": "learn_js_guide_064",
+      "section": "Advanced Asynchronous & Iteration",
+      "title": "Custom Error Classes and AggregateError",
+      "summary": "Extending the base Error class allows you to create domain-specific error types for better debugging. AggregateError is a specific class used to wrap multiple errors into one, typically encountered with Promise.any.",
+      "bullets": [
+        "Custom error classes help you use 'instanceof' to handle specific failure cases differently.",
+        "AggregateError contains an 'errors' property which is an array of all individual errors that occurred.",
+        "Always call super(message) in your custom constructor to ensure the stack trace is captured correctly."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "class ValidationError extends Error {\n  constructor(message) {\n    super(message);\n    this.name = 'ValidationError';\n  }\n}\n\ntry {\n  throw new AggregateError([\n    new ValidationError('Invalid Email'),\n    new Error('Database Timeout')\n  ], 'Multiple issues detected');\n} catch (err) {\n  console.log(err.message);\n  console.log(err.errors[0].name);\n}",
+      "codeLanguage": "javascript",
+      "output": "Multiple issues detected\nValidationError",
+      "proTip": "Explicitly set 'this.name' in your custom error constructor so that logs show the specific class name instead of just 'Error'.",
+      "hash": "d0fb0b22a0b8"
+    },
+    {
+      "id": "learn_js_guide_066",
+      "section": "Advanced Asynchronous & Iteration",
+      "title": "Static Array Utilities",
+      "summary": "Array.from and Array.of are static methods that provide more predictable ways to create arrays than the standard constructor. They are particularly useful for converting array-like objects and handling single numeric arguments.",
+      "bullets": [
+        "Array.from converts iterables (Sets, Maps) or array-like objects (NodeLists) into real arrays.",
+        "Array.from accepts an optional mapping function as its second argument for on-the-fly transformation.",
+        "Array.of creates an array from its arguments, avoiding the 'empty slots' behavior of the Array(n) constructor."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const set = new Set(['a', 'b']);\nconst fromSet = Array.from(set, char => char.toUpperCase());\nconsole.log(fromSet);\n\nconst singleNum = Array.of(5);\nconsole.log(singleNum);\n\nconst arrayLike = { length: 3 };\nconsole.log(Array.from(arrayLike, (_, i) => i));",
+      "codeLanguage": "javascript",
+      "output": "['A', 'B']\n[5]\n[0, 1, 2]",
+      "proTip": "Use Array.from({ length: n }) to quickly generate a sequence of numbers or initialize an array with specific values without using a loop.",
+      "hash": "7bc2f8db2615"
+    },
+    {
+      "id": "learn_js_guide_068",
+      "section": "Specialized Browser APIs",
+      "title": "MutationObserver API",
+      "summary": "The MutationObserver API provides a way to watch for changes being made to the DOM tree. It is more efficient than the deprecated MutationEvents because it batches multiple changes into a single callback, reducing performance overhead.",
+      "bullets": [
+        "Monitor changes to element attributes, child nodes, or text content",
+        "Configure specific observation targets using an options object",
+        "Disconnect the observer when it is no longer needed to prevent memory leaks"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const targetNode = document.body; const config = { attributes: true, childList: true, subtree: true }; const callback = (mutationsList) => { for (const mutation of mutationsList) { if (mutation.type === 'childList') { console.log('A child node has been added or removed.'); } else if (mutation.type === 'attributes') { console.log('The ' + mutation.attributeName + ' attribute was modified.'); } } }; const observer = new MutationObserver(callback); observer.observe(targetNode, config); document.body.setAttribute('data-status', 'active');",
+      "codeLanguage": "javascript",
+      "output": "The data-status attribute was modified.",
+      "proTip": "Always call observer.disconnect() when the observed element is removed from the DOM to avoid memory leaks and unnecessary processing.",
+      "hash": "d9bfe8417203"
+    },
+    {
+      "id": "learn_js_guide_070",
+      "section": "Specialized Browser APIs",
+      "title": "Broadcast Channel API",
+      "summary": "The Broadcast Channel API allows simple communication between different browsing contexts like windows, tabs, or iframes on the same origin. It follows a basic pub/sub pattern where messages sent on a channel are received by all other listeners on that same channel.",
+      "bullets": [
+        "Create a named channel to link multiple browser contexts",
+        "Send any serializable data object using the postMessage method",
+        "Listen for incoming messages using the onmessage event handler"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const channel = new BroadcastChannel('app_sync'); channel.onmessage = (event) => { console.log('Received:', event.data); }; channel.postMessage({ type: 'UPDATE_THEME', value: 'dark' });",
+      "codeLanguage": "javascript",
+      "output": "Received: { type: 'UPDATE_THEME', value: 'dark' }",
+      "proTip": "Use unique channel names to avoid cross-talk between different features of your application, and remember to call channel.close() when finished.",
+      "hash": "1c0ada2a4315"
+    },
+    {
+      "id": "learn_js_guide_072",
+      "section": "Specialized Browser APIs",
+      "title": "Web Cryptography API",
+      "summary": "This API provides low-level cryptographic primitives, allowing developers to perform operations like hashing, signature generation, and encryption securely. It is designed to be more secure and performant than pure JavaScript implementations by using the browser's internal engine.",
+      "bullets": [
+        "Generate cryptographically strong random numbers using getRandomValues",
+        "Create secure message digests (hashes) using the SHA-256 algorithm",
+        "Perform asynchronous cryptographic operations using the SubtleCrypto interface"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "async function hashMessage(message) { const encoder = new TextEncoder(); const data = encoder.encode(message); const hashBuffer = await crypto.subtle.digest('SHA-256', data); const hashArray = Array.from(new Uint8Array(hashBuffer)); const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join(''); console.log(hashHex); } hashMessage('Hello World');",
+      "codeLanguage": "javascript",
+      "output": "a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e",
+      "proTip": "Never use Math.random() for security-sensitive tasks like generating IDs or tokens; always use crypto.getRandomValues() for true randomness.",
+      "hash": "83e934f2416f"
+    },
+    {
+      "id": "learn_js_guide_074",
+      "section": "Specialized Browser APIs",
+      "title": "Beacon API and Background Sync",
+      "summary": "The Beacon API is used to send small amounts of data to a server without delaying page unloads, while Background Sync allows Service Workers to defer tasks until the user has a stable internet connection. Together, they ensure reliable data delivery even during poor connectivity or site exit.",
+      "bullets": [
+        "Use navigator.sendBeacon to send analytics data asynchronously on page hide",
+        "Register sync events in Service Workers to retry failed requests automatically",
+        "Ensure data integrity by offloading network tasks from the main thread"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { const data = JSON.stringify({ event: 'page_exit', time: Date.now() }); const success = navigator.sendBeacon('/log', data); if (success) console.log('Beacon queued'); } });",
+      "codeLanguage": "javascript",
+      "output": "Beacon queued",
+      "proTip": "The sendBeacon method is limited to small payloads (usually under 64KB) and only supports POST requests to ensure it doesn't block the UI.",
+      "hash": "b2745e743544"
     }
   ]
 }
