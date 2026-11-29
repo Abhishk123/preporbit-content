@@ -1,91 +1,332 @@
 {
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
-  "version": "1.0.0",
-  "updatedAt": "2026-11-28T17:37:27.006Z",
+  "version": "2.0.0",
+  "updatedAt": "2026-11-29T15:45:00Z",
   "lessons": [
     {
       "id": "js_lesson_001",
-      "section": "Core Concepts",
-      "title": "Closures & Lexical Scope",
-      "summary": "A closure is created when an inner function remembers variables from its outer function even after the outer function has finished executing.",
+      "section": "Fundamentals",
+      "title": "Variables: var, let, and const",
+      "summary": "JavaScript provides three ways to declare variables. Modern code uses const by default for values that shouldn't be reassigned, and let when a variable needs to change. Avoid var because it is function-scoped and hoisted in ways that cause subtle bugs.",
       "bullets": [
-        "Useful for data privacy and factory functions",
-        "Each call to the outer function creates a fresh lexical scope",
-        "Avoid accidental memory leaks by not retaining huge objects unnecessarily"
+        "const prevents reassignment, though objects/arrays declared with const can still be mutated",
+        "let is block-scoped ({ ... }) and can be reassigned",
+        "var is function-scoped and leaks out of if/for blocks"
       ],
-      "code": "function createCounter() {\n  let count = 0;\n  return {\n    increment: () => ++count,\n    value: () => count,\n  };\n}\n\nconst counter = createCounter();\nconsole.log(counter.increment()); // 1\nconsole.log(counter.increment()); // 2",
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "const appName = 'PrepOrbit';\nlet score = 10;\nscore += 5;\n\nif (true) {\n  let blockOnly = 'inside';\n  console.log(blockOnly);\n}\nconsole.log(appName, score);",
       "codeLanguage": "javascript",
-      "hash": "jslesson001"
+      "output": "inside\nPrepOrbit 15",
+      "proTip": "Always start with const. Switch to let only when you actually need to reassign the variable.",
+      "hash": "js01varletconst"
     },
     {
       "id": "js_lesson_002",
-      "section": "Async JavaScript",
-      "title": "Async / Await with Error Handling",
-      "summary": "async/await provides clean, readable syntax over Promises. Always wrap awaited network calls in try/catch blocks.",
+      "section": "Fundamentals",
+      "title": "Data Types & typeof Operator",
+      "summary": "JavaScript has 7 primitive types (string, number, boolean, undefined, null, symbol, bigint) and 1 reference type (object, which includes arrays and functions). Primitives are copied by value, while objects are copied by reference.",
       "bullets": [
-        "An async function always returns a Promise",
-        "Use Promise.all() to run independent requests in parallel",
-        "Check response.ok before calling response.json()"
+        "typeof null famously returns 'object' — a historical JS quirk",
+        "Use Array.isArray(val) instead of typeof to check for arrays",
+        "undefined means a variable has no assigned value yet; null means intentionally empty"
       ],
-      "code": "async function fetchUser(userId) {\n  try {\n    const res = await fetch(`https://api.example.com/users/${userId}`);\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    const data = await res.json();\n    return data;\n  } catch (err) {\n    console.error('Failed to load user:', err.message);\n    return null;\n  }\n}",
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "console.log(typeof 'hello');\nconsole.log(typeof 42);\nconsole.log(typeof true);\nconsole.log(typeof undefined);\nconsole.log(typeof null);\nconsole.log(Array.isArray([1, 2, 3]));",
       "codeLanguage": "javascript",
-      "hash": "jslesson002"
+      "output": "string\nnumber\nboolean\nundefined\nobject\ntrue",
+      "proTip": "Never rely on typeof x === 'object' alone when checking for plain objects — check x !== null && !Array.isArray(x) too.",
+      "hash": "js02datatypes"
     },
     {
       "id": "js_lesson_003",
-      "section": "Coding Examples",
-      "title": "Debounce Utility Function",
-      "summary": "Debouncing delays a function call until a pause in rapid events (like search input typing), preventing excessive API requests.",
+      "section": "Fundamentals",
+      "title": "Operators & Type Coercion",
+      "summary": "Strict equality (===) checks both value and type without converting operands, whereas loose equality (==) performs implicit type coercion. Modern JS also includes nullish coalescing (??) and optional chaining (?.) for safe property access.",
       "bullets": [
-        "Clears the previous timer on every new call",
-        "Ideal for search boxes and window resize handlers"
+        "Prefer === and !== over == and != to avoid unexpected type conversions",
+        "?? only falls back on null or undefined (unlike ||, which treats 0 and '' as falsy)",
+        "?. safely returns undefined instead of throwing if an intermediate property is nullish"
       ],
-      "code": "function debounce(fn, delayMs = 300) {\n  let timerId;\n  return (...args) => {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn(...args), delayMs);\n  };\n}\n\nconst onSearch = debounce((q) => console.log('Searching:', q), 400);\nonSearch('flutter');",
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "console.log(5 === '5');\nconsole.log(5 == '5');\n\nconst count = 0;\nconsole.log(count || 10);\nconsole.log(count ?? 10);\n\nconst user = { profile: { name: 'Asha' } };\nconsole.log(user.profile?.name, user.address?.city);",
       "codeLanguage": "javascript",
-      "hash": "jslesson003"
+      "output": "false\ntrue\n10\n0\nAsha undefined",
+      "proTip": "Use ?? for numeric defaults like 0 or empty strings '' so valid falsy values are preserved.",
+      "hash": "js03operators"
     },
     {
-      "id": "learn_js_guide_004",
-      "section": "Advanced Functions",
-      "title": "Understanding Closures",
-      "summary": "A closure is the combination of a function bundled together with references to its surrounding state (the lexical environment). This allows an inner function to access the scope of an outer function even after the outer function has finished executing.",
+      "id": "js_lesson_004",
+      "section": "Control Flow & Loops",
+      "title": "Conditionals: if/else, switch & Ternary",
+      "summary": "Conditional statements control which branch of code executes. In JavaScript, values like false, 0, '', null, undefined, and NaN are falsy, while everything else (including [] and {}) is truthy.",
       "bullets": [
-        "Enables data privacy by creating private variables",
-        "Remembers the environment in which it was created",
-        "Commonly used in factory functions and event handlers"
+        "Use ternary (cond ? a : b) for short inline value selection",
+        "Remember break in switch cases to prevent fall-through",
+        "Guard clauses (early return) keep nested if/else chains flat and readable"
       ],
-      "code": "function createCounter() {\n  let count = 0;\n  return function() {\n    count++;\n    return count;\n  };\n}\n\nconst counter = createCounter();\nconsole.log(counter()); // 1\nconsole.log(counter()); // 2",
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "function getBadge(score) {\n  if (score >= 90) return 'Gold';\n  if (score >= 75) return 'Silver';\n  return score >= 50 ? 'Pass' : 'Retry';\n}\n\nconsole.log(getBadge(92));\nconsole.log(getBadge(60));",
       "codeLanguage": "javascript",
-      "hash": "5cb429151f65"
+      "output": "Gold\nPass",
+      "proTip": "Avoid chaining multiple nested ternaries — use early returns in a small helper function instead.",
+      "hash": "js04conditionals"
     },
     {
-      "id": "learn_js_guide_006",
-      "section": "Asynchronous JS",
-      "title": "Managing Async with Promises",
-      "summary": "Promises represent the eventual completion or failure of an asynchronous operation and its resulting value. They provide a robust way to handle asynchronous logic without falling into 'callback hell'.",
+      "id": "js_lesson_005",
+      "section": "Control Flow & Loops",
+      "title": "Loops: for, while, for...of & for...in",
+      "summary": "JavaScript offers classic index loops as well as modern iterators. Use for...of to loop over values in arrays, strings, Maps, and Sets, and use for...in (or Object.keys) for object property names.",
       "bullets": [
-        "Exists in one of three states: pending, fulfilled, or rejected",
-        "Allows chaining using .then() and .catch() methods",
-        "Provides a cleaner syntax for handling sequential async tasks"
+        "for...of iterates over iterable values (arrays, strings, Sets)",
+        "for...in iterates over enumerable property keys of an object",
+        "Use break to exit early and continue to skip to the next iteration"
       ],
-      "code": "const fetchData = new Promise((resolve, reject) => {\n  const success = true;\n  setTimeout(() => {\n    if (success) resolve('Data loaded');\n    else reject('Error occurred');\n  }, 1000);\n});\n\nfetchData\n  .then(res => console.log(res))\n  .catch(err => console.error(err));",
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const langs = ['JS', 'Dart', 'Python'];\nfor (const lang of langs) {\n  if (lang === 'Dart') continue;\n  console.log('Lang:', lang);\n}\n\nconst scores = { math: 95, science: 88 };\nfor (const key in scores) {\n  console.log(key, '->', scores[key]);\n}",
       "codeLanguage": "javascript",
-      "hash": "5bfd59ececca"
+      "output": "Lang: JS\nLang: Python\nmath -> 95\nscience -> 88",
+      "proTip": "Never use for...in on arrays because it iterates over keys as strings and can include custom properties.",
+      "hash": "js05loops"
     },
     {
-      "id": "learn_js_guide_008",
-      "section": "Data Manipulation",
-      "title": "Essential Array Methods",
-      "summary": "JavaScript provides high-order array methods like map, filter, and reduce to transform and iterate over data efficiently. These methods promote a functional programming style and produce more readable code.",
+      "id": "js_lesson_006",
+      "section": "Control Flow & Loops",
+      "title": "Error Handling with try / catch / finally",
+      "summary": "Runtime errors can crash an application if left unhandled. Wrapping risky operations like JSON.parse or network calls in try/catch lets you recover gracefully, while finally always runs for cleanup.",
       "bullets": [
-        "map() creates a new array by applying a function to every element",
-        "filter() returns a subset of elements that pass a specific test",
-        "reduce() executes a reducer function to result in a single output value"
+        "Throw new Error('message') instead of plain strings so you keep a stack trace",
+        "catch receives the thrown error object with .name and .message",
+        "finally runs whether an error occurred or not"
       ],
-      "code": "const numbers = [1, 2, 3, 4, 5];\n\nconst doubled = numbers.map(n => n * 2);\nconst evens = numbers.filter(n => n % 2 === 0);\nconst sum = numbers.reduce((acc, curr) => acc + curr, 0);\n\nconsole.log(doubled, evens, sum);",
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "function parseConfig(raw) {\n  try {\n    return JSON.parse(raw);\n  } catch (err) {\n    console.log('Parse error:', err.message);\n    return { theme: 'light' };\n  } finally {\n    console.log('Config step done');\n  }\n}\n\nconsole.log(parseConfig('{bad json}'));",
       "codeLanguage": "javascript",
-      "hash": "66d71a926e75"
+      "output": "Parse error: Expected property name or '}' in JSON at position 1\nConfig step done\n{ theme: 'light' }",
+      "proTip": "Only catch errors you can meaningfully handle or log; don't swallow errors silently with empty catch blocks.",
+      "hash": "js06trycatch"
+    },
+    {
+      "id": "js_lesson_007",
+      "section": "Functions & Scope",
+      "title": "Function Declarations, Expressions & Arrows",
+      "summary": "Functions are first-class values in JavaScript — they can be stored in variables, passed as arguments, and returned from other functions. Arrow functions provide concise syntax and inherit 'this' from their surrounding scope.",
+      "bullets": [
+        "Function declarations are hoisted and can be called before their definition",
+        "Arrow functions omit the function keyword and support implicit single-expression return",
+        "Arrow functions do not have their own 'this' or arguments object"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "function add(a, b) {\n  return a + b;\n}\nconst multiply = (a, b) => a * b;\nconst makeUser = (name) => ({ name, active: true });\n\nconsole.log(add(2, 3));\nconsole.log(multiply(4, 5));\nconsole.log(makeUser('Riya'));",
+      "codeLanguage": "javascript",
+      "output": "5\n20\n{ name: 'Riya', active: true }",
+      "proTip": "When returning an object literal implicitly from an arrow function, wrap it in parentheses: () => ({ key: value }).",
+      "hash": "js07functions"
+    },
+    {
+      "id": "js_lesson_008",
+      "section": "Functions & Scope",
+      "title": "Closures & Lexical Scope",
+      "summary": "A closure is formed when an inner function remembers and accesses variables from its outer function even after the outer function has finished executing. Closures power private state, factory functions, and event callbacks.",
+      "bullets": [
+        "Each call to the outer function creates a fresh, isolated lexical scope",
+        "Ideal for data privacy without exposing internal state directly",
+        "Be careful not to retain large unused objects inside long-lived closures"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "function createCounter(start = 0) {\n  let count = start;\n  return {\n    increment: () => ++count,\n    value: () => count,\n  };\n}\n\nconst counter = createCounter(10);\nconsole.log(counter.increment());\nconsole.log(counter.increment());\nconsole.log(counter.value());",
+      "codeLanguage": "javascript",
+      "output": "11\n12\n12",
+      "proTip": "Inside a loop, always use let instead of var so each callback closure captures its own loop value.",
+      "hash": "js08closures"
+    },
+    {
+      "id": "js_lesson_009",
+      "section": "Functions & Scope",
+      "title": "Hoisting & Temporal Dead Zone (TDZ)",
+      "summary": "Before executing code, the JavaScript engine scans declarations and allocates memory. Function declarations are hoisted with their body, var is hoisted as undefined, while let and const stay in the Temporal Dead Zone until their line runs.",
+      "bullets": [
+        "Calling a function declaration before it appears in code works",
+        "Accessing a let or const variable before its declaration throws ReferenceError",
+        "Function expressions (const fn = () => {}) are not callable before initialization"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "console.log(greet());\nfunction greet() {\n  return 'Hello!';\n}\n\nconsole.log(legacyVar);\nvar legacyVar = 42;\n\nlet modernLet = 'safe after declaration';\nconsole.log(modernLet);",
+      "codeLanguage": "javascript",
+      "output": "Hello!\nundefined\nsafe after declaration",
+      "proTip": "Declare variables and helper functions at the top of their scope so you never depend on hoisting quirks.",
+      "hash": "js09hoisting"
+    },
+    {
+      "id": "js_lesson_010",
+      "section": "Arrays & Objects",
+      "title": "Array Essentials: map, filter & reduce",
+      "summary": "Modern JavaScript favors immutable array methods over manual index loops. map transforms every element, filter keeps matching elements, and reduce combines an array into a single value or summary object.",
+      "bullets": [
+        "map() and filter() always return a new array without mutating the original",
+        "reduce() takes an accumulator and current item plus an initial value",
+        "Methods can be chained cleanly from top to bottom"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const prices = [100, 250, 80, 400];\nconst discountedTotal = prices\n  .filter((p) => p >= 100)\n  .map((p) => p * 0.9)\n  .reduce((sum, p) => sum + p, 0);\n\nconsole.log('Total:', discountedTotal);",
+      "codeLanguage": "javascript",
+      "output": "Total: 675",
+      "proTip": "Always pass an initial value (like 0 or {}) as the second argument to reduce() to prevent errors on empty arrays.",
+      "hash": "js10arrays"
+    },
+    {
+      "id": "js_lesson_011",
+      "section": "Arrays & Objects",
+      "title": "Objects, Methods & the this Keyword",
+      "summary": "Objects store key-value pairs and behavior via methods. Inside a regular object method, 'this' refers to the object that called the method. You can explicitly bind 'this' using call(), apply(), or bind().",
+      "bullets": [
+        "Use shorthand syntax { name, greet() {} } for cleaner object literals",
+        "Arrow functions inside object methods do not bind 'this' to the object",
+        "Object.keys(), Object.values(), and Object.entries() convert objects to arrays"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const student = {\n  name: 'Kiran',\n  marks: 88,\n  describe() {\n    return `${this.name} scored ${this.marks}`;\n  },\n};\n\nconsole.log(student.describe());\nconsole.log(Object.keys(student));",
+      "codeLanguage": "javascript",
+      "output": "Kiran scored 88\n[ 'name', 'marks', 'describe' ]",
+      "proTip": "If you pass an object method as a callback (e.g. setTimeout), wrap it in an arrow function or use .bind(obj) so 'this' isn't lost.",
+      "hash": "js11objects"
+    },
+    {
+      "id": "js_lesson_012",
+      "section": "Arrays & Objects",
+      "title": "Destructuring, Spread & Rest Operators",
+      "summary": "Destructuring unpacks values from arrays or properties from objects into variables in one line. The spread syntax (...) expands elements for shallow cloning or merging, while rest (...) collects remaining arguments.",
+      "bullets": [
+        "Provide default values during destructuring: const { role = 'guest' } = user",
+        "Spread creates a shallow copy: const copy = { ...original, updated: true }",
+        "Rest parameters (...args) replace the legacy arguments object in functions"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const user = { id: 1, name: 'Meera' };\nconst { name, role = 'learner' } = user;\nconst updated = { ...user, role };\n\nconst sumAll = (...nums) => nums.reduce((a, b) => a + b, 0);\nconsole.log(name, updated);\nconsole.log(sumAll(5, 10, 15));",
+      "codeLanguage": "javascript",
+      "output": "Meera { id: 1, name: 'Meera', role: 'learner' }\n30",
+      "proTip": "Spread only performs a shallow copy — use structuredClone(obj) when you need a true deep copy of nested objects.",
+      "hash": "js12destructuring"
+    },
+    {
+      "id": "js_lesson_013",
+      "section": "Async JavaScript",
+      "title": "Event Loop, Call Stack & Microtasks",
+      "summary": "JavaScript is single-threaded but handles async work without blocking via the Event Loop. Synchronous code runs first on the Call Stack, followed by the Microtask Queue (Promises), and finally Macrotasks (setTimeout, UI events).",
+      "bullets": [
+        "All synchronous code finishes before any queued callback runs",
+        "Promise .then() callbacks (microtasks) always run before setTimeout(..., 0)",
+        "Heavy synchronous loops freeze the UI because they block the Call Stack"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "console.log('1: sync start');\nsetTimeout(() => console.log('4: setTimeout'), 0);\nPromise.resolve().then(() => console.log('3: promise microtask'));\nconsole.log('2: sync end');",
+      "codeLanguage": "javascript",
+      "output": "1: sync start\n2: sync end\n3: promise microtask\n4: setTimeout",
+      "proTip": "Even setTimeout(fn, 0) waits until both the Call Stack and all pending Promise microtasks are empty.",
+      "hash": "js13eventloop"
+    },
+    {
+      "id": "js_lesson_014",
+      "section": "Async JavaScript",
+      "title": "Promises & Promise Combinators",
+      "summary": "A Promise represents a future value that can be pending, fulfilled, or rejected. Combinators like Promise.all() and Promise.allSettled() let you coordinate multiple concurrent async operations cleanly.",
+      "bullets": [
+        "Promise.all() runs tasks in parallel and rejects immediately if any one fails",
+        "Promise.allSettled() waits for all tasks and reports each status",
+        "Promise.race() resolves or rejects as soon as the first Promise settles"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const p1 = Promise.resolve('Users loaded');\nconst p2 = Promise.resolve('Packs loaded');\n\nPromise.all([p1, p2]).then(([users, packs]) => {\n  console.log(users, '|', packs);\n});",
+      "codeLanguage": "javascript",
+      "output": "Users loaded | Packs loaded",
+      "proTip": "Use Promise.allSettled() when loading independent dashboard widgets so one failed API call doesn't break the others.",
+      "hash": "js14promises"
+    },
+    {
+      "id": "js_lesson_015",
+      "section": "Async JavaScript",
+      "title": "Async / Await with Error Handling",
+      "summary": "async/await provides clean, top-to-bottom syntax over Promises. Marking a function async makes it always return a Promise, and await pauses execution inside that function until the awaited Promise settles.",
+      "bullets": [
+        "Always wrap awaited network or I/O calls in try/catch blocks",
+        "Check response.ok when using fetch() because HTTP 404/500 does not reject automatically",
+        "Run independent awaits concurrently with Promise.all() instead of sequentially"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "async function loadScore() {\n  try {\n    const score = await Promise.resolve(95);\n    return `Score: ${score}%`;\n  } catch (err) {\n    return `Failed: ${err.message}`;\n  }\n}\n\nloadScore().then(console.log);",
+      "codeLanguage": "javascript",
+      "output": "Score: 95%",
+      "proTip": "Don't put await inside a forEach callback — use for...of for sequential awaits or Promise.all(arr.map(...)) for parallel awaits.",
+      "hash": "js15asyncawait"
+    },
+    {
+      "id": "js_lesson_016",
+      "section": "ES6+ & Patterns",
+      "title": "ES Modules: import & export",
+      "summary": "ES Modules split code into reusable, maintainable files with explicit dependencies. You can export multiple named symbols per file and/or a single default export, allowing bundlers to tree-shake unused code.",
+      "bullets": [
+        "Named exports require exact curly-brace names: import { add } from './math.js'",
+        "Default exports can be imported with any name: import Api from './api.js'",
+        "Dynamic import('./mod.js') loads heavy modules lazily on demand"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "// math.js\nexport const PI = 3.14159;\nexport function square(n) {\n  return n * n;\n}\n\n// app.js\nimport { PI, square } from './math.js';\nconsole.log(square(4), PI);",
+      "codeLanguage": "javascript",
+      "output": "16 3.14159",
+      "proTip": "Prefer named exports in shared utility files — they make refactoring and IDE auto-imports much more reliable.",
+      "hash": "js16esm"
+    },
+    {
+      "id": "js_lesson_017",
+      "section": "ES6+ & Patterns",
+      "title": "Map, Set & WeakMap",
+      "summary": "Set stores unique values with O(1) lookup, making array deduplication trivial. Map stores key-value pairs where keys can be any type (even objects or functions) and preserves insertion order reliably.",
+      "bullets": [
+        "Deduplicate an array in one line: [...new Set(arr)]",
+        "Map has a .size property and clean .get() / .set() / .has() methods",
+        "WeakMap holds weak object references so unused keys can be garbage-collected"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const tags = ['js', 'node', 'js', 'flutter', 'node'];\nconst uniqueTags = [...new Set(tags)];\nconsole.log(uniqueTags);\n\nconst visits = new Map();\nvisits.set('home', 3);\nvisits.set('learn', 7);\nconsole.log(visits.get('learn'), visits.size);",
+      "codeLanguage": "javascript",
+      "output": "[ 'js', 'node', 'flutter' ]\n7 2",
+      "proTip": "Use Set.has() instead of Array.includes() when checking membership repeatedly in large lists.",
+      "hash": "js17mapset"
+    },
+    {
+      "id": "js_lesson_018",
+      "section": "ES6+ & Patterns",
+      "title": "Debounce & Throttle Utilities",
+      "summary": "Debouncing delays a function until a pause in rapid events (like typing in a search box), while throttling limits a function to run at most once per time interval (like scroll or resize tracking). Both combine closures and timers.",
+      "bullets": [
+        "Debounce resets its timer on every call — great for search-as-you-type",
+        "Throttle enforces a steady execution rate — great for scroll/drag handlers",
+        "Always clear pending timers when a component unmounts"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 3,
+      "code": "function debounce(fn, delayMs = 300) {\n  let timerId;\n  return (...args) => {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn(...args), delayMs);\n  };\n}\n\nconst search = debounce((q) => console.log('Query:', q), 200);\nsearch('j');\nsearch('js');",
+      "codeLanguage": "javascript",
+      "output": "Query: js",
+      "proTip": "Notice that 'j' was cancelled and only 'js' ran after the 200ms pause — saving unnecessary API calls.",
+      "hash": "js18debounce"
     }
   ]
 }

@@ -1,0 +1,54 @@
+{
+  "id": "learn_js_guide",
+  "title": "JavaScript Complete Guide",
+  "sections": [
+    {
+      "section": "Fundamentals",
+      "topics": [
+        { "title": "Variables: var, let, and const", "hint": "block scope, hoisting, and reassignment" },
+        { "title": "Data Types & typeof Operator", "hint": "primitives vs reference types, null quirk" },
+        { "title": "Operators & Type Coercion", "hint": "== vs ===, nullish coalescing ??, optional chaining ?." }
+      ]
+    },
+    {
+      "section": "Control Flow & Loops",
+      "topics": [
+        { "title": "Conditionals: if/else, switch & Ternary", "hint": "truthy/falsy values and clean branching" },
+        { "title": "Loops: for, while, for...of & for...in", "hint": "when to use for...of vs for...in, break & continue" },
+        { "title": "Error Handling with try / catch / finally", "hint": "throwing custom Error objects and cleanup" }
+      ]
+    },
+    {
+      "section": "Functions & Scope",
+      "topics": [
+        { "title": "Function Declarations, Expressions & Arrow Functions", "hint": "this binding differences and implicit return" },
+        { "title": "Closures & Lexical Scope", "hint": "data privacy, factory functions, and memory awareness" },
+        { "title": "Hoisting & Temporal Dead Zone (TDZ)", "hint": "how JS allocates memory before execution" }
+      ]
+    },
+    {
+      "section": "Arrays & Objects",
+      "topics": [
+        { "title": "Array Essentials: map, filter & reduce", "hint": "immutable transformations and chaining" },
+        { "title": "Objects, Methods & the this Keyword", "hint": "object literals, call/apply/bind" },
+        { "title": "Destructuring, Spread & Rest Operators", "hint": "cloning objects/arrays and default values" }
+      ]
+    },
+    {
+      "section": "Async JavaScript",
+      "topics": [
+        { "title": "Event Loop, Call Stack & Microtasks", "hint": "sync vs macrotasks (setTimeout) vs microtasks (Promises)" },
+        { "title": "Promises & Promise Combinators", "hint": "then/catch/finally, Promise.all, Promise.race, allSettled" },
+        { "title": "Async / Await with Error Handling", "hint": "clean async flows, fetch API, and parallel awaits" }
+      ]
+    },
+    {
+      "section": "ES6+ & Patterns",
+      "topics": [
+        { "title": "ES Modules: import & export", "hint": "named vs default exports and tree shaking" },
+        { "title": "Map, Set & WeakMap", "hint": "unique collections and non-string keys" },
+        { "title": "Debounce & Throttle Utilities", "hint": "rate-limiting search input and scroll handlers" }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import {
+  cleanAndValidateLesson,
+  cleanAndValidateQuestion,
+} from './analyze_content.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -64,49 +68,66 @@ function htmlToCleanText(html) {
 }
 
 function validateExamItem(raw, index, packId) {
-  const question = String(raw.question ?? '').trim();
-  const options = Array.isArray(raw.options)
-    ? raw.options.map((o) => String(o).trim()).filter(Boolean)
-    : [];
-  const correctIndex = Number.isInteger(raw.correctIndex) ? raw.correctIndex : -1;
-
-  if (!question || options.length < 2 || correctIndex < 0 || correctIndex >= options.length) {
+  const candidate = {
+    ...raw,
+    id: raw.id ?? `${packId}_${String(index + 1).padStart(3, '0')}`,
+    states: Array.isArray(raw.states) && raw.states.length > 0 ? raw.states : ['All'],
+    hash: shortHash(raw.question ?? ''),
+  };
+  const checked = cleanAndValidateQuestion(candidate);
+  if (!checked.valid) {
+    console.warn(`Rejected exam item "${raw?.question?.slice(0, 40)}": ${checked.errors.join('; ')}`);
     return null;
   }
-
-  return {
-    id: raw.id ?? `${packId}_${String(index + 1).padStart(3, '0')}`,
-    topic: String(raw.topic ?? 'General').trim(),
-    ...(raw.code ? { code: String(raw.code).trim() } : {}),
-    states: Array.isArray(raw.states) && raw.states.length > 0 ? raw.states : ['All'],
-    question,
-    options,
-    correctIndex,
-    explanation: String(raw.explanation ?? 'Review the concept and try again.').trim(),
-    hash: shortHash(question),
-  };
+  return checked.item;
 }
 
 function validateLearnLesson(raw, index, moduleId) {
-  const title = String(raw.title ?? '').trim();
-  const summary = String(raw.summary ?? '').trim();
-  if (!title || !summary) return null;
-
-  const bullets = Array.isArray(raw.bullets)
-    ? raw.bullets.map((b) => String(b).trim()).filter(Boolean)
-    : [];
-  const code = raw.code ? String(raw.code).trim() : null;
-  const codeLanguage = raw.codeLanguage ? String(raw.codeLanguage).trim() : 'javascript';
-
-  return {
+  const candidate = {
+    ...raw,
     id: raw.id ?? `${moduleId}_${String(index + 1).padStart(3, '0')}`,
-    section: String(raw.section ?? 'Core Concepts').trim(),
-    title,
-    summary,
-    bullets,
-    ...(code ? { code, codeLanguage } : {}),
-    hash: shortHash(`${title}:${summary}`),
+    hash: shortHash(`${raw.title ?? ''}:${raw.summary ?? ''}`),
   };
+  const checked = cleanAndValidateLesson(candidate);
+  if (!checked.valid) {
+    console.warn(`Rejected lesson "${raw?.title}": ${checked.errors.join('; ')}`);
+    return null;
+  }
+  return checked.item;
+}
+
+function extractMenuLinks(html, baseUrl, limit = 15) {
+  const base = new URL(baseUrl);
+  const links = [];
+  const seen = new Set();
+  const anchorRe = /<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = anchorRe.exec(html)) !== null) {
+    const href = m[1].trim();
+    const label = m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (!label || label.length < 3 || label.length > 60) continue;
+    try {
+      const resolved = new URL(href, base);
+      if (resolved.origin !== base.origin) continue;
+      if (resolved.href === base.href) continue;
+      if (seen.has(resolved.href)) continue;
+      seen.add(resolved.href);
+      links.push({ title: label, url: resolved.href });
+      if (links.length >= limit) break;
+    } catch {
+      // Ignore malformed URLs
+    }
+  }
+  return links;
+}
+
+async function fetchCleanPage(url) {
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'PrepOrbit-ContentBot/1.0' },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
+  const raw = await res.text();
+  return { raw, text: raw.includes('<') ? htmlToCleanText(raw) : raw };
 }
 
 async function resolveGeminiModel(apiKey) {
@@ -167,14 +188,18 @@ Return ONLY a JSON array of objects with exact keys:
 - "explanation": string (1-2 sentences)
 
 ${sourceBlock}`
-      : `Generate or extract structured study lessons for module "${id}".
+      : `Generate or extract structured, beginner-friendly study lessons for module "${id}".
 Return ONLY a JSON array of objects with exact keys:
-- "section": string (e.g. "Fundamentals", "Async JS", "Coding Examples")
-- "title": string
-- "summary": string (clear 2-3 sentence explanation)
-- "bullets": array of 2-4 concise key points
-- "code": string (clean, properly formatted copyable code example, or empty string if conceptual)
+- "section": string (e.g. "Fundamentals", "Functions & Scope", "Arrays & Objects", "Async JavaScript", "ES6+ & Modern JS")
+- "title": string (concise topic title)
+- "summary": string (clear, practical 2-4 sentence explanation)
+- "bullets": array of 3-4 concise key takeaways
+- "code": string (valid, runnable, copyable code example with no markdown backticks)
 - "codeLanguage": string (e.g. "javascript", "java", "dart")
+- "output": string (exact console/program output for the code example, or empty string)
+- "proTip": string (1 practical best practice or common mistake to avoid)
+- "difficulty": string ("Beginner" | "Intermediate" | "Advanced")
+- "readMinutes": integer (1-6)
 
 ${sourceBlock}`;
 
@@ -203,40 +228,13 @@ async function main() {
   const args = parseArgs(process.argv);
   const kind = args.kind ?? 'exam';
   const id = args.id;
+  const limit = Number(args.limit) || 15;
 
-  if (!id || (!args.url && !args.input && !args.topic)) {
+  if (!id || (!args.url && !args.input && !args.topic && !args.menu)) {
     console.error(
-      'Usage: node scripts/scrape_and_generate.mjs --kind <exam|learn> --id <id> (--url <url> | --input <file> | --topic "<topic>") [--gemini]'
+      'Usage: node scripts/scrape_and_generate.mjs --kind <exam|learn> --id <id> (--url <url> [--crawl-menu] | --menu <menu.json> | --input <file> | --topic "<topic>") [--gemini]'
     );
     process.exit(1);
-  }
-
-  let contentText = '';
-  if (args.url) {
-    console.log(`Scraping ${args.url}...`);
-    const res = await fetch(args.url, {
-      headers: { 'User-Agent': 'PrepOrbit-ContentBot/1.0' },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${args.url}`);
-    const raw = await res.text();
-    contentText = raw.includes('<') ? htmlToCleanText(raw) : raw;
-  } else if (args.input) {
-    contentText = fs.readFileSync(path.resolve(ROOT_DIR, args.input), 'utf8');
-  }
-
-  let rawItems;
-  if (args.gemini) {
-    rawItems = await callGemini({
-      kind,
-      id,
-      contentText,
-      topic: args.topic ?? id,
-    });
-  } else {
-    const parsed = JSON.parse(contentText);
-    rawItems = Array.isArray(parsed)
-      ? parsed
-      : parsed.questions ?? parsed.lessons ?? [];
   }
 
   fs.mkdirSync(PACKS_DIR, { recursive: true });
@@ -255,6 +253,94 @@ async function main() {
 
   const existingList = existing[listKey] ?? [];
   const seen = new Set(existingList.map((item) => item.hash));
+  const seenTitles = new Set(
+    existingList.map((item) => String(item.title ?? item.question ?? '').toLowerCase().trim())
+  );
+
+  let rawItems = [];
+
+  if (args.menu) {
+    const menuPath = path.resolve(ROOT_DIR, args.menu);
+    const menu = JSON.parse(fs.readFileSync(menuPath, 'utf8'));
+    if (menu.title && (!existing.title || existing.title === id)) {
+      existing.title = menu.title;
+    }
+    const pendingTopics = [];
+    for (const sec of menu.sections ?? []) {
+      for (const topic of sec.topics ?? []) {
+        const titleStr = typeof topic === 'string' ? topic : topic.title;
+        if (!titleStr || seenTitles.has(titleStr.toLowerCase().trim())) continue;
+        pendingTopics.push({
+          section: sec.section,
+          title: titleStr,
+          url: typeof topic === 'object' ? topic.url : null,
+          hint: typeof topic === 'object' ? topic.hint : null,
+        });
+      }
+    }
+    console.log(`Menu "${menu.title ?? args.menu}": ${pendingTopics.length} new topics to fetch/generate.`);
+    for (const entry of pendingTopics.slice(0, limit)) {
+      let pageText = '';
+      if (entry.url) {
+        console.log(`Scraping topic "${entry.title}" from ${entry.url}...`);
+        const page = await fetchCleanPage(entry.url);
+        pageText = page.text;
+      }
+      if (!args.gemini) continue;
+      const generated = await callGemini({
+        kind,
+        id,
+        contentText: pageText,
+        topic: `Section: ${entry.section} | Topic: ${entry.title}${entry.hint ? ` (${entry.hint})` : ''}. Generate 1 complete, thorough ${kind === 'learn' ? 'lesson' : 'question'}.`,
+      });
+      for (const g of generated) {
+        if (!g.section) g.section = entry.section;
+        rawItems.push(g);
+      }
+    }
+  } else if (args.url && args['crawl-menu']) {
+    console.log(`Crawling menu links from ${args.url}...`);
+    const indexPage = await fetchCleanPage(args.url);
+    const links = extractMenuLinks(indexPage.raw, args.url, limit);
+    console.log(`Found ${links.length} menu links.`);
+    for (const link of links) {
+      if (seenTitles.has(link.title.toLowerCase().trim())) continue;
+      console.log(`Scraping "${link.title}" -> ${link.url}`);
+      const sub = await fetchCleanPage(link.url);
+      if (args.gemini) {
+        const generated = await callGemini({
+          kind,
+          id,
+          contentText: sub.text,
+          topic: link.title,
+        });
+        rawItems.push(...generated);
+      }
+    }
+  } else {
+    let contentText = '';
+    if (args.url) {
+      console.log(`Scraping ${args.url}...`);
+      const page = await fetchCleanPage(args.url);
+      contentText = page.text;
+    } else if (args.input) {
+      contentText = fs.readFileSync(path.resolve(ROOT_DIR, args.input), 'utf8');
+    }
+
+    if (args.gemini) {
+      rawItems = await callGemini({
+        kind,
+        id,
+        contentText,
+        topic: args.topic ?? id,
+      });
+    } else {
+      const parsed = JSON.parse(contentText);
+      rawItems = Array.isArray(parsed)
+        ? parsed
+        : parsed.questions ?? parsed.lessons ?? [];
+    }
+  }
 
   let added = 0;
   let skipped = 0;
@@ -263,11 +349,13 @@ async function main() {
       kind === 'exam'
         ? validateExamItem(raw, existingList.length + added, id)
         : validateLearnLesson(raw, existingList.length + added, id);
-    if (!item || seen.has(item.hash)) {
+    const titleKey = String(item?.title ?? item?.question ?? '').toLowerCase().trim();
+    if (!item || seen.has(item.hash) || (titleKey && seenTitles.has(titleKey))) {
       skipped++;
       continue;
     }
     seen.add(item.hash);
+    if (titleKey) seenTitles.add(titleKey);
     existingList.push(item);
     added++;
   }

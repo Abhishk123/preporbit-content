@@ -17,12 +17,16 @@ on:
         description: 'Pack/Module ID (e.g. learn_js_guide, js_coding_quiz, llr_rto_in)'
         required: true
         default: 'learn_js_guide'
+      menu:
+        description: 'Optional menu JSON path (e.g. menus/js_complete_guide.json)'
+        required: false
+        default: ''
       url:
         description: 'Optional webpage URL to scrape'
         required: false
         default: ''
       topic:
-        description: 'Optional topic prompt if no URL is provided'
+        description: 'Optional topic prompt if no URL or menu is provided'
         required: false
         default: 'JavaScript closures, promises, and array methods'
 
@@ -42,14 +46,19 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if [ -n "${{ github.event.inputs.url }}" ]; then
+            if [ -n "${{ github.event.inputs.menu }}" ]; then
+              node scripts/scrape_and_generate.mjs --kind "${{ github.event.inputs.kind }}" --id "${{ github.event.inputs.id }}" --menu "${{ github.event.inputs.menu }}" --gemini
+            elif [ -n "${{ github.event.inputs.url }}" ]; then
               node scripts/scrape_and_generate.mjs --kind "${{ github.event.inputs.kind }}" --id "${{ github.event.inputs.id }}" --url "${{ github.event.inputs.url }}" --gemini
             else
               node scripts/scrape_and_generate.mjs --kind "${{ github.event.inputs.kind }}" --id "${{ github.event.inputs.id }}" --topic "${{ github.event.inputs.topic }}" --gemini
             fi
           else
-            node scripts/scrape_and_generate.mjs --kind learn --id learn_js_guide --topic "JavaScript ES6+ features and coding examples" --gemini
+            node scripts/scrape_and_generate.mjs --kind learn --id learn_js_guide --menu menus/js_complete_guide.json --gemini
           fi
+
+      - name: Run Content Quality Analyzer
+        run: node scripts/analyze_content.mjs
 
       - name: Commit Updated Packs
         run: |
