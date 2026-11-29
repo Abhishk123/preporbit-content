@@ -130,8 +130,14 @@ async function fetchCleanPage(url) {
   return { raw, text: raw.includes('<') ? htmlToCleanText(raw) : raw };
 }
 
+let _cachedModel = null;
+let _lastGeminiCallAt = 0;
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function resolveGeminiModel(apiKey) {
   if (process.env.GEMINI_MODEL) return process.env.GEMINI_MODEL;
+  if (_cachedModel) return _cachedModel;
 
   const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
   const res = await fetch(listUrl);
@@ -159,9 +165,45 @@ async function resolveGeminiModel(apiKey) {
 
   for (const match of preferences) {
     const found = available.find(match);
-    if (found) return found;
+    if (found) {
+      _cachedModel = found;
+      return found;
+    }
   }
-  return available[0];
+  _cachedModel = available[0];
+  return _cachedModel;
+}
+
+async function geminiPostWithRetry(endpoint, body, maxRetries = 3) {
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    // Pace requests to stay within Gemini free-tier RPM limits (~5 RPM -> 13s apart)
+    const elapsed = Date.now() - _lastGeminiCallAt;
+    if (_lastGeminiCallAt > 0 && elapsed < 13000) {
+      await sleep(13000 - elapsed);
+    }
+    _lastGeminiCallAt = Date.now();
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    if (res.status === 429 && attempt < maxRetries) {
+      const errText = await res.text();
+      const match = errText.match(/retry in ([\d.]+)s/i);
+      const waitSec = match ? Math.ceil(Number(match[1])) + 2 : 60;
+      console.warn(`Rate limited (429). Waiting ${waitSec}s before retry ${attempt + 1}/${maxRetries}...`);
+      await sleep(waitSec * 1000);
+      continue;
+    }
+
+    if (!res.ok) {
+      throw new Error(`Gemini API HTTP ${res.status}: ${await res.text()}`);
+    }
+    return res.json();
+  }
+  throw new Error('Exceeded max retries on Gemini API 429.');
 }
 
 async function callGemini({ kind, id, contentText, topic }) {
@@ -203,22 +245,13 @@ Return ONLY a JSON array of objects with exact keys:
 
 ${sourceBlock}`;
 
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0.15,
-      },
-    }),
+  const data = await geminiPostWithRetry(endpoint, {
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: {
+      responseMimeType: 'application/json',
+      temperature: 0.15,
+    },
   });
-
-  if (!res.ok) {
-    throw new Error(`Gemini API HTTP ${res.status}: ${await res.text()}`);
-  }
-  const data = await res.json();
   const textOut = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '[]';
   const parsed = JSON.parse(textOut);
   return Array.isArray(parsed) ? parsed : [];
@@ -263,23 +296,13 @@ Return ONLY a JSON object with exact shape:
 }
 Include up to 12 high-value missing topics grouped into logical sections.`;
 
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0.2,
-      },
-    }),
+  const data = await geminiPostWithRetry(endpoint, {
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: {
+      responseMimeType: 'application/json',
+      temperature: 0.2,
+    },
   });
-
-  if (!res.ok) {
-    throw new Error(`Gemini Discover HTTP ${res.status}: ${await res.text()}`);
-  }
-
-  const data = await res.json();
   const textOut = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '{}';
   const discovered = JSON.parse(textOut);
 
@@ -390,23 +413,44 @@ async function main() {
       }
     }
     console.log(`Menu "${menu.title ?? args.menu}": ${pendingTopics.length} new topics to fetch/generate.`);
-    for (const entry of pendingTopics.slice(0, limit)) {
-      let pageText = '';
-      if (entry.url) {
-        console.log(`Scraping topic "${entry.title}" from ${entry.url}...`);
-        const page = await fetchCleanPage(entry.url);
-        pageText = page.text;
-      }
+    const toProcess = pendingTopics.slice(0, limit);
+    const urlEntries = toProcess.filter((e) => e.url);
+    const aiEntries = toProcess.filter((e) => !e.url);
+
+    for (const entry of urlEntries) {
+      console.log(`Scraping topic "${entry.title}" from ${entry.url}...`);
+      const page = await fetchCleanPage(entry.url);
       if (!args.gemini) continue;
       const generated = await callGemini({
         kind,
         id,
-        contentText: pageText,
+        contentText: page.text,
         topic: `Section: ${entry.section} | Topic: ${entry.title}${entry.hint ? ` (${entry.hint})` : ''}. Generate 1 complete, thorough ${kind === 'learn' ? 'lesson' : 'question'}.`,
       });
       for (const g of generated) {
         if (!g.section) g.section = entry.section;
         rawItems.push(g);
+      }
+    }
+
+    if (args.gemini && aiEntries.length > 0) {
+      const BATCH_SIZE = 4;
+      for (let i = 0; i < aiEntries.length; i += BATCH_SIZE) {
+        const batch = aiEntries.slice(i, i + BATCH_SIZE);
+        const batchPrompt = batch
+          .map(
+            (e, idx) =>
+              `${idx + 1}. Section: "${e.section}" | Title: "${e.title}"${e.hint ? ` (${e.hint})` : ''}`
+          )
+          .join('\n');
+        console.log(`Generating batch ${Math.floor(i / BATCH_SIZE) + 1} (${batch.length} topics)...`);
+        const generated = await callGemini({
+          kind,
+          id,
+          contentText: '',
+          topic: `Generate exactly 1 complete, thorough ${kind === 'learn' ? 'lesson' : 'question'} for EACH of these ${batch.length} topics (preserve the exact Section and Title):\n${batchPrompt}`,
+        });
+        rawItems.push(...generated);
       }
     }
   } else if (args.url && args['crawl-menu']) {
