@@ -269,12 +269,20 @@ Return ONLY a JSON array of objects with keys: section, title, summary, bullets 
         parts.push({ inlineData: { mimeType: 'application/pdf', data: buf.toString('base64') } });
       }
 
-      const fallbackModels = [
-        process.env.GEMINI_MODEL || 'gemini-3-flash-preview',
-        'gemini-2.5-flash',
-        'gemini-2.5-flash-lite',
-        'gemini-2.0-flash',
+      const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+      const listData = listRes.ok ? await listRes.json() : { models: [] };
+      const discoveredModels = (listData.models ?? [])
+        .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map((m) => String(m.name || '').replace(/^models\//, ''))
+        .filter((n) => /flash/i.test(n));
+
+      const preferredOrder = [
+        ...discoveredModels.filter((n) => /lite/i.test(n)),
+        ...discoveredModels.filter((n) => !/lite/i.test(n)),
       ];
+      const fallbackModels = preferredOrder.length > 0
+        ? [...new Set([process.env.GEMINI_MODEL, ...preferredOrder].filter(Boolean))]
+        : ['gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview'];
       let modelIdx = 0;
 
       let data = null;
