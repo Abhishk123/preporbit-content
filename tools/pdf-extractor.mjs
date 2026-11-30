@@ -256,14 +256,15 @@ async function main() {
     if (args.gemini && process.env.GEMINI_API_KEY) {
       usedGemini = true;
       const apiKey = process.env.GEMINI_API_KEY;
-      const existingTitles = pack.lessons.map((l) => l.title).join(', ');
-      const prompt = `Extract unique, high-value study lessons from this PDF for "${pack.title}".
-DO NOT repeat any of these existing topics: ${existingTitles || 'none'}.
+      const existingTitles = pack.lessons.slice(-60).map((l) => l.title).join(', ');
+      const prompt = `Extract 6 to 12 unique, high-value study lessons from this PDF in a single JSON array for "${pack.title}".
+DO NOT repeat: ${existingTitles || 'none'}.
+Keep each summary concise (2-3 crisp sentences) and code clean/minimal.
 Return ONLY a JSON array of objects with keys: section, title, summary, bullets (2-4), code, codeLanguage, output, proTip, difficulty, readMinutes.`;
 
       const parts = [{ text: prompt }];
       if (meaningfulChars >= 200) {
-        parts[0].text += `\n\nPDF (${path.basename(file)}):\n${text.slice(0, 24000)}`;
+        parts[0].text += `\n\nPDF (${path.basename(file)}):\n${text.slice(0, 20000)}`;
       } else {
         console.log(`  [Gemini PDF Vision] Sending ${path.basename(file)} directly as PDF...`);
         parts.push({ inlineData: { mimeType: 'application/pdf', data: buf.toString('base64') } });
@@ -274,7 +275,7 @@ Return ONLY a JSON array of objects with keys: section, title, summary, bullets 
       const discoveredModels = (listData.models ?? [])
         .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
         .map((m) => String(m.name || '').replace(/^models\//, ''))
-        .filter((n) => /flash/i.test(n));
+        .filter((n) => /flash/i.test(n) && !/tts|live|image|audio|transcribe/i.test(n));
 
       const preferredOrder = [
         ...discoveredModels.filter((n) => /lite/i.test(n)),
@@ -287,10 +288,11 @@ Return ONLY a JSON array of objects with keys: section, title, summary, bullets 
 
       let data = null;
       for (let attempt = 0; attempt <= 6; attempt++) {
-        if (attempt > 0 || added > 0) {
-          await new Promise((r) => setTimeout(r, 13000));
-        }
         const activeModel = fallbackModels[Math.min(modelIdx, fallbackModels.length - 1)];
+        const delayMs = /lite/i.test(activeModel) ? 5000 : 13000;
+        if (attempt > 0 || added > 0) {
+          await new Promise((r) => setTimeout(r, delayMs));
+        }
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
         const res = await fetch(endpoint, {
           method: 'POST',
