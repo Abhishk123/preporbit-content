@@ -2,7 +2,7 @@
   "id": "learn_ai_roadmap_guide",
   "title": "AI Engineering & Automation Roadmap",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T11:19:29.193Z",
+  "updatedAt": "2026-11-30T13:04:46.199Z",
   "lessons": [
     {
       "id": "ai_001",
@@ -383,6 +383,134 @@
       "difficulty": "Intermediate",
       "readMinutes": 3,
       "hash": "325da822eb4d"
+    },
+    {
+      "id": "learn_js_guide_pdf_120",
+      "section": "INTERVIEW PREP CHEATSHEET",
+      "title": "INTERVIEW PREP CHEATSHEET Overview",
+      "summary": "Senior SDET Fast-Track Interview Recall Cheatsheet Senior Fast-Track Active Recall Blueprint (5 YOE SDET & Automation Architect) Do not panic. You have already worked with these technologies, so your brain has dormant neural pathways. You do not need months of bottom-up reading. You only need Active Recall and Pattern Recognition to trigger your muscle memory.",
+      "bullets": [
+        "Senior SDET Fast-Track Interview Recall Cheatsheet",
+        "Senior Fast-Track Active Recall Blueprint (5 YOE SDET & Automation Architect)",
+        "Do not panic. You have already worked with these technologies, so your brain has dormant neural pathways. You"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "265daac5620c",
+      "sectionOrder": 999,
+      "order": 1100
+    },
+    {
+      "id": "learn_js_guide_pdf_122",
+      "section": "INTERVIEW PREP CHEATSHEET",
+      "title": "The 4-Week Reverse-Engineering Sprint",
+      "summary": "Instead of reading 100-page concept PDFs sequentially, use the Interview-First Technique: 1. Open the Interview Questions PDF for that topic first. 2. Try to answer the question out loud in 60 seconds. 3. If you get stuck, check the answer or cheat sheet notes. 4. Write 5 lines of code or run the command once. Done. Week Target Focus Core Outcome Week 1",
+      "bullets": [
+        "Instead of reading 100-page concept PDFs sequentially, use the Interview-First Technique:",
+        "1. Open the Interview Questions PDF for that topic first.",
+        "2. Try to answer the question out loud in 60 seconds."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 2,
+      "hash": "4220c55a23ff",
+      "sectionOrder": 999,
+      "order": 1101
+    },
+    {
+      "id": "learn_js_guide_pdf_126",
+      "section": "INTERVIEW PREP CHEATSHEET",
+      "title": "Verification",
+      "summary": "Express mock servers, JWT claims, direct DB queries (pg client) Week 4 Docker, CI/CD, Linux, Git + Senior Scenario Questions Chromium /dev/shm fix, parallel sharding (1/4), trace triage",
+      "bullets": [
+        "Express mock servers, JWT claims, direct DB queries (pg",
+        "client)",
+        "Week"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 2,
+      "hash": "4183b7793fd2",
+      "sectionOrder": 999,
+      "order": 1103
+    },
+    {
+      "id": "learn_js_guide_pdf_140",
+      "section": "INTERVIEW PREP CHEATSHEET",
+      "title": "The 90-Second Framework Architecture Pitch (Memorize This!)",
+      "summary": "\"In my recent role, I worked on a hybrid UI and API automation framework built on Playwright with TypeScript: 1. Architecture: We used the Page Object Model (POM) pattern integrated with custom Playwright fixtures, keeping tests decoupled from element selectors. 2. Authentication: To keep execution speed high, we avoided repetitive UI logins by utilizing storageState and direct API calls to seed test prerequisites. 3. API & Database Validation: Beyond the UI, we used Playwright's native request context for API test",
+      "bullets": [
+        "\"In my recent role, I worked on a hybrid UI and API automation framework built on Playwright with TypeScript:",
+        "1. Architecture: We used the Page Object Model (POM) pattern integrated with custom Playwright fixtures,",
+        "keeping tests decoupled from element selectors."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "70143b566b18",
+      "sectionOrder": 999,
+      "order": 1110
+    },
+    {
+      "id": "learn_js_guide_pdf_142",
+      "section": "ROADMAP",
+      "title": "ROADMAP Overview",
+      "summary": "Senior Automation, Full-Stack QA & AI Roadmap (5+ YOE SDET) > Profile: 5+ YOE Senior SDET / QA Automation Architect > Core Stack: Playwright (TypeScript/JavaScript), Angular, Node.js, SQL & PostgreSQL, Linux, Git, Docker & Cloud CI/CD, GenAI & Agents. > Print Edition: High-contrast, formatted for clear physical printing and zero eye strain.",
+      "bullets": [
+        "Senior Automation, Full-Stack QA & AI Roadmap (5+ YOE SDET)",
+        "> Profile: 5+ YOE Senior SDET / QA Automation Architect",
+        "> Core Stack: Playwright (TypeScript/JavaScript), Angular, Node.js, SQL & PostgreSQL, Linux, Git, Docker & Cloud CI/CD,"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 2,
+      "hash": "e300ae598503",
+      "sectionOrder": 999,
+      "order": 1111
+    },
+    {
+      "id": "learn_js_guide_pdf_144",
+      "section": "ROADMAP",
+      "title": "Workspace Structure (9 Roadmap Stages)",
+      "summary": "`` text c:\\Learning Notes\\ |-- 01 - Linux, Operating Systems & Networking (15 files + Linux SDET Cheatsheet) |-- 02 - Git & Version Control (7 files) |-- 03 - JavaScript & TypeScript (7 files + TypeScript Mastery Guide) |-- 04 - Web Development & Angular (Frontend) (8 files + Angular Architecture Guide) |-- 05 - Node.js, Express & REST APIs (9 files + Node.js & REST API Guide) |-- 06 - SQL, PostgreSQL & Databases (DBMS) (18 files) |-- 07 - Software Testing, QA & Playwright (16 files + Playwright Master Guide) |-- 0",
+      "bullets": [
+        "`` text",
+        "c:\\Learning Notes\\",
+        "|-- 01 - Linux, Operating Systems & Networking (15 files + Linux SDET Cheatsheet)"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "683df9183f65",
+      "sectionOrder": 999,
+      "order": 1112
+    },
+    {
+      "id": "learn_js_guide_pdf_146",
+      "section": "ROADMAP",
+      "title": "Critical Concepts for 5-Year Senior SDETs",
+      "summary": "1. Playwright Test Architecture (Core Automation) Worker-Scoped Storage State: Authenticate once per worker ( storageState: 'auth.json' ) instead of UI login for every test. Network Route Interception ( page.route() ): Mock slow 3rd-party APIs, simulate HTTP 500/429 errors, abort images/fonts to accelerate headless CI by 40%. API-First Test Data Management (TDM): Use request.post() context to seed backend test state in 50ms, then launch browser only for target user journeys. Accessibility & Visual Regression: Autom",
+      "bullets": [
+        "1. Playwright Test Architecture (Core Automation)",
+        "Worker-Scoped Storage State: Authenticate once per worker ( storageState: 'auth.json' ) instead of UI login for",
+        "every test."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "1d6c64b5720e",
+      "sectionOrder": 999,
+      "order": 1113
+    },
+    {
+      "id": "learn_js_guide_pdf_156",
+      "section": "ROADMAP",
+      "title": "Artificial Intelligence, GenAI & Agents",
+      "summary": "Testing LLM Applications: Evaluating non-deterministic outputs via the RAG Triad (Context Relevance, Groundedness, Answer Relevance). Security & Red-Teaming: Prompt injection detection, jailbreak protection, and PII leakage prevention. Agentic Testing & MCP: Using Model Context Protocol (MCP) to let AI agents execute exploratory browser flows and auto-heal broken selectors.",
+      "bullets": [
+        "Testing LLM Applications: Evaluating non-deterministic outputs via the RAG Triad (Context Relevance,",
+        "Groundedness, Answer Relevance).",
+        "Security & Red-Teaming: Prompt injection detection, jailbreak protection, and PII leakage prevention."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "9e44ad7eb20d",
+      "sectionOrder": 999,
+      "order": 1118
     }
   ]
 }

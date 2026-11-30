@@ -2,7 +2,7 @@
   "id": "learn_docker_aws_guide",
   "title": "Docker, CI/CD & Cloud (AWS)",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T11:19:27.963Z",
+  "updatedAt": "2026-11-30T13:04:46.197Z",
   "lessons": [
     {
       "id": "doc_001",
@@ -192,6 +192,38 @@
       "difficulty": "Intermediate",
       "readMinutes": 3,
       "hash": "b0ba263c2f95"
+    },
+    {
+      "id": "learn_js_guide_pdf_138",
+      "section": "INTERVIEW PREP CHEATSHEET",
+      "title": "Docker & CI/CD Questions",
+      "summary": "Q: Why does Chromium crash in Docker and how do you fix it? Chromium uses /dev/shm (shared memory) for inter-process communication. Docker's default /dev/shm is only 64MB, causing Chromium to crash on heavy pages. The fix is running Docker with --ipc=host or --shm-size=2gb . Q: How do you run tests in parallel across CI runners? We use Playwright's native sharding feature: npx playwright test --shard=1/4 , --shard=2/4 , etc. In GitHub Actions, we configure a matrix strategy running 4 parallel virtual machines, redu",
+      "bullets": [
+        "Q: Why does Chromium crash in Docker and how do you fix it?",
+        "Chromium uses /dev/shm (shared memory) for inter-process communication. Docker's default /dev/shm is only",
+        "64MB, causing Chromium to crash on heavy pages. The fix is running Docker with --ipc=host or --shm-size=2gb ."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "1b9ae60daadb",
+      "sectionOrder": 999,
+      "order": 1109
+    },
+    {
+      "id": "learn_js_guide_pdf_154",
+      "section": "ROADMAP",
+      "title": "DevOps, Docker & CI/CD Grids",
+      "summary": "Chromium Docker /dev/shm Allocation: Preventing browser crashes in containers by mounting /dev/shm or setting --ipc=host . Parallel Matrix Sharding: Splitting Playwright suites across GitHub Actions runners ( --shard=1/4 ) to reduce execution time from 60 to 10 minutes. Automated Failure Artifacts: Uploading traces, videos, and HTML reports to AWS S3 with Slack webhook alerts.",
+      "bullets": [
+        "Chromium Docker /dev/shm Allocation: Preventing browser crashes in containers by mounting /dev/shm or",
+        "setting --ipc=host .",
+        "Parallel Matrix Sharding: Splitting Playwright suites across GitHub Actions runners ( --shard=1/4 ) to"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "2c2ef85183c9",
+      "sectionOrder": 999,
+      "order": 1117
     }
   ]
 }

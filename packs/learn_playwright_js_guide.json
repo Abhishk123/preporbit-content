@@ -2,7 +2,7 @@
   "id": "learn_playwright_js_guide",
   "title": "Playwright with JavaScript",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T11:19:26.824Z",
+  "updatedAt": "2026-11-30T13:04:46.200Z",
   "lessons": [
     {
       "id": "pw_001",
@@ -476,6 +476,38 @@
       "hash": "b019ebb6f2d5",
       "sectionOrder": 9,
       "order": 2
+    },
+    {
+      "id": "learn_js_guide_pdf_130",
+      "section": "INTERVIEW PREP CHEATSHEET",
+      "title": "Playwright Core Architecture Questions",
+      "summary": "Q: Why Playwright over Selenium or Cypress? 1. Out-of-the-box auto-waiting (no arbitrary sleeps). 2. Direct communication via Chrome DevTools Protocol (CDP) / WebSocket, eliminating HTTP WebDriver latency. 3. Native multi-tab, multi-origin, and iframe support. 4. Isolated BrowserContexts take milliseconds to spin up compared to full browser restarts in Selenium. 5. Unified API for UI, API, and WebSocket testing. Q: How do you handle and eliminate flaky tests? 4-step triage: 1. Inspect the Playwright Trace Viewer (",
+      "bullets": [
+        "Q: Why Playwright over Selenium or Cypress?",
+        "1. Out-of-the-box auto-waiting (no arbitrary sleeps). 2. Direct communication via Chrome DevTools Protocol (CDP) /",
+        "WebSocket, eliminating HTTP WebDriver latency. 3. Native multi-tab, multi-origin, and iframe support. 4. Isolated"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "a935cea732ea",
+      "sectionOrder": 999,
+      "order": 1105
+    },
+    {
+      "id": "learn_js_guide_pdf_158",
+      "section": "ROADMAP",
+      "title": "Enterprise Playwright Framework Structure",
+      "summary": "` text playwright-enterprise-framework/ |-- .github/workflows/ | -- playwright-ci.yml # Matrix sharding (4x parallel runners) |-- config/ | |-- env.config.ts # Environment variables (dev, staging, prod) | -- database.config.ts # PostgreSQL connection pool (pg client) |-- docker/ | |-- Dockerfile # Base: mcr.microsoft.com/playwright | -- docker-compose.yml # App + Postgres + Mock Server + Test Runner |-- src/ | |-- api/ # REST API controllers for rapid data seeding | |-- database/ # Direct SQL query helpers | |-- fi",
+      "bullets": [
+        "` text",
+        "playwright-enterprise-framework/",
+        "|-- .github/workflows/"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "28cea851e652",
+      "sectionOrder": 999,
+      "order": 1119
     }
   ]
 }

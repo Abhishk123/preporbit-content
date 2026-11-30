@@ -2,7 +2,7 @@
   "id": "learn_ts_angular_guide",
   "title": "TypeScript & Angular for QA",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T11:19:22.422Z",
+  "updatedAt": "2026-11-30T13:04:46.193Z",
   "lessons": [
     {
       "id": "ts_001",
@@ -83,6 +83,54 @@
       "output": "",
       "proTip": "Register waitForResponse BEFORE triggering the fill/click so you never miss fast responses.",
       "hash": "ts004shadow"
+    },
+    {
+      "id": "learn_js_guide_pdf_124",
+      "section": "INTERVIEW PREP CHEATSHEET",
+      "title": "JavaScript & TypeScript Internals + Angular/Web",
+      "summary": "Basics V8 Event Loop, Async/Await, Closures, DOM change detection Week 2 Playwright Mastery (Locators, Fixtures, Routing, POM) Page Object Model, storageState, network mocking, auto- waits Week 3 Node.js & REST APIs + SQL / PostgreSQL",
+      "bullets": [
+        "Basics",
+        "V8 Event Loop, Async/Await, Closures, DOM change",
+        "detection"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 2,
+      "hash": "98cc0db0510b",
+      "sectionOrder": 999,
+      "order": 1102
+    },
+    {
+      "id": "learn_js_guide_pdf_132",
+      "section": "INTERVIEW PREP CHEATSHEET",
+      "title": "Angular & Frontend Questions",
+      "summary": "Q: How does Angular's Change Detection affect Playwright tests? Angular uses Zone.js to track async operations and update the DOM. If a component uses ChangeDetectionStrategy.OnPush , the DOM only updates when an @Input() reference changes or an Observable emits. If an automation script clicks an element that triggers an internal state change without emitting an event, Playwright might time out. We solve this by ensuring user interactions trigger proper event bubbling. Q: How does Playwright handle Shadow DOM in An",
+      "bullets": [
+        "Q: How does Angular's Change Detection affect Playwright tests?",
+        "Angular uses Zone.js to track async operations and update the DOM. If a component uses",
+        "ChangeDetectionStrategy.OnPush , the DOM only updates when an @Input() reference changes or an Observable"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "9bb11d848ee8",
+      "sectionOrder": 999,
+      "order": 1106
+    },
+    {
+      "id": "learn_js_guide_pdf_148",
+      "section": "ROADMAP",
+      "title": "Angular for Senior QA",
+      "summary": "Change Detection ( OnPush vs Default ): Handling async race conditions where DOM doesn't update until input references change or Observables emit. RxJS Streams & Debounce Timing: Avoiding test flakiness on inputs with debounceTime(300) by awaiting network response before assertion. Zone.js Microtasks: Recognizing why waitForLoadState('networkidle') can hang on open polling intervals or WebSockets. Shadow DOM Piercing: Leveraging Playwright CSS locators that automatically pierce Shadow DOM boundaries.",
+      "bullets": [
+        "Change Detection ( OnPush vs Default ): Handling async race conditions where DOM doesn't update until",
+        "input references change or Observables emit.",
+        "RxJS Streams & Debounce Timing: Avoiding test flakiness on inputs with debounceTime(300) by awaiting"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "3f04da894b7c",
+      "sectionOrder": 999,
+      "order": 1114
     }
   ]
 }

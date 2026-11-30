@@ -2,7 +2,7 @@
   "id": "learn_node_api_guide",
   "title": "Node.js, Express & REST APIs",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T11:19:24.613Z",
+  "updatedAt": "2026-11-30T13:04:46.194Z",
   "lessons": [
     {
       "id": "node_001",
@@ -63,6 +63,38 @@
       "output": "true",
       "proTip": "Run contract tests on every backend PR so frontend/QA teams never get surprised by undocumented field changes.",
       "hash": "node003schema"
+    },
+    {
+      "id": "learn_js_guide_pdf_134",
+      "section": "INTERVIEW PREP CHEATSHEET",
+      "title": "Node.js & REST APIs Questions",
+      "summary": "Q: What are the HTTP methods and common status codes? Methods: GET (retrieve), POST (create), PUT (full replace), PATCH (partial update), DELETE (remove). Status codes: 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized (missing token), 403 Forbidden (insufficient rights), 404 Not Found, 429 Too Many Requests, 500 Internal Server Error. Q: How do you validate APIs in Playwright? We use Playwright's native request fixture ( request.get() , request.post() ). We assert the HTTP status code, respons",
+      "bullets": [
+        "Q: What are the HTTP methods and common status codes?",
+        "Methods: GET (retrieve), POST (create), PUT (full replace), PATCH (partial update), DELETE (remove). Status codes: 200",
+        "OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized (missing token), 403 Forbidden (insufficient"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "441932b10c73",
+      "sectionOrder": 999,
+      "order": 1107
+    },
+    {
+      "id": "learn_js_guide_pdf_150",
+      "section": "ROADMAP",
+      "title": "Node.js & Express (Backend Internals)",
+      "summary": "V8 Event Loop Phases: Call Stack, Microtask queue ( process.nextTick , Promises) vs Macrotasks ( setTimeout , I/O). In-Memory Mock Servers: Writing lightweight Express servers to stub external partner endpoints in test grids. Child Process Management: Programmatically orchestrating server lifecycles ( child_process.spawn ) with clean teardowns ( SIGTERM ). Contract & Schema Validation: Validating API responses against JSON schemas ( zod / ajv ) to catch regressions before UI runs.",
+      "bullets": [
+        "V8 Event Loop Phases: Call Stack, Microtask queue ( process.nextTick , Promises) vs Macrotasks ( setTimeout ,",
+        "I/O).",
+        "In-Memory Mock Servers: Writing lightweight Express servers to stub external partner endpoints in test"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "ab1371492186",
+      "sectionOrder": 999,
+      "order": 1115
     }
   ]
 }

@@ -2,7 +2,7 @@
   "id": "learn_sql_db_guide",
   "title": "SQL, PostgreSQL & Databases",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T11:19:25.773Z",
+  "updatedAt": "2026-11-30T13:04:46.196Z",
   "lessons": [
     {
       "id": "sql_001",
@@ -83,6 +83,38 @@
       "output": "",
       "proTip": "Wrap DB polling in Playwright's expect.poll(async () => (await query())[0]?.status).toBe('CONFIRMED') for clean auto-retry!",
       "hash": "sql004pg"
+    },
+    {
+      "id": "learn_js_guide_pdf_136",
+      "section": "INTERVIEW PREP CHEATSHEET",
+      "title": "SQL & PostgreSQL Questions",
+      "summary": "Q: What is the difference between INNER JOIN, LEFT JOIN, and FULL JOIN? INNER JOIN returns rows with matches in both tables. LEFT JOIN returns all rows from the left table and matching rows from the right (filling NULLs if no match). FULL JOIN returns all rows when there is a match in either table. Q: How do you perform DB assertions in Playwright? We create a database utility module using pg (node-postgres) with a connection pool. Inside the test, after a UI submission, we query PostgreSQL: SELECT status, total FR",
+      "bullets": [
+        "Q: What is the difference between INNER JOIN, LEFT JOIN, and FULL JOIN?",
+        "INNER JOIN returns rows with matches in both tables. LEFT JOIN returns all rows from the left table and matching",
+        "rows from the right (filling NULLs if no match). FULL JOIN returns all rows when there is a match in either table."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "3f31be317c72",
+      "sectionOrder": 999,
+      "order": 1108
+    },
+    {
+      "id": "learn_js_guide_pdf_152",
+      "section": "ROADMAP",
+      "title": "SQL & PostgreSQL (Database Assertions)",
+      "summary": "Direct Database Assertions: Querying PostgreSQL via pg client inside Playwright fixtures to assert data persistence and foreign keys. Eventual Consistency Polling: Handling asynchronous message queues (Kafka/RabbitMQ) with a polling retry helper ( pollUntilFound() ). Advanced Querying: CTEs ( WITH ), Window functions ( ROW_NUMBER() , RANK() ), and index performance validation.",
+      "bullets": [
+        "Direct Database Assertions: Querying PostgreSQL via pg client inside Playwright fixtures to assert data",
+        "persistence and foreign keys.",
+        "Eventual Consistency Polling: Handling asynchronous message queues (Kafka/RabbitMQ) with a polling retry"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "34139b9bc184",
+      "sectionOrder": 999,
+      "order": 1116
     }
   ]
 }
