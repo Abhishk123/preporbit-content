@@ -1,0 +1,73 @@
+{
+  "id": "ai_sdet_quiz",
+  "title": "AI Engineering & Evals Mock Test",
+  "version": "1.0.0",
+  "source": "PrepOrbit AI Suite",
+  "questions": [
+    {
+      "id": "ai_q1",
+      "topic": "LLM Parameters",
+      "question": "Which temperature range is best when extracting deterministic JSON in automation?",
+      "options": [
+        "0.9 - 1.0",
+        "0.0 - 0.2",
+        "1.5 - 2.0",
+        "Temperature has no effect on JSON"
+      ],
+      "correctIndex": 1,
+      "explanation": "Low temperature (0.0-0.2) makes token selection near-deterministic and reduces formatting errors."
+    },
+    {
+      "id": "ai_q2",
+      "topic": "RAG Triad",
+      "question": "Which three metrics make up the RAG Triad?",
+      "options": [
+        "CPU, RAM, Disk",
+        "Context Relevance, Groundedness, Answer Relevance",
+        "Precision, Recall, F1",
+        "Tokens, Latency, Temperature"
+      ],
+      "correctIndex": 1,
+      "explanation": "The RAG Triad evaluates retrieval quality (Context Relevance), hallucination prevention (Groundedness), and helpfulness (Answer Relevance)."
+    },
+    {
+      "id": "ai_q3",
+      "topic": "Tool Calling",
+      "question": "Who actually executes a function requested via LLM Tool/Function Calling?",
+      "options": [
+        "The LLM executes it directly on your database",
+        "Your application backend validates arguments and executes the function",
+        "The browser CSS engine",
+        "GitHub Pages"
+      ],
+      "correctIndex": 1,
+      "explanation": "The model only emits a structured tool call request; your code validates and executes it safely."
+    },
+    {
+      "id": "ai_q4",
+      "topic": "MCP",
+      "question": "What problem does Model Context Protocol (MCP) solve?",
+      "options": [
+        "Compressing PNG screenshots",
+        "Standardizing how AI clients connect to external tools, data, and prompts",
+        "Replacing SQL databases",
+        "Compiling Dart to machine code"
+      ],
+      "correctIndex": 1,
+      "explanation": "MCP provides one open client-server protocol so tools and resources work across compatible AI clients."
+    },
+    {
+      "id": "ai_q5",
+      "topic": "Security",
+      "question": "What is the safest way to treat untrusted web text or LLM outputs passed to backend APIs?",
+      "options": [
+        "Concatenate them directly into SQL",
+        "Validate strictly against schemas and enforce server-side authorization",
+        "Disable HTTPS",
+        "Trust all outputs when temperature is 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Always treat LLM outputs like untrusted user input: validate schemas and enforce authorization in backend code."
+    }
+  ]
+}

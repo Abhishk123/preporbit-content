@@ -1,0 +1,74 @@
+{
+  "id": "sql_node_quiz",
+  "title": "SQL & REST APIs Mock Test",
+  "version": "1.0.0",
+  "source": "PrepOrbit Backend & DB Suite",
+  "questions": [
+    {
+      "id": "sn_q1",
+      "topic": "SQL Execution",
+      "question": "What is the key difference between WHERE and HAVING in SQL?",
+      "options": [
+        "WHERE filters groups; HAVING filters raw rows",
+        "WHERE filters rows before GROUP BY; HAVING filters aggregated groups after GROUP BY",
+        "HAVING only works on PostgreSQL",
+        "They are identical aliases"
+      ],
+      "correctIndex": 1,
+      "explanation": "WHERE filters individual rows before grouping, whereas HAVING filters groups created by GROUP BY."
+    },
+    {
+      "id": "sn_q2",
+      "topic": "SQL Joins",
+      "question": "Which query pattern finds users who have zero orders?",
+      "options": [
+        "INNER JOIN orders ON users.id = orders.user_id",
+        "LEFT JOIN orders ON users.id = orders.user_id WHERE orders.id IS NULL",
+        "CROSS JOIN orders",
+        "UNION ALL orders"
+      ],
+      "correctIndex": 1,
+      "explanation": "LEFT JOIN keeps all users and fills NULL for missing orders; filtering WHERE orders.id IS NULL isolates users with no orders."
+    },
+    {
+      "id": "sn_q3",
+      "topic": "HTTP Status",
+      "question": "What is the difference between HTTP 401 and 403?",
+      "options": [
+        "401 means server crashed; 403 means rate limited",
+        "401 means unauthenticated (missing/invalid credentials); 403 means authenticated but lacking permission",
+        "401 is for GET only; 403 is for POST only",
+        "There is no difference"
+      ],
+      "correctIndex": 1,
+      "explanation": "401 Unauthorized indicates missing/invalid identity, while 403 Forbidden means the server knows who you are but denies access."
+    },
+    {
+      "id": "sn_q4",
+      "topic": "Node.js",
+      "question": "What is the execution order in Node.js for sync code, process.nextTick, Promise.then, and setTimeout(0)?",
+      "code": "setTimeout(() => console.log('T'), 0);\nPromise.resolve().then(() => console.log('P'));\nprocess.nextTick(() => console.log('N'));\nconsole.log('S');",
+      "options": [
+        "S -> P -> N -> T",
+        "S -> N -> P -> T",
+        "N -> S -> T -> P",
+        "S -> T -> P -> N"
+      ],
+      "correctIndex": 1,
+      "explanation": "Synchronous code runs first, then process.nextTick, then Promise microtasks, then macrotasks like setTimeout."
+    },
+    {
+      "id": "sn_q5",
+      "topic": "Window Functions",
+      "question": "How does DENSE_RANK() differ from RANK() when two rows tie for 1st place?",
+      "options": [
+        "DENSE_RANK() assigns 1, 1, 2; RANK() assigns 1, 1, 3",
+        "DENSE_RANK() assigns 1, 2, 3",
+        "RANK() cannot be used with PARTITION BY",
+        "DENSE_RANK() deletes duplicate rows"
+      ],
+      "correctIndex": 0,
+      "explanation": "RANK() leaves a gap after ties (1, 1, 3), whereas DENSE_RANK() assigns consecutive integers (1, 1, 2)."
+    }
+  ]
+}

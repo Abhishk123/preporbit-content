@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-11-28T17:39:46.636Z",
+  "version": 3,
+  "updatedAt": "2026-11-30T12:10:00Z",
   "categories": [
     {
       "id": "driving_rto",
@@ -13,7 +13,15 @@
     {
       "id": "programming",
       "title": "Programming & Coding",
-      "subtitle": "JavaScript, Java & coding interview mock tests",
+      "subtitle": "JavaScript, SQL, Node.js & coding interview mock tests",
+      "icon": "code",
+      "requiresState": false,
+      "status": "active"
+    },
+    {
+      "id": "automation_ai",
+      "title": "Automation, DevOps & AI",
+      "subtitle": "Playwright, Linux, Git/CI-CD & AI Engineering mock tests",
       "icon": "code",
       "requiresState": false,
       "status": "active"
@@ -60,17 +68,56 @@
       "status": "active"
     },
     {
-      "id": "java_quiz",
+      "id": "sql_node_quiz",
       "categoryId": "programming",
-      "title": "Java Core Test",
-      "subtitle": "OOP, Collections, Streams & concurrency",
+      "title": "SQL & REST APIs Test",
+      "subtitle": "JOINs, Window Functions, HTTP codes & Node Event Loop",
       "category": "Programming & Coding",
-      "questionCount": 0,
-      "mockExamQuestionCount": 15,
+      "questionCount": 5,
+      "mockExamQuestionCount": 5,
       "secondsPerQuestion": 45,
       "passPercentage": 60,
-      "assetPath": "assets/packs/java_quiz.json",
-      "status": "coming_soon"
+      "assetPath": "assets/packs/sql_node_quiz.json",
+      "status": "active"
+    },
+    {
+      "id": "playwright_quiz",
+      "categoryId": "automation_ai",
+      "title": "Playwright Automation Test",
+      "subtitle": "Locators, Auto-wait, storageState & Docker /dev/shm",
+      "category": "Automation & DevOps",
+      "questionCount": 5,
+      "mockExamQuestionCount": 5,
+      "secondsPerQuestion": 45,
+      "passPercentage": 60,
+      "assetPath": "assets/packs/playwright_quiz.json",
+      "status": "active"
+    },
+    {
+      "id": "linux_git_quiz",
+      "categoryId": "automation_ai",
+      "title": "Linux, Git & CI/CD Test",
+      "subtitle": "Ports, chmod, git revert, Bash & GitHub Actions",
+      "category": "Automation & DevOps",
+      "questionCount": 5,
+      "mockExamQuestionCount": 5,
+      "secondsPerQuestion": 45,
+      "passPercentage": 60,
+      "assetPath": "assets/packs/linux_git_quiz.json",
+      "status": "active"
+    },
+    {
+      "id": "ai_sdet_quiz",
+      "categoryId": "automation_ai",
+      "title": "AI Engineering & Evals Test",
+      "subtitle": "Temperature, RAG Triad, Tool Calling, MCP & Security",
+      "category": "AI & Future Skills",
+      "questionCount": 5,
+      "mockExamQuestionCount": 5,
+      "secondsPerQuestion": 45,
+      "passPercentage": 60,
+      "assetPath": "assets/packs/ai_sdet_quiz.json",
+      "status": "active"
     }
   ]
 }

@@ -2,7 +2,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFile } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -24,20 +24,30 @@ const MODULES = [
   { name: 'RTO Driving Quiz (MCQs)', kind: 'exam', id: 'llr_rto_in', syllabus: '' },
 ];
 
+let _liveLog = '';
+
 function runCmd(cmd, args, extraEnv = {}) {
   return new Promise((resolve) => {
-    execFile(
-      cmd,
-      args,
-      { cwd: ROOT_DIR, env: { ...process.env, ...extraEnv }, maxBuffer: 1024 * 1024 * 4 },
-      (error, stdout, stderr) => {
-        resolve({
-          ok: !error,
-          code: error ? error.code ?? 1 : 0,
-          output: [stdout, stderr].filter(Boolean).join('\n').trim(),
-        });
-      }
-    );
+    _liveLog = '';
+    const child = spawn(cmd, args, {
+      cwd: ROOT_DIR,
+      env: { ...process.env, ...extraEnv },
+    });
+    const append = (chunk) => {
+      const s = chunk.toString();
+      process.stdout.write(s);
+      _liveLog += s;
+      if (_liveLog.length > 60000) _liveLog = _liveLog.slice(-60000);
+    };
+    child.stdout.on('data', append);
+    child.stderr.on('data', append);
+    child.on('error', (err) => {
+      append(`\nError: ${err.message}\n`);
+      resolve({ ok: false, code: 1, output: _liveLog.trim() });
+    });
+    child.on('close', (code) => {
+      resolve({ ok: code === 0, code: code ?? 0, output: _liveLog.trim() });
+    });
   });
 }
 
@@ -70,6 +80,10 @@ const server = http.createServer(async (req, res) => {
     const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     return res.end(html);
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/logs') {
+    return sendJson(res, 200, { output: _liveLog });
   }
 
   if (req.method === 'GET' && url.pathname === '/api/modules') {

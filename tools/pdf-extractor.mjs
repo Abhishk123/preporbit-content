@@ -252,7 +252,6 @@ async function main() {
       usedGemini = true;
       const apiKey = process.env.GEMINI_API_KEY;
       const existingTitles = pack.lessons.map((l) => l.title).join(', ');
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(process.env.GEMINI_MODEL || 'gemini-3-flash-preview')}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const prompt = `Extract unique, high-value study lessons from this PDF for "${pack.title}".
 DO NOT repeat any of these existing topics: ${existingTitles || 'none'}.
 Return ONLY a JSON array of objects with keys: section, title, summary, bullets (2-4), code, codeLanguage, output, proTip, difficulty, readMinutes.`;
@@ -265,11 +264,21 @@ Return ONLY a JSON array of objects with keys: section, title, summary, bullets 
         parts.push({ inlineData: { mimeType: 'application/pdf', data: buf.toString('base64') } });
       }
 
+      const fallbackModels = [
+        process.env.GEMINI_MODEL || 'gemini-3-flash-preview',
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash',
+      ];
+      let modelIdx = 0;
+
       let data = null;
-      for (let attempt = 0; attempt <= 3; attempt++) {
+      for (let attempt = 0; attempt <= 6; attempt++) {
         if (attempt > 0 || added > 0) {
           await new Promise((r) => setTimeout(r, 13000));
         }
+        const activeModel = fallbackModels[Math.min(modelIdx, fallbackModels.length - 1)];
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
         const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -278,11 +287,18 @@ Return ONLY a JSON array of objects with keys: section, title, summary, bullets 
             generationConfig: { responseMimeType: 'application/json', temperature: 0.15 },
           }),
         });
-        if (res.status === 429 && attempt < 3) {
+        if ((res.status === 429 || res.status === 404) && attempt < 6) {
           const errText = await res.text();
+          if (res.status === 404 || /PerDay/i.test(errText)) {
+            if (modelIdx + 1 < fallbackModels.length) {
+              modelIdx++;
+              console.warn(`Model ${activeModel} unavailable/daily limit hit. Switching to ${fallbackModels[modelIdx]}...`);
+              continue;
+            }
+          }
           const m = errText.match(/retry in ([\d.]+)s/i);
-          const waitSec = m ? Math.ceil(Number(m[1])) + 2 : 60;
-          console.warn(`Rate limited (429). Waiting ${waitSec}s...`);
+          const waitSec = m && Number(m[1]) < 120 ? Math.ceil(Number(m[1])) + 2 : 60;
+          console.warn(`Rate limited (429) on ${activeModel}. Waiting ${waitSec}s...`);
           await new Promise((r) => setTimeout(r, waitSec * 1000));
           continue;
         }
@@ -290,6 +306,7 @@ Return ONLY a JSON array of objects with keys: section, title, summary, bullets 
         data = await res.json();
         break;
       }
+      if (!data) throw new Error('All Gemini fallback models exhausted for today.');
       items = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '[]');
     } else {
       console.log(`  [No-API-Key Mode] Parsing structured sections from ${path.basename(file)}...`);

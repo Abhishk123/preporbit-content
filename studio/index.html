@@ -210,6 +210,18 @@
     async function localApi(path, body) {
       setBusy(true);
       log('Working... please wait.');
+      let poller = null;
+      if (body) {
+        poller = setInterval(async () => {
+          try {
+            const r = await (await fetch('/api/logs')).json();
+            if (r.output) {
+              logBox.textContent = r.output;
+              logBox.scrollTop = logBox.scrollHeight;
+            }
+          } catch (_) {}
+        }, 1200);
+      }
       try {
         const res = await fetch(path, {
           method: body ? 'POST' : 'GET',
@@ -218,6 +230,7 @@
         });
         return await res.json();
       } finally {
+        if (poller) clearInterval(poller);
         setBusy(false);
       }
     }

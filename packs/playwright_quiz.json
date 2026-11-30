@@ -1,0 +1,73 @@
+{
+  "id": "playwright_quiz",
+  "title": "Playwright Automation Mock Test",
+  "version": "1.0.0",
+  "source": "PrepOrbit SDET Suite",
+  "questions": [
+    {
+      "id": "pw_q1",
+      "topic": "Architecture",
+      "question": "Why does Playwright use BrowserContext instead of launching a new Browser for each test?",
+      "options": [
+        "BrowserContext shares cookies across all tests",
+        "BrowserContext provides isolated cookies/storage in milliseconds",
+        "Playwright only supports one Browser per machine",
+        "BrowserContext disables JavaScript execution"
+      ],
+      "correctIndex": 1,
+      "explanation": "Each BrowserContext acts like an isolated incognito profile and spins up in milliseconds without restarting the browser process."
+    },
+    {
+      "id": "pw_q2",
+      "topic": "Locators",
+      "question": "Which locator strategy is recommended first in Playwright for resilience?",
+      "options": [
+        "Absolute XPath (/html/body/div[2]/button)",
+        "Deep CSS child combinators",
+        "User-facing locators like getByRole() and getByLabel()",
+        "Index-based nth() selectors"
+      ],
+      "correctIndex": 2,
+      "explanation": "User-facing locators like getByRole() match accessibility semantics and survive layout or CSS refactors."
+    },
+    {
+      "id": "pw_q3",
+      "topic": "Assertions",
+      "question": "Why is await expect(locator).toBeVisible() preferred over expect(await locator.isVisible()).toBe(true)?",
+      "options": [
+        "toBeVisible() automatically retries until timeout",
+        "isVisible() throws on hidden elements",
+        "toBeVisible() skips auto-waiting",
+        "isVisible() only works in Chromium"
+      ],
+      "correctIndex": 0,
+      "explanation": "Web-first assertions like toBeVisible() auto-retry until the condition is met or the timeout expires, preventing flakiness."
+    },
+    {
+      "id": "pw_q4",
+      "topic": "Authentication",
+      "question": "How do you avoid repeating UI login before every test in Playwright?",
+      "options": [
+        "Disable authentication in production",
+        "Save cookies/localStorage with storageState() and reuse it across workers",
+        "Use page.waitForTimeout(5000) before every test",
+        "Store passwords inside test titles"
+      ],
+      "correctIndex": 1,
+      "explanation": "Saving storageState in a setup project and reusing it across tests cuts suite runtime significantly."
+    },
+    {
+      "id": "pw_q5",
+      "topic": "Docker & CI",
+      "question": "Why can Chromium crash inside Docker containers and how do you fix it?",
+      "options": [
+        "Docker blocks localhost; use --network=none",
+        "Default /dev/shm is 64MB; pass --ipc=host or --shm-size=2gb",
+        "Node.js cannot spawn Chromium; use Firefox only",
+        "Playwright requires root user only"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chromium uses /dev/shm for IPC; Docker's 64MB default causes tab crashes unless increased with --shm-size=2gb or --ipc=host."
+    }
+  ]
+}

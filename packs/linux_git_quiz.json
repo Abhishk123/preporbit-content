@@ -1,0 +1,73 @@
+{
+  "id": "linux_git_quiz",
+  "title": "Linux, Git & CI/CD Mock Test",
+  "version": "1.0.0",
+  "source": "PrepOrbit DevOps Suite",
+  "questions": [
+    {
+      "id": "lg_q1",
+      "topic": "Linux Ports",
+      "question": "Which command finds which process is listening on port 3000?",
+      "options": [
+        "mkdir -p :3000",
+        "lsof -i :3000",
+        "chmod 755 :3000",
+        "tail -f :3000"
+      ],
+      "correctIndex": 1,
+      "explanation": "lsof -i :3000 lists open network sockets and the PID listening on port 3000."
+    },
+    {
+      "id": "lg_q2",
+      "topic": "Permissions",
+      "question": "What does chmod +x deploy.sh do?",
+      "options": [
+        "Encrypts the script",
+        "Makes the script executable",
+        "Deletes the script after running",
+        "Moves the script to /usr/bin"
+      ],
+      "correctIndex": 1,
+      "explanation": "chmod +x adds execute permission so the shell or CI runner can run the script directly."
+    },
+    {
+      "id": "lg_q3",
+      "topic": "Git Safety",
+      "question": "Which command safely undoes a commit that was already pushed to a shared main branch?",
+      "options": [
+        "git reset --hard HEAD~1",
+        "git revert <commit-sha>",
+        "git clean -fd",
+        "git branch -D main"
+      ],
+      "correctIndex": 1,
+      "explanation": "git revert creates a new inverse commit without rewriting shared history."
+    },
+    {
+      "id": "lg_q4",
+      "topic": "GitHub Actions",
+      "question": "In GitHub Actions, which condition uploads test reports on pass and fail, but skips cancelled runs?",
+      "options": [
+        "if: false",
+        "if: ${{ !cancelled() }}",
+        "if: success()",
+        "if: github.ref == 'dev'"
+      ],
+      "correctIndex": 1,
+      "explanation": "if: ${{ !cancelled() }} runs the upload step even if earlier test steps failed, unless the workflow was cancelled."
+    },
+    {
+      "id": "lg_q5",
+      "topic": "Bash",
+      "question": "What does set -euo pipefail at the top of a Bash script do?",
+      "options": [
+        "Ignores all errors silently",
+        "Exits on failed commands, unset variables, or failed pipes",
+        "Runs commands in parallel background jobs",
+        "Clears all environment variables"
+      ],
+      "correctIndex": 1,
+      "explanation": "set -euo pipefail makes CI scripts fail fast instead of continuing after an error."
+    }
+  ]
+}
