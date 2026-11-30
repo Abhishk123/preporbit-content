@@ -2,7 +2,7 @@
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
   "version": "2.0.0",
-  "updatedAt": "2026-11-30T12:08:42.774Z",
+  "updatedAt": "2026-11-30T12:34:27.857Z",
   "lessons": [
     {
       "id": "js_lesson_001",
@@ -63,6 +63,27 @@
       "hash": "js03operators",
       "sectionOrder": 1,
       "order": 3
+    },
+    {
+      "id": "learn_js_guide_121",
+      "section": "Fundamentals",
+      "title": "Template Literals & String Methods",
+      "summary": "Template literals allow for easy string interpolation and multi-line strings using backticks instead of quotes. Modern string methods like slice, split, and includes provide powerful ways to manipulate and search text data without complex logic.",
+      "bullets": [
+        "Use backticks and ${} for dynamic string interpolation",
+        "slice(start, end) extracts parts of a string without modifying the original",
+        "split(separator) converts a string into an array of substrings",
+        "includes(searchString) returns a boolean based on whether a substring exists"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const user = \"Alice\";\nconst msg = `Hello, ${user}!`;\nconst data = \"apple,banana,cherry\";\n\nconsole.log(msg);\nconsole.log(data.split(\",\"));\nconsole.log(msg.includes(\"Hello\"));\nconsole.log(msg.slice(0, 5));",
+      "codeLanguage": "javascript",
+      "output": "Hello, Alice!\n[ 'apple', 'banana', 'cherry' ]\ntrue\nHello",
+      "proTip": "Use .trim() when processing user input to remove accidental whitespace from the beginning and end of strings.",
+      "hash": "e443ba17afbf",
+      "sectionOrder": 1,
+      "order": 4
     },
     {
       "id": "js_lesson_004",
@@ -265,26 +286,6 @@
       "order": 7
     },
     {
-      "id": "js_fn_iife",
-      "section": "Functions",
-      "title": "IIFE (Immediately Invoked Function Expressions)",
-      "summary": "An IIFE is a function expression that runs immediately after it is defined. Historically used to avoid polluting the global scope before ES Modules, it is still handy for one-off async initialization blocks.",
-      "bullets": [
-        "Wrapped in parentheses (function() { ... })() or (() => { ... })()",
-        "Variables inside an IIFE stay private and cannot leak to global scope",
-        "Async IIFEs let you use await at the top level in CommonJS scripts"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 2,
-      "code": "const config = (() => {\n  const env = 'staging';\n  return { baseUrl: `https://${env}.example.com` };\n})();\n\nconsole.log(config.baseUrl);",
-      "codeLanguage": "javascript",
-      "output": "https://staging.example.com",
-      "proTip": "In modern ES Modules, top-level await and module scope often replace classic IIFEs.",
-      "hash": "jsfniife05",
-      "sectionOrder": 3,
-      "order": 8
-    },
-    {
       "id": "js_fn_recursion",
       "section": "Functions",
       "title": "Recursion",
@@ -303,6 +304,27 @@
       "hash": "jsfnrecursion06",
       "sectionOrder": 3,
       "order": 9
+    },
+    {
+      "id": "learn_js_guide_123",
+      "section": "Functions",
+      "title": "Generator Functions (function* & yield)",
+      "summary": "Generator functions are special functions that can be paused and resumed, allowing them to produce a sequence of values over time. They use the function* syntax and the yield keyword to return values one by one, maintaining their internal state between calls.",
+      "bullets": [
+        "Generators return an iterator object when called",
+        "The yield keyword pauses execution and returns a value",
+        "Use the .next() method to resume execution until the next yield",
+        "Ideal for handling infinite sequences or large data sets lazily"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "function* countUp() {\n  yield 1;\n  yield 2;\n  yield 3;\n}\n\nconst counter = countUp();\nconsole.log(counter.next().value);\nconsole.log(counter.next().value);\nconsole.log(counter.next().value);\nconsole.log(counter.next().done);",
+      "codeLanguage": "javascript",
+      "output": "1\n2\n3\ntrue",
+      "proTip": "Generators are excellent for memory-efficient data processing because they only calculate the next value when specifically requested.",
+      "hash": "60440aa1b8f9",
+      "sectionOrder": 3,
+      "order": 10
     },
     {
       "id": "js_fn_bind",
@@ -364,6 +386,27 @@
       "hash": "js10arrays",
       "sectionOrder": 4,
       "order": 1
+    },
+    {
+      "id": "learn_js_guide_125",
+      "section": "Arrays & Objects",
+      "title": "Objects, Methods & Property Iteration",
+      "summary": "Objects store data in key-value pairs and can contain methods to define behavior. Modern JavaScript provides static methods like Object.keys and Object.entries to easily iterate over properties and transform object data into arrays.",
+      "bullets": [
+        "Object.keys() returns an array of an object's property names",
+        "Object.values() retrieves all property values as an array",
+        "Object.entries() returns an array of [key, value] pairs for easy looping",
+        "Shorthand method syntax allows defining functions inside objects more concisely"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 4,
+      "code": "const car = {\n  brand: \"Tesla\",\n  model: \"S\",\n  drive() { return \"Vroom\"; }\n};\n\nconsole.log(Object.keys(car));\nconsole.log(Object.values(car));\nconsole.log(Object.entries(car)[0]);\nconsole.log(car.drive());",
+      "codeLanguage": "javascript",
+      "output": "[ 'brand', 'model', 'drive' ]\n[ 'Tesla', 'S', [Function: drive] ]\n[ 'brand', 'Tesla' ]\nVroom",
+      "proTip": "Use Object.entries() with destructuring in a for...of loop to iterate through both keys and values simultaneously.",
+      "hash": "3cf039f88f29",
+      "sectionOrder": 4,
+      "order": 2
     },
     {
       "id": "js_lesson_012",
@@ -466,6 +509,27 @@
       "order": 3
     },
     {
+      "id": "learn_js_guide_127",
+      "section": "ES6+, OOP & Patterns",
+      "title": "Classes, Inheritance & Prototypes",
+      "summary": "JavaScript classes provide a cleaner syntax for creating objects and handling inheritance compared to traditional prototype-based patterns. They allow developers to define constructors, methods, and use the 'extends' keyword to create child classes that inherit from parents.",
+      "bullets": [
+        "The constructor method initializes new object instances",
+        "Use 'extends' to create a subclass that inherits properties and methods",
+        "The 'super' keyword calls the constructor or methods of the parent class",
+        "Under the hood, classes still use JavaScript's prototype chain for inheritance"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 6,
+      "code": "class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return \"Sound\"; }\n}\n\nclass Dog extends Animal {\n  speak() { return `${this.name} barks`; }\n}\n\nconst rex = new Dog(\"Rex\");\nconsole.log(rex.speak());\nconsole.log(rex instanceof Animal);",
+      "codeLanguage": "javascript",
+      "output": "Rex barks\ntrue",
+      "proTip": "Always call super() in a child class constructor before using 'this', or JavaScript will throw a ReferenceError.",
+      "hash": "78098fa3b69b",
+      "sectionOrder": 6,
+      "order": 1
+    },
+    {
       "id": "js_lesson_016",
       "section": "ES6+, OOP & Patterns",
       "title": "ES Modules: import & export",
@@ -526,6 +590,634 @@
       "order": 4
     },
     {
+      "id": "learn_js_guide_056",
+      "section": "Advanced Function & Object Control",
+      "title": "Explicit Binding: Call, Apply, and Bind",
+      "summary": "JavaScript allows you to manually set the value of 'this' using call, apply, and bind. This is essential for borrowing methods from other objects or ensuring a function maintains its context when passed as a callback.",
+      "bullets": [
+        "call() executes a function immediately with comma-separated arguments",
+        "apply() executes a function immediately using an array for arguments",
+        "bind() returns a new function with a permanently fixed context"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const user = { name: 'Alice' };\nfunction greet(greeting, punctuation) {\n  return greeting + ', ' + this.name + punctuation;\n}\n\nconst message = greet.call(user, 'Hello', '!');\nconst boundGreet = greet.bind(user, 'Hi');\n\nconsole.log(message);\nconsole.log(boundGreet('.'));",
+      "codeLanguage": "javascript",
+      "output": "Hello, Alice!\nHi, Alice.",
+      "proTip": "Use .bind() when passing class methods to event listeners to prevent 'this' from defaulting to the DOM element.",
+      "hash": "59bb874c19fb",
+      "sectionOrder": 7,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_058",
+      "section": "Advanced Function & Object Control",
+      "title": "Property Descriptors and Object Metadata",
+      "summary": "Beyond simple key-value pairs, JavaScript objects have hidden metadata called property descriptors. These control whether a property can be changed, deleted, or seen during loops, providing fine-grained control over object behavior.",
+      "bullets": [
+        "writable: false makes a property read-only",
+        "enumerable: false hides the property from for...in loops and Object.keys",
+        "configurable: false prevents the property from being deleted or modified"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 4,
+      "code": "const car = {};\nObject.defineProperty(car, 'id', {\n  value: 101,\n  writable: false,\n  enumerable: true,\n  configurable: false\n});\n\ncar.id = 202; // Fails silently or throws in strict mode\nconsole.log(car.id);",
+      "codeLanguage": "javascript",
+      "output": "101",
+      "proTip": "Use Object.freeze() if you want to make an entire object immutable quickly, rather than defining every property descriptor manually.",
+      "hash": "37f42ca0e2b8",
+      "sectionOrder": 7,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_060",
+      "section": "Advanced Function & Object Control",
+      "title": "Symbols and Well-Known Symbols",
+      "summary": "Symbols are a unique primitive data type used to create non-colliding object keys. They are essential for adding metadata to objects or hooking into internal language behaviors using Well-Known Symbols like Symbol.iterator.",
+      "bullets": [
+        "Symbols are guaranteed to be unique, even if created with the same description string.",
+        "The Global Symbol Registry (Symbol.for) allows sharing symbols across different scripts or modules.",
+        "Well-Known Symbols like Symbol.iterator allow you to define how your custom objects behave in loops."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "const INTERNAL_KEY = Symbol('id');\nconst user = { [INTERNAL_KEY]: 101, name: 'Alice' };\nconsole.log(user[INTERNAL_KEY]);\n\nconst globalSym = Symbol.for('app.config');\nconsole.log(Symbol.keyFor(globalSym));\n\nconst myIterable = { [Symbol.iterator]: function* () { yield 1; yield 2; } };\nconsole.log([...myIterable]);",
+      "codeLanguage": "javascript",
+      "output": "101\napp.config\n[1, 2]",
+      "proTip": "Use Symbols for 'private' properties to prevent them from being accidentally overwritten or showing up in standard loops like for...in.",
+      "hash": "0efb37351b82",
+      "sectionOrder": 7,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_062",
+      "section": "Advanced Asynchronous & Iteration",
+      "title": "Asynchronous Iteration and for-await-of",
+      "summary": "Asynchronous iteration allows you to process data streams where each chunk is delivered via a Promise. By using the for-await-of loop, you can iterate over these streams sequentially as they resolve.",
+      "bullets": [
+        "The for-await-of loop pauses execution at each iteration until the current promise resolves.",
+        "Objects must implement the Symbol.asyncIterator method to be compatible with this syntax.",
+        "This is the standard way to consume Node.js readable streams or paginated API responses in the browser."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 4,
+      "code": "const asyncSource = {\n  [Symbol.asyncIterator]: async function* () {\n    yield await Promise.resolve('Data A');\n    yield await Promise.resolve('Data B');\n  }\n};\n\n(async () => {\n  for await (const item of asyncSource) {\n    console.log(item);\n  }\n})();",
+      "codeLanguage": "javascript",
+      "output": "Data A\nData B",
+      "proTip": "Always wrap for-await-of in an async function or use top-level await; otherwise, it will throw a syntax error.",
+      "hash": "44a1592cf960",
+      "sectionOrder": 8,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_064",
+      "section": "Advanced Asynchronous & Iteration",
+      "title": "Custom Error Classes and AggregateError",
+      "summary": "Extending the base Error class allows you to create domain-specific error types for better debugging. AggregateError is a specific class used to wrap multiple errors into one, typically encountered with Promise.any.",
+      "bullets": [
+        "Custom error classes help you use 'instanceof' to handle specific failure cases differently.",
+        "AggregateError contains an 'errors' property which is an array of all individual errors that occurred.",
+        "Always call super(message) in your custom constructor to ensure the stack trace is captured correctly."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "class ValidationError extends Error {\n  constructor(message) {\n    super(message);\n    this.name = 'ValidationError';\n  }\n}\n\ntry {\n  throw new AggregateError([\n    new ValidationError('Invalid Email'),\n    new Error('Database Timeout')\n  ], 'Multiple issues detected');\n} catch (err) {\n  console.log(err.message);\n  console.log(err.errors[0].name);\n}",
+      "codeLanguage": "javascript",
+      "output": "Multiple issues detected\nValidationError",
+      "proTip": "Explicitly set 'this.name' in your custom error constructor so that logs show the specific class name instead of just 'Error'.",
+      "hash": "d0fb0b22a0b8",
+      "sectionOrder": 8,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_066",
+      "section": "Advanced Asynchronous & Iteration",
+      "title": "Static Array Utilities",
+      "summary": "Array.from and Array.of are static methods that provide more predictable ways to create arrays than the standard constructor. They are particularly useful for converting array-like objects and handling single numeric arguments.",
+      "bullets": [
+        "Array.from converts iterables (Sets, Maps) or array-like objects (NodeLists) into real arrays.",
+        "Array.from accepts an optional mapping function as its second argument for on-the-fly transformation.",
+        "Array.of creates an array from its arguments, avoiding the 'empty slots' behavior of the Array(n) constructor."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const set = new Set(['a', 'b']);\nconst fromSet = Array.from(set, char => char.toUpperCase());\nconsole.log(fromSet);\n\nconst singleNum = Array.of(5);\nconsole.log(singleNum);\n\nconst arrayLike = { length: 3 };\nconsole.log(Array.from(arrayLike, (_, i) => i));",
+      "codeLanguage": "javascript",
+      "output": "['A', 'B']\n[5]\n[0, 1, 2]",
+      "proTip": "Use Array.from({ length: n }) to quickly generate a sequence of numbers or initialize an array with specific values without using a loop.",
+      "hash": "7bc2f8db2615",
+      "sectionOrder": 8,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_068",
+      "section": "Specialized Browser APIs",
+      "title": "MutationObserver API",
+      "summary": "The MutationObserver API provides a way to watch for changes being made to the DOM tree. It is more efficient than the deprecated MutationEvents because it batches multiple changes into a single callback, reducing performance overhead.",
+      "bullets": [
+        "Monitor changes to element attributes, child nodes, or text content",
+        "Configure specific observation targets using an options object",
+        "Disconnect the observer when it is no longer needed to prevent memory leaks"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const targetNode = document.body; const config = { attributes: true, childList: true, subtree: true }; const callback = (mutationsList) => { for (const mutation of mutationsList) { if (mutation.type === 'childList') { console.log('A child node has been added or removed.'); } else if (mutation.type === 'attributes') { console.log('The ' + mutation.attributeName + ' attribute was modified.'); } } }; const observer = new MutationObserver(callback); observer.observe(targetNode, config); document.body.setAttribute('data-status', 'active');",
+      "codeLanguage": "javascript",
+      "output": "The data-status attribute was modified.",
+      "proTip": "Always call observer.disconnect() when the observed element is removed from the DOM to avoid memory leaks and unnecessary processing.",
+      "hash": "d9bfe8417203",
+      "sectionOrder": 9,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_070",
+      "section": "Specialized Browser APIs",
+      "title": "Broadcast Channel API",
+      "summary": "The Broadcast Channel API allows simple communication between different browsing contexts like windows, tabs, or iframes on the same origin. It follows a basic pub/sub pattern where messages sent on a channel are received by all other listeners on that same channel.",
+      "bullets": [
+        "Create a named channel to link multiple browser contexts",
+        "Send any serializable data object using the postMessage method",
+        "Listen for incoming messages using the onmessage event handler"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const channel = new BroadcastChannel('app_sync'); channel.onmessage = (event) => { console.log('Received:', event.data); }; channel.postMessage({ type: 'UPDATE_THEME', value: 'dark' });",
+      "codeLanguage": "javascript",
+      "output": "Received: { type: 'UPDATE_THEME', value: 'dark' }",
+      "proTip": "Use unique channel names to avoid cross-talk between different features of your application, and remember to call channel.close() when finished.",
+      "hash": "1c0ada2a4315",
+      "sectionOrder": 9,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_072",
+      "section": "Specialized Browser APIs",
+      "title": "Web Cryptography API",
+      "summary": "This API provides low-level cryptographic primitives, allowing developers to perform operations like hashing, signature generation, and encryption securely. It is designed to be more secure and performant than pure JavaScript implementations by using the browser's internal engine.",
+      "bullets": [
+        "Generate cryptographically strong random numbers using getRandomValues",
+        "Create secure message digests (hashes) using the SHA-256 algorithm",
+        "Perform asynchronous cryptographic operations using the SubtleCrypto interface"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "async function hashMessage(message) { const encoder = new TextEncoder(); const data = encoder.encode(message); const hashBuffer = await crypto.subtle.digest('SHA-256', data); const hashArray = Array.from(new Uint8Array(hashBuffer)); const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join(''); console.log(hashHex); } hashMessage('Hello World');",
+      "codeLanguage": "javascript",
+      "output": "a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e",
+      "proTip": "Never use Math.random() for security-sensitive tasks like generating IDs or tokens; always use crypto.getRandomValues() for true randomness.",
+      "hash": "83e934f2416f",
+      "sectionOrder": 9,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_074",
+      "section": "Specialized Browser APIs",
+      "title": "Beacon API and Background Sync",
+      "summary": "The Beacon API is used to send small amounts of data to a server without delaying page unloads, while Background Sync allows Service Workers to defer tasks until the user has a stable internet connection. Together, they ensure reliable data delivery even during poor connectivity or site exit.",
+      "bullets": [
+        "Use navigator.sendBeacon to send analytics data asynchronously on page hide",
+        "Register sync events in Service Workers to retry failed requests automatically",
+        "Ensure data integrity by offloading network tasks from the main thread"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { const data = JSON.stringify({ event: 'page_exit', time: Date.now() }); const success = navigator.sendBeacon('/log', data); if (success) console.log('Beacon queued'); } });",
+      "codeLanguage": "javascript",
+      "output": "Beacon queued",
+      "proTip": "The sendBeacon method is limited to small payloads (usually under 64KB) and only supports POST requests to ensure it doesn't block the UI.",
+      "hash": "b2745e743544",
+      "sectionOrder": 9,
+      "order": 4
+    },
+    {
+      "id": "learn_js_guide_065",
+      "section": "Low-Level Performance & DOM",
+      "title": "Garbage Collection Internals",
+      "summary": "JavaScript engines use automatic memory management to reclaim memory no longer in use. This is primarily achieved through the Mark-and-Sweep algorithm, which identifies unreachable objects, and generational collection which separates short-lived objects (Scavenge) from long-lived ones (Mark-Sweep-Compact).",
+      "bullets": [
+        "The Scavenge algorithm quickly clears short-lived objects in the 'Young Generation' memory space.",
+        "Mark-Sweep-Compact handles long-lived objects by identifying unreachable nodes and compacting memory.",
+        "Memory leaks often occur when closures or global variables hold onto large objects unnecessarily."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "function createLeak() {\n  const largeData = new Array(1000000).fill('data');\n  return function() {\n    // This closure keeps largeData in memory even if not used\n    console.log('Closure active');\n  };\n}\nconst leak = createLeak();",
+      "codeLanguage": "javascript",
+      "proTip": "Use the Chrome DevTools Memory tab to take heap snapshots and identify detached DOM nodes or lingering closures that prevent garbage collection.",
+      "hash": "b693ea04243c",
+      "sectionOrder": 10,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_067",
+      "section": "Low-Level Performance & DOM",
+      "title": "DocumentFragment and Batch DOM Updates",
+      "summary": "Frequent DOM manipulations cause 'layout thrashing' as the browser recalculates styles and positions for every change. DocumentFragment allows you to build a DOM subtree in memory and inject it into the live document in a single operation, significantly improving performance.",
+      "bullets": [
+        "DocumentFragment is a lightweight container that exists outside the main DOM tree.",
+        "Appending children to a fragment does not trigger expensive browser reflows or repaints.",
+        "When the fragment is appended to the DOM, only its children are moved, leaving the fragment empty."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const list = document.getElementById('myList');\nconst fragment = document.createDocumentFragment();\n\n['Item 1', 'Item 2', 'Item 3'].forEach(text => {\n  const li = document.createElement('li');\n  li.textContent = text;\n  fragment.appendChild(li);\n});\n\nlist.appendChild(fragment); // Single reflow instead of three",
+      "codeLanguage": "javascript",
+      "proTip": "Use DocumentFragment whenever you need to append more than two elements to the DOM at once to keep your UI responsive.",
+      "hash": "7114245e9662",
+      "sectionOrder": 10,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_069",
+      "section": "Modern Language Enhancements",
+      "title": "Logical Assignment Operators",
+      "summary": "Logical assignment operators combine logical operations (&&, ||, ??) with assignment (=). They provide a concise way to assign values to variables only if a specific condition regarding the current value is met, reducing boilerplate code.",
+      "bullets": [
+        "??= (Nullish Coalescing Assignment) assigns only if the current value is null or undefined.",
+        "||= (Logical OR Assignment) assigns if the current value is falsy (0, empty string, false).",
+        "&&= (Logical AND Assignment) assigns only if the current value is truthy."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "let settings = { theme: 'dark', timeout: 0 };\n\nsettings.theme ||= 'light'; // Remains 'dark'\nsettings.timeout ??= 3000; // Remains 0 (0 is not null/undefined)\nsettings.user &&= 'Guest'; // Remains undefined\n\nconsole.log(settings.theme);\nconsole.log(settings.timeout);",
+      "codeLanguage": "javascript",
+      "output": "dark\n0",
+      "proTip": "Prefer ??= over ||= when dealing with numeric inputs or empty strings to avoid accidentally overwriting valid 'falsy' values like 0.",
+      "hash": "858a0aa9fc36",
+      "sectionOrder": 11,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_071",
+      "section": "Modern Language Enhancements",
+      "title": "BigInt and Arbitrary-Precision Math",
+      "summary": "JavaScript's standard Number type cannot safely represent integers larger than 2^53 - 1. BigInt is a built-in object that provides a way to represent whole numbers larger than that limit, while numeric separators improve code readability for large values.",
+      "bullets": [
+        "Create a BigInt by appending 'n' to an integer literal or calling BigInt()",
+        "Numeric separators (_) can be placed between digits to act as visual delimiters",
+        "BigInt cannot be mixed with regular Numbers in arithmetic operations without explicit conversion"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const maxSafe = Number.MAX_SAFE_INTEGER;\nconst bigNum = 9_007_199_254_740_991n + 1n;\nconst billion = 1_000_000_000;\nconsole.log('Safe Limit:', maxSafe);\nconsole.log('BigInt Result:', bigNum);\nconsole.log('Readable Number:', billion);",
+      "codeLanguage": "javascript",
+      "output": "Safe Limit: 9007199254740991\nBigInt Result: 9007199254740992n\nReadable Number: 1000000000",
+      "proTip": "Always use BigInt for financial calculations or high-precision IDs to avoid rounding errors inherent in floating-point numbers.",
+      "hash": "ab533a3f47f3",
+      "sectionOrder": 11,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_073",
+      "section": "Modern Language Enhancements",
+      "title": "JSON Replacer and Reviver",
+      "summary": "The JSON.stringify and JSON.parse methods accept optional transformation arguments. The 'replacer' filters or modifies values during serialization, while the 'reviver' allows you to transform data back into complex objects during parsing.",
+      "bullets": [
+        "The replacer can be an array of allowed keys or a function that modifies values",
+        "The reviver function is ideal for converting ISO date strings back into Date objects",
+        "These parameters provide a powerful way to handle non-serializable data like Maps or Sets"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const user = { id: 1, name: 'Alice', joined: new Date('2023-05-01') };\nconst json = JSON.stringify(user, ['name', 'joined']);\nconst parsed = JSON.parse(json, (key, value) => {\n  return key === 'joined' ? new Date(value) : value;\n});\nconsole.log(json);\nconsole.log('Is Date object:', parsed.joined instanceof Date);",
+      "codeLanguage": "javascript",
+      "output": "{\"name\":\"Alice\",\"joined\":\"2023-05-01T00:00:00.000Z\"}\nIs Date object: true",
+      "proTip": "Use the replacer function to strip out sensitive information like passwords or internal IDs before sending objects to the frontend.",
+      "hash": "998e0e42e458",
+      "sectionOrder": 11,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_075",
+      "section": "Granular Function Patterns",
+      "title": "Default Parameters and Parameter Destructuring",
+      "summary": "Modern JavaScript allows you to set fallback values for function arguments and extract properties from objects directly within the function signature. This pattern reduces boilerplate code and makes function interfaces more descriptive.",
+      "bullets": [
+        "Default parameters ensure a variable has a value if 'undefined' is passed",
+        "Destructuring in parameters allows you to pull specific keys out of an object argument",
+        "Combining both allows for highly flexible functions that handle missing configuration objects"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "function configure({ theme = 'light', width = 800, height = 600 } = {}) {\n  console.log(`Setting: ${theme}, Size: ${width}x${height}`);\n}\nconfigure({ theme: 'dark', width: 1024 });\nconfigure();",
+      "codeLanguage": "javascript",
+      "output": "Setting: dark, Size: 1024x600\nSetting: light, Size: 800x600",
+      "proTip": "Always assign an empty object default (= {}) to the entire destructured parameter to prevent the function from crashing if no argument is provided.",
+      "hash": "bf0b40975db0",
+      "sectionOrder": 12,
+      "order": 1
+    },
+    {
+      "id": "js_fn_iife",
+      "section": "Granular Function Patterns",
+      "title": "IIFE (Immediately Invoked Function Expressions)",
+      "summary": "An IIFE is a function expression that runs immediately after it is defined. Historically used to avoid polluting the global scope before ES Modules, it is still handy for one-off async initialization blocks.",
+      "bullets": [
+        "Wrapped in parentheses (function() { ... })() or (() => { ... })()",
+        "Variables inside an IIFE stay private and cannot leak to global scope",
+        "Async IIFEs let you use await at the top level in CommonJS scripts"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 2,
+      "code": "const config = (() => {\n  const env = 'staging';\n  return { baseUrl: `https://${env}.example.com` };\n})();\n\nconsole.log(config.baseUrl);",
+      "codeLanguage": "javascript",
+      "output": "https://staging.example.com",
+      "proTip": "In modern ES Modules, top-level await and module scope often replace classic IIFEs.",
+      "hash": "jsfniife05",
+      "sectionOrder": 12,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_079",
+      "section": "Granular Function Patterns",
+      "title": "Callback Functions and Higher-Order Logic",
+      "summary": "Higher-order functions are functions that take other functions as arguments or return them as results. This pattern allows for powerful abstractions, enabling developers to write more reusable and modular code by separating logic from execution.",
+      "bullets": [
+        "Callbacks are functions passed into other functions to be executed later.",
+        "Higher-order functions enable functional programming patterns like map and filter.",
+        "Returning a function from another function creates a closure for private state."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "function processUserInput(callback) { const name = \"Alice\"; callback(name); } function greet(name) { console.log(\"Hello, \" + name); } processUserInput(greet);",
+      "codeLanguage": "javascript",
+      "output": "Hello, Alice",
+      "proTip": "Avoid 'callback hell' by keeping your callback functions shallow or using Promises for complex asynchronous flows.",
+      "hash": "2c7a174787df",
+      "sectionOrder": 12,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_081",
+      "section": "Advanced Data Management",
+      "title": "Deep Cloning with structuredClone",
+      "summary": "The structuredClone method provides a native way to create deep copies of complex objects and arrays, including nested structures. Unlike shallow copies or the JSON.parse(JSON.stringify()) hack, it correctly handles types like Date, Map, and Set.",
+      "bullets": [
+        "Shallow copies only duplicate the top-level properties, leaving nested objects linked.",
+        "structuredClone creates a completely independent copy of the entire data tree.",
+        "It supports circular references and many built-in JS types that JSON methods fail on."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const original = { user: { id: 1 }, dates: [new Date(\"2023-01-01\")] }; const clone = structuredClone(original); clone.user.id = 2; console.log(original.user.id); console.log(clone.user.id);",
+      "codeLanguage": "javascript",
+      "output": "1\n2",
+      "proTip": "Use structuredClone instead of JSON hacks to preserve special objects like Dates and RegExps during the cloning process.",
+      "hash": "bb854ab994d8",
+      "sectionOrder": 13,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_083",
+      "section": "Advanced Data Management",
+      "title": "Object Immutability: Freeze vs Seal",
+      "summary": "JavaScript provides methods to restrict how objects can be modified to ensure data integrity. Object.freeze makes an object completely immutable, while Object.seal prevents adding or removing properties but allows changing existing values.",
+      "bullets": [
+        "Object.freeze prevents all changes: no additions, deletions, or value updates.",
+        "Object.seal prevents adding or removing properties but allows modifying existing ones.",
+        "Both methods are shallow, meaning nested objects can still be modified unless frozen individually."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const config = { status: \"active\" }; Object.freeze(config); config.status = \"inactive\"; console.log(config.status); const user = { name: \"Bob\" }; Object.seal(user); user.name = \"Alice\"; user.age = 25; console.log(user.name); console.log(user.age);",
+      "codeLanguage": "javascript",
+      "output": "active\nAlice\nundefined",
+      "proTip": "Always check if an object is frozen using Object.isFrozen() before attempting modifications in complex state management systems.",
+      "hash": "98ad1b63d182",
+      "sectionOrder": 13,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_085",
+      "section": "Advanced Data Management",
+      "title": "URL and URLSearchParams API",
+      "summary": "The URL and URLSearchParams APIs provide a robust, built-in way to parse and manipulate web addresses and their query parameters. This replaces manual string splitting and regex for handling complex URL structures and search queries.",
+      "bullets": [
+        "The URL constructor validates and breaks down a string into components like host and pathname.",
+        "URLSearchParams allows you to easily get, set, and delete query parameters.",
+        "These APIs automatically handle URL encoding and decoding for special characters."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const myUrl = new URL(\"https://example.com/search?q=js&page=1\"); const params = myUrl.searchParams; params.set(\"q\", \"javascript\"); params.append(\"sort\", \"desc\"); console.log(myUrl.toString()); console.log(params.get(\"page\"));",
+      "codeLanguage": "javascript",
+      "output": "https://example.com/search?q=javascript&page=1&sort=desc\n1",
+      "proTip": "Use the .toString() method on a URL object to get a properly formatted and encoded URL string for network requests.",
+      "hash": "f4c3309c20ac",
+      "sectionOrder": 13,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_129",
+      "section": "Browser Environment & Navigation",
+      "title": "History API and Client-Side Routing",
+      "summary": "The History API allows developers to manipulate the browser's session history stack without triggering a full page reload. This is the core technology behind Single Page Applications (SPAs), enabling seamless URL updates and functional back/forward navigation.",
+      "bullets": [
+        "Use pushState to add a new entry to the history stack and update the URL without reloading.",
+        "Use replaceState to modify the current history entry, which is useful for updating state without cluttering the back button history.",
+        "Listen for the popstate event on the window object to detect when the user navigates using the browser's back or forward buttons.",
+        "State objects passed to history methods are limited to 2MB and must be serializable."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "window.addEventListener('popstate', (event) => {\n  console.log('State retrieved:', event.state);\n});\n\nconst state = { pageId: 1, user: 'dev' };\nconst url = '/dashboard';\n\n// Add new entry to history\nwindow.history.pushState(state, '', url);\n\n// Simulate user clicking back button\nwindow.history.back();",
+      "codeLanguage": "javascript",
+      "output": "State retrieved: { pageId: 1, user: 'dev' }",
+      "proTip": "Always ensure your server is configured to serve the main index.html file for all client-side routes, otherwise users will get a 404 error when refreshing a deep-linked page.",
+      "hash": "4f15abb0fae2",
+      "sectionOrder": 14,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_131",
+      "section": "Browser Environment & Navigation",
+      "title": "Pointer Events and Gesture Handling",
+      "summary": "Pointer Events provide a unified hardware-agnostic API for handling input from mice, touchscreens, and pens. Instead of writing separate logic for touch and mouse events, developers can use a single set of listeners to create responsive, cross-device interfaces.",
+      "bullets": [
+        "Pointer events like pointerdown, pointermove, and pointerup replace traditional mouse and touch events.",
+        "The pointerType property identifies the source device, such as 'mouse', 'touch', or 'pen'.",
+        "Use setPointerCapture to lock all subsequent pointer events to a specific element until the pointer is released.",
+        "The touch-action CSS property is often required to prevent the browser's default scrolling behavior during custom gestures."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const area = document.createElement('div');\n\narea.addEventListener('pointerdown', (event) => {\n  console.log('Input device:', event.pointerType);\n  // Capture the pointer to track movement even outside the element\n  area.setPointerCapture(event.pointerId);\n});\n\narea.addEventListener('pointermove', (event) => {\n  if (area.hasPointerCapture(event.pointerId)) {\n    console.log('X:', Math.round(event.clientX), 'Y:', Math.round(event.clientY));\n  }\n});",
+      "codeLanguage": "javascript",
+      "output": "Input device: mouse\nX: 120 Y: 250",
+      "proTip": "Use the CSS property 'touch-action: none' on elements where you are implementing custom drag or zoom logic to prevent the browser from interfering with its own native scroll gestures.",
+      "hash": "e5e8ac3ad805",
+      "sectionOrder": 14,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_133",
+      "section": "Browser Environment & Navigation",
+      "title": "Scheduling with requestIdleCallback",
+      "summary": "The requestIdleCallback method allows you to schedule non-essential background tasks to run when the browser is idle. This ensures that heavy computations do not block the main thread, keeping the user interface smooth and responsive.",
+      "bullets": [
+        "Callbacks are executed during the 'idle periods' at the end of a frame or when the user is inactive.",
+        "The deadline object provides a timeRemaining() method to check how many milliseconds are left in the current idle period.",
+        "A timeout option can be provided to force the task to run if it hasn't been executed within a specific timeframe.",
+        "Avoid making DOM changes inside an idle callback; instead, use requestAnimationFrame for UI updates."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "function processLargeData(deadline) {\n  const items = [10, 20, 30];\n  \n  while (deadline.timeRemaining() > 0 && items.length > 0) {\n    const item = items.shift();\n    console.log('Processing:', item);\n  }\n\n  if (items.length > 0) {\n    window.requestIdleCallback(processLargeData);\n  }\n}\n\nwindow.requestIdleCallback(processLargeData, { timeout: 2000 });",
+      "codeLanguage": "javascript",
+      "output": "Processing: 10\nProcessing: 20\nProcessing: 30",
+      "proTip": "This API is perfect for sending analytics data or pre-calculating data for the next screen, but never use it for tasks that require immediate visual feedback.",
+      "hash": "d0d82e3dfc36",
+      "sectionOrder": 14,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_135",
+      "section": "Meta-Programming & Advanced Object Control",
+      "title": "Proxy and Reflect API",
+      "summary": "The Proxy object wraps a target object and intercepts fundamental operations like property access, assignment, and deletion. The Reflect API provides static methods that mirror these 'traps', making it easier to perform the default behavior within a proxy.",
+      "bullets": [
+        "A Proxy is defined with a target object and a handler object containing 'traps' (interceptor functions).",
+        "The 'get' and 'set' traps are the most common, used for validation, logging, or creating reactive data.",
+        "Reflect methods (like Reflect.get) have the same signature as proxy traps and return the expected values for the operation.",
+        "Proxies cannot be 'unwrapped' once created, ensuring the intercepted logic remains in place."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "const data = { price: 100 };\n\nconst validator = {\n  set(target, prop, value) {\n    if (prop === 'price' && value < 0) {\n      console.log('Error: Price cannot be negative');\n      return false;\n    }\n    console.log('Setting', prop, 'to', value);\n    return Reflect.set(target, prop, value);\n  }\n};\n\nconst proxy = new Proxy(data, validator);\nproxy.price = 150;\nproxy.price = -5;",
+      "codeLanguage": "javascript",
+      "output": "Setting price to 150\nError: Price cannot be negative",
+      "proTip": "Always return a boolean from the 'set' trap. If you return false (or a falsy value) in strict mode, JavaScript will throw a TypeError.",
+      "hash": "099183a3c559",
+      "sectionOrder": 15,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_137",
+      "section": "Internationalization & Localization",
+      "title": "The Intl API",
+      "summary": "The Intl object is a built-in namespace that provides language-sensitive string comparison, number formatting, and date/time formatting. It allows developers to create applications that automatically adapt to the user's locale without needing heavy external libraries like Moment.js.",
+      "bullets": [
+        "DateTimeFormat handles complex regional date and time patterns automatically.",
+        "NumberFormat supports currency, percentages, and unit conversions (like liters or miles).",
+        "RelativeTimeFormat generates human-readable strings like 'yesterday' or 'in 3 months'.",
+        "ListFormat joins arrays into localized strings using proper conjunctions like 'and' or 'or'."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const date = new Date(2023, 10, 5);\nconst amount = 1500.5;\n\nconst df = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });\nconsole.log(df.format(date));\n\nconst nf = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });\nconsole.log(nf.format(amount));\n\nconst rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });\nconsole.log(rtf.format(-2, 'day'));",
+      "codeLanguage": "javascript",
+      "output": "November 5, 2023\n1.500,50 €\n2 days ago",
+      "proTip": "Always provide a fallback locale or use 'undefined' to let the browser automatically detect the user's preferred language settings.",
+      "hash": "bd37bb969c7a",
+      "sectionOrder": 16,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_139",
+      "section": "Advanced Web APIs & Performance",
+      "title": "Intersection Observer API",
+      "summary": "The Intersection Observer API provides a way to asynchronously observe changes in the intersection of a target element with an ancestor element or the top-level document's viewport. It is the modern standard for detecting when an element becomes visible on the screen.",
+      "bullets": [
+        "Highly performant compared to listening for scroll events on the main thread.",
+        "Commonly used for lazy-loading images, infinite scrolling, and triggering animations.",
+        "The 'threshold' option defines what percentage of the element must be visible to trigger the callback.",
+        "The 'rootMargin' property acts like CSS margin to grow or shrink the detection area."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "const observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      console.log('Target is visible!');\n      observer.unobserve(entry.target);\n    }\n  });\n}, { threshold: 0.1 });\n\nconst box = document.querySelector('.box');\nif (box) observer.observe(box);",
+      "codeLanguage": "javascript",
+      "output": "Target is visible!",
+      "proTip": "Always call unobserve() on an element once you have finished the required action (like loading an image) to free up browser resources.",
+      "hash": "bebbb4cbb75f",
+      "sectionOrder": 17,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_141",
+      "section": "Advanced Web APIs & Performance",
+      "title": "Resize Observer API",
+      "summary": "The Resize Observer API allows you to monitor changes to the dimensions of a specific DOM element's content or border box. This is essential for building components that need to adjust their internal layout based on their own size rather than the global window size.",
+      "bullets": [
+        "Detects size changes caused by CSS transitions, JS manipulation, or window resizing.",
+        "Provides a contentRect object containing width, height, and position data.",
+        "Solves the 'infinite loop' problem often encountered when using window resize events to change layouts.",
+        "Ideal for responsive charts, canvas elements, and complex dashboard widgets."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const ro = new ResizeObserver(entries => {\n  for (let entry of entries) {\n    const { width, height } = entry.contentRect;\n    console.log(`New dimensions: ${Math.round(width)}x${Math.round(height)}`);\n  }\n});\n\nconst container = document.querySelector('.card');\nif (container) ro.observe(container);",
+      "codeLanguage": "javascript",
+      "output": "New dimensions: 420x250",
+      "proTip": "Use Resize Observer to implement 'Container Queries' logic in JavaScript for components that need to look different depending on the space available to them.",
+      "hash": "7f48a0aeeb50",
+      "sectionOrder": 17,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_143",
+      "section": "Advanced Web APIs & Performance",
+      "title": "AbortController and AbortSignal",
+      "summary": "AbortController is a mechanism that allows you to cancel one or more web requests or asynchronous tasks as needed. It is primarily used with the Fetch API to stop network requests that are no longer relevant, preventing memory leaks and unnecessary processing.",
+      "bullets": [
+        "The controller provides a 'signal' object which is passed into the fetch options.",
+        "Calling controller.abort() immediately cancels all associated operations.",
+        "You can use a single signal to cancel multiple fetches or remove multiple event listeners simultaneously.",
+        "Aborted fetches throw an 'AbortError' which should be handled in a try/catch block."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "const controller = new AbortController();\nconst { signal } = controller;\n\nfetch('https://jsonplaceholder.typicode.com/posts', { signal })\n  .then(res => res.json())\n  .catch(err => {\n    if (err.name === 'AbortError') {\n      console.log('Request was cancelled');\n    }\n  });\n\n// Cancel the request immediately\ncontroller.abort();",
+      "codeLanguage": "javascript",
+      "output": "Request was cancelled",
+      "proTip": "Pass an AbortSignal to the 'signal' option of addEventListener to easily remove multiple event listeners with a single function call.",
+      "hash": "8bb773a47d55",
+      "sectionOrder": 17,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_041",
+      "section": "Data Processing & Binary Data",
+      "title": "Streams API",
+      "summary": "The Streams API allows JavaScript to programmatically access and manipulate streams of data received over the network or created locally. It enables processing data in small chunks as they arrive, rather than waiting for the entire resource to download into memory.",
+      "bullets": [
+        "ReadableStreams allow you to read data chunks sequentially",
+        "WritableStreams provide a standard interface for writing data to a sink",
+        "TransformStreams can modify data chunks as they pass through the pipeline",
+        "Piping allows you to chain streams together for efficient data flow"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "const stream = new ReadableStream({\n  start(controller) {\n    controller.enqueue('Stream Chunk A');\n    controller.enqueue('Stream Chunk B');\n    controller.close();\n  }\n});\n\nconst reader = stream.getReader();\nreader.read().then(({ value, done }) => {\n  if (!done) console.log(value);\n});",
+      "codeLanguage": "javascript",
+      "output": "Stream Chunk A",
+      "proTip": "Use the pipeThrough() method to keep your code modular by separating data fetching, transformation, and final output logic.",
+      "hash": "4ae9e8b0cb45",
+      "sectionOrder": 18,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_043",
+      "section": "Data Processing & Binary Data",
+      "title": "TypedArrays and ArrayBuffer",
+      "summary": "ArrayBuffer represents a generic, fixed-length raw binary data buffer. Because you cannot directly manipulate an ArrayBuffer, you use TypedArray views (like Uint8Array) or a DataView to read and write the underlying memory efficiently.",
+      "bullets": [
+        "ArrayBuffer allocates a specific block of memory in bytes",
+        "TypedArrays (Uint8, Int32, Float64) provide structured views of the buffer",
+        "DataView offers a low-level interface for reading different types regardless of endianness",
+        "Significantly faster and more memory-efficient than standard JavaScript arrays"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const buffer = new ArrayBuffer(16);\nconst view = new Uint32Array(buffer);\n\nview[0] = 100;\nview[1] = 200;\n\nconsole.log('First element:', view[0]);\nconsole.log('Buffer byte length:', buffer.byteLength);",
+      "codeLanguage": "javascript",
+      "output": "First element: 100\nBuffer byte length: 16",
+      "proTip": "Use TypedArrays when performing heavy mathematical computations or processing image/audio data to avoid the performance overhead of dynamic arrays.",
+      "hash": "0d20cbd85b09",
+      "sectionOrder": 18,
+      "order": 3
+    },
+    {
       "id": "learn_js_guide_021",
       "section": "Object-Oriented Programming (OOP)",
       "title": "Prototypes and Prototype Chain",
@@ -543,7 +1235,7 @@
       "output": "Dog makes a noise.\ntrue",
       "proTip": "Avoid modifying built-in prototypes like Array.prototype as it can cause unexpected bugs and compatibility issues with other libraries.",
       "hash": "f3b7c46426e5",
-      "sectionOrder": 7,
+      "sectionOrder": 999,
       "order": 119
     },
     {
@@ -564,7 +1256,7 @@
       "output": "Balance: 150",
       "proTip": "Use private fields (#) instead of underscore conventions (_variable) to enforce hard privacy that the engine actually protects.",
       "hash": "a24cd3137a28",
-      "sectionOrder": 7,
+      "sectionOrder": 999,
       "order": 120
     },
     {
@@ -585,7 +1277,7 @@
       "output": "120\n2\n1\n0",
       "proTip": "Always identify and test your base case first to avoid the 'Maximum call stack size exceeded' error.",
       "hash": "f8f007cb62b8",
-      "sectionOrder": 8,
+      "sectionOrder": 999,
       "order": 121
     },
     {
@@ -605,7 +1297,7 @@
       "output": "Step 1\nStep 2\ntrue",
       "proTip": "Use generators to handle infinite sequences or to pause asynchronous workflows without blocking the main execution thread.",
       "hash": "bf979edcd482",
-      "sectionOrder": 8,
+      "sectionOrder": 999,
       "order": 122
     },
     {
@@ -625,7 +1317,7 @@
       "output": "John\nProperty does not exist",
       "proTip": "Always use Reflect inside your Proxy traps to ensure the default behavior of the operation is preserved if you don't intend to change it.",
       "hash": "5a22cb305b82",
-      "sectionOrder": 8,
+      "sectionOrder": 999,
       "order": 123
     },
     {
@@ -645,7 +1337,7 @@
       "output": "Delete button clicked via delegation",
       "proTip": "Prefer event delegation for dynamic lists; it uses less memory and handles new items automatically without needing new listeners.",
       "hash": "bad36a007998",
-      "sectionOrder": 9,
+      "sectionOrder": 999,
       "order": 124
     },
     {
@@ -665,7 +1357,7 @@
       "output": "Theme is: dark\n80",
       "proTip": "Web Storage only stores strings. Always use JSON.stringify() when saving objects and JSON.parse() when retrieving them.",
       "hash": "035a322ec71a",
-      "sectionOrder": 9,
+      "sectionOrder": 999,
       "order": 125
     },
     {
@@ -685,7 +1377,7 @@
       "output": "Element is now visible!",
       "proTip": "Always call observer.disconnect() when a component unmounts to prevent memory leaks and unnecessary background processing.",
       "hash": "4848dbdb9afa",
-      "sectionOrder": 9,
+      "sectionOrder": 999,
       "order": 126
     },
     {
@@ -704,7 +1396,7 @@
       "codeLanguage": "javascript",
       "proTip": "Use WeakMap and WeakSet for object references that should not prevent garbage collection when the object is otherwise unreferenced.",
       "hash": "86214afd666c",
-      "sectionOrder": 10,
+      "sectionOrder": 999,
       "order": 127
     },
     {
@@ -724,7 +1416,7 @@
       "output": "Result from worker: 50",
       "proTip": "Avoid passing massive objects to workers frequently; the data is cloned by default, which can be slow. Use Transferable Objects for high-performance data transfer.",
       "hash": "99644360cc44",
-      "sectionOrder": 10,
+      "sectionOrder": 999,
       "order": 128
     },
     {
@@ -744,7 +1436,7 @@
       "output": "Extracted Price: 150\nIs valid email: true",
       "proTip": "Use the 'y' (sticky) flag for high-performance parsing when you need to match starting exactly at the current index.",
       "hash": "10c80472a4e7",
-      "sectionOrder": 10,
+      "sectionOrder": 999,
       "order": 129
     },
     {
@@ -764,7 +1456,7 @@
       "output": "123.456,78 €\nlundi 25 décembre 2023",
       "proTip": "Always specify a fallback locale or use 'undefined' to default to the user's browser settings while ensuring consistent formatting across environments.",
       "hash": "dba37310d926",
-      "sectionOrder": 10,
+      "sectionOrder": 999,
       "order": 130
     },
     {
@@ -784,7 +1476,7 @@
       "output": "Original: [1, 2, 3]\nTransformed: [3, 5, 7]",
       "proTip": "Use methods like .map(), .filter(), and .reduce() instead of for-loops to maintain a declarative style and avoid manual state management.",
       "hash": "96b4420eff33",
-      "sectionOrder": 11,
+      "sectionOrder": 999,
       "order": 131
     },
     {
@@ -804,7 +1496,7 @@
       "output": "10\n15\nHello, Alice!",
       "proTip": "Currying is particularly useful in event handling and configuration-heavy logic where some data is known upfront and other data arrives later.",
       "hash": "aaaf40cdae77",
-      "sectionOrder": 11,
+      "sectionOrder": 999,
       "order": 132
     },
     {
@@ -824,7 +1516,7 @@
       "output": "Fetch aborted successfully",
       "proTip": "Always check if the error name is 'AbortError' in your catch block to distinguish between network failures and intentional cancellations.",
       "hash": "3e16f20d6577",
-      "sectionOrder": 12,
+      "sectionOrder": 999,
       "order": 133
     },
     {
@@ -845,50 +1537,8 @@
       "output": "Connected\nReceived: Hello Server!\nDisconnected",
       "proTip": "Always implement a heartbeat or 'ping' interval to detect 'ghost' connections where the socket appears open but the network path is actually broken.",
       "hash": "3476e35e02c5",
-      "sectionOrder": 12,
+      "sectionOrder": 999,
       "order": 134
-    },
-    {
-      "id": "learn_js_guide_041",
-      "section": "Advanced Networking and Streams",
-      "title": "Streams API",
-      "summary": "The Streams API allows JavaScript to programmatically access and manipulate streams of data received over the network or created locally. It enables processing data in small chunks as they arrive, rather than waiting for the entire resource to download into memory.",
-      "bullets": [
-        "ReadableStreams allow you to read data chunks sequentially",
-        "WritableStreams provide a standard interface for writing data to a sink",
-        "TransformStreams can modify data chunks as they pass through the pipeline",
-        "Piping allows you to chain streams together for efficient data flow"
-      ],
-      "difficulty": "Advanced",
-      "readMinutes": 5,
-      "code": "const stream = new ReadableStream({\n  start(controller) {\n    controller.enqueue('Stream Chunk A');\n    controller.enqueue('Stream Chunk B');\n    controller.close();\n  }\n});\n\nconst reader = stream.getReader();\nreader.read().then(({ value, done }) => {\n  if (!done) console.log(value);\n});",
-      "codeLanguage": "javascript",
-      "output": "Stream Chunk A",
-      "proTip": "Use the pipeThrough() method to keep your code modular by separating data fetching, transformation, and final output logic.",
-      "hash": "4ae9e8b0cb45",
-      "sectionOrder": 12,
-      "order": 135
-    },
-    {
-      "id": "learn_js_guide_043",
-      "section": "Binary Data and File Handling",
-      "title": "TypedArrays and ArrayBuffer",
-      "summary": "ArrayBuffer represents a generic, fixed-length raw binary data buffer. Because you cannot directly manipulate an ArrayBuffer, you use TypedArray views (like Uint8Array) or a DataView to read and write the underlying memory efficiently.",
-      "bullets": [
-        "ArrayBuffer allocates a specific block of memory in bytes",
-        "TypedArrays (Uint8, Int32, Float64) provide structured views of the buffer",
-        "DataView offers a low-level interface for reading different types regardless of endianness",
-        "Significantly faster and more memory-efficient than standard JavaScript arrays"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 4,
-      "code": "const buffer = new ArrayBuffer(16);\nconst view = new Uint32Array(buffer);\n\nview[0] = 100;\nview[1] = 200;\n\nconsole.log('First element:', view[0]);\nconsole.log('Buffer byte length:', buffer.byteLength);",
-      "codeLanguage": "javascript",
-      "output": "First element: 100\nBuffer byte length: 16",
-      "proTip": "Use TypedArrays when performing heavy mathematical computations or processing image/audio data to avoid the performance overhead of dynamic arrays.",
-      "hash": "0d20cbd85b09",
-      "sectionOrder": 13,
-      "order": 136
     },
     {
       "id": "learn_js_guide_045",
@@ -908,7 +1558,7 @@
       "output": "File content: Hello World",
       "proTip": "Always call URL.revokeObjectURL() when you are finished with a temporary Blob URL to free up memory and prevent leaks.",
       "hash": "aa3184ce404e",
-      "sectionOrder": 13,
+      "sectionOrder": 999,
       "order": 137
     },
     {
@@ -928,7 +1578,7 @@
       "codeLanguage": "javascript",
       "proTip": "Always call super() first in your constructor to ensure the correct prototype chain is established for your custom element.",
       "hash": "29deb38cf15e",
-      "sectionOrder": 14,
+      "sectionOrder": 999,
       "order": 138
     },
     {
@@ -948,7 +1598,7 @@
       "codeLanguage": "javascript",
       "proTip": "Use the 'slotchange' event to detect when the content inside a slot has been added or updated by the parent component.",
       "hash": "76572bb2054c",
-      "sectionOrder": 14,
+      "sectionOrder": 999,
       "order": 139
     },
     {
@@ -969,7 +1619,7 @@
       "output": "true",
       "proTip": "Don't over-engineer; only apply design patterns when they solve a specific complexity or scalability issue in your project.",
       "hash": "4761a92f42d4",
-      "sectionOrder": 15,
+      "sectionOrder": 999,
       "order": 140
     },
     {
@@ -990,7 +1640,7 @@
       "output": "<img src=\"x\" onerror=\"alert(1)\">",
       "proTip": "Never use innerHTML with untrusted user data; always prefer textContent or a dedicated sanitization library like DOMPurify.",
       "hash": "a2ddf1d2ce13",
-      "sectionOrder": 15,
+      "sectionOrder": 999,
       "order": 141
     },
     {
@@ -1011,7 +1661,7 @@
       "output": "Calculating result\n15\nFetching from cache\n15",
       "proTip": "Only memoize pure functions; if a function depends on external variables that change, the cache will become stale and return incorrect data.",
       "hash": "914ef9fd31ae",
-      "sectionOrder": 15,
+      "sectionOrder": 999,
       "order": 142
     },
     {
@@ -1032,7 +1682,7 @@
       "output": "Alice\nBob",
       "proTip": "Always initialize object properties in the constructor in the same order to help V8 reuse Hidden Classes and optimize property lookups.",
       "hash": "7b266598897d",
-      "sectionOrder": 16,
+      "sectionOrder": 999,
       "order": 143
     },
     {
@@ -1053,7 +1703,7 @@
       "output": "Profiling identifies this loop as a bottleneck",
       "proTip": "Use the 'Performance' tab in Chrome DevTools to record a trace; look for red bars at the top which indicate frame drops and main-thread blocking.",
       "hash": "6a8526e9c39d",
-      "sectionOrder": 16,
+      "sectionOrder": 999,
       "order": 144
     },
     {
@@ -1074,7 +1724,7 @@
       "output": "Animation Complete",
       "proTip": "Use the CSS property 'will-change: transform' to inform the browser to promote an element to its own layer, reducing the cost of repaints.",
       "hash": "996364157985",
-      "sectionOrder": 16,
+      "sectionOrder": 999,
       "order": 145
     },
     {
@@ -1095,7 +1745,7 @@
       "output": "15",
       "proTip": "Use Vite for new projects; its 'Hot Module Replacement' is significantly faster than older tools like Webpack because it doesn't rebuild the entire bundle on every save.",
       "hash": "3b06877bbaf7",
-      "sectionOrder": 17,
+      "sectionOrder": 999,
       "order": 146
     },
     {
@@ -1116,7 +1766,7 @@
       "output": "PASS ./math.test.js\n✓ calculates total with 10% tax (3 ms)",
       "proTip": "Don't aim for 100% test coverage; focus your testing efforts on complex business logic and edge cases rather than trivial code.",
       "hash": "3965a1d4811a",
-      "sectionOrder": 17,
+      "sectionOrder": 999,
       "order": 147
     },
     {
@@ -1137,7 +1787,7 @@
       "output": "Service Worker registered!",
       "proTip": "Service Workers require HTTPS to function (except on localhost) because they have the power to intercept and modify all network requests.",
       "hash": "9c8aba9f6d83",
-      "sectionOrder": 18,
+      "sectionOrder": 999,
       "order": 148
     },
     {
@@ -1156,7 +1806,7 @@
       "codeLanguage": "javascript",
       "proTip": "Use the 'finished' promise on the animation object to trigger logic exactly when an animation completes without using event listeners.",
       "hash": "5ff1b52d86e3",
-      "sectionOrder": 18,
+      "sectionOrder": 999,
       "order": 149
     },
     {
@@ -1175,7 +1825,7 @@
       "codeLanguage": "javascript",
       "proTip": "Never remove focus from the page entirely; always move it to a logical next element to prevent 'focus traps' that frustrate keyboard users.",
       "hash": "b232dd2629ed",
-      "sectionOrder": 18,
+      "sectionOrder": 999,
       "order": 150
     },
     {
@@ -1195,7 +1845,7 @@
       "output": "State changed: 1",
       "proTip": "Keep your state 'normalized' or flat to avoid complex nested updates that can lead to performance bottlenecks and difficult bugs.",
       "hash": "664e87a43ceb",
-      "sectionOrder": 19,
+      "sectionOrder": 999,
       "order": 151
     },
     {
@@ -1214,7 +1864,9 @@
       "codeLanguage": "javascript",
       "output": "File operation finished!",
       "proTip": "Always prefer asynchronous (non-blocking) methods in Node.js to prevent the event loop from stalling and keeping your server responsive.",
-      "hash": "ff0cd618567e"
+      "hash": "ff0cd618567e",
+      "sectionOrder": 999,
+      "order": 1059
     },
     {
       "id": "learn_js_guide_054",
@@ -1232,365 +1884,9 @@
       "codeLanguage": "javascript",
       "output": "Element added",
       "proTip": "Use attributeChangedCallback in conjunction with static observedAttributes to optimize performance and only track specific data.",
-      "hash": "a9a3b18ef436"
-    },
-    {
-      "id": "learn_js_guide_056",
-      "section": "Advanced Function & Object Control",
-      "title": "Explicit Binding: Call, Apply, and Bind",
-      "summary": "JavaScript allows you to manually set the value of 'this' using call, apply, and bind. This is essential for borrowing methods from other objects or ensuring a function maintains its context when passed as a callback.",
-      "bullets": [
-        "call() executes a function immediately with comma-separated arguments",
-        "apply() executes a function immediately using an array for arguments",
-        "bind() returns a new function with a permanently fixed context"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 4,
-      "code": "const user = { name: 'Alice' };\nfunction greet(greeting, punctuation) {\n  return greeting + ', ' + this.name + punctuation;\n}\n\nconst message = greet.call(user, 'Hello', '!');\nconst boundGreet = greet.bind(user, 'Hi');\n\nconsole.log(message);\nconsole.log(boundGreet('.'));",
-      "codeLanguage": "javascript",
-      "output": "Hello, Alice!\nHi, Alice.",
-      "proTip": "Use .bind() when passing class methods to event listeners to prevent 'this' from defaulting to the DOM element.",
-      "hash": "59bb874c19fb"
-    },
-    {
-      "id": "learn_js_guide_058",
-      "section": "Advanced Function & Object Control",
-      "title": "Property Descriptors and Object Metadata",
-      "summary": "Beyond simple key-value pairs, JavaScript objects have hidden metadata called property descriptors. These control whether a property can be changed, deleted, or seen during loops, providing fine-grained control over object behavior.",
-      "bullets": [
-        "writable: false makes a property read-only",
-        "enumerable: false hides the property from for...in loops and Object.keys",
-        "configurable: false prevents the property from being deleted or modified"
-      ],
-      "difficulty": "Advanced",
-      "readMinutes": 4,
-      "code": "const car = {};\nObject.defineProperty(car, 'id', {\n  value: 101,\n  writable: false,\n  enumerable: true,\n  configurable: false\n});\n\ncar.id = 202; // Fails silently or throws in strict mode\nconsole.log(car.id);",
-      "codeLanguage": "javascript",
-      "output": "101",
-      "proTip": "Use Object.freeze() if you want to make an entire object immutable quickly, rather than defining every property descriptor manually.",
-      "hash": "37f42ca0e2b8"
-    },
-    {
-      "id": "learn_js_guide_060",
-      "section": "Advanced Function & Object Control",
-      "title": "Symbols and Well-Known Symbols",
-      "summary": "Symbols are a unique primitive data type used to create non-colliding object keys. They are essential for adding metadata to objects or hooking into internal language behaviors using Well-Known Symbols like Symbol.iterator.",
-      "bullets": [
-        "Symbols are guaranteed to be unique, even if created with the same description string.",
-        "The Global Symbol Registry (Symbol.for) allows sharing symbols across different scripts or modules.",
-        "Well-Known Symbols like Symbol.iterator allow you to define how your custom objects behave in loops."
-      ],
-      "difficulty": "Advanced",
-      "readMinutes": 5,
-      "code": "const INTERNAL_KEY = Symbol('id');\nconst user = { [INTERNAL_KEY]: 101, name: 'Alice' };\nconsole.log(user[INTERNAL_KEY]);\n\nconst globalSym = Symbol.for('app.config');\nconsole.log(Symbol.keyFor(globalSym));\n\nconst myIterable = { [Symbol.iterator]: function* () { yield 1; yield 2; } };\nconsole.log([...myIterable]);",
-      "codeLanguage": "javascript",
-      "output": "101\napp.config\n[1, 2]",
-      "proTip": "Use Symbols for 'private' properties to prevent them from being accidentally overwritten or showing up in standard loops like for...in.",
-      "hash": "0efb37351b82"
-    },
-    {
-      "id": "learn_js_guide_062",
-      "section": "Advanced Asynchronous & Iteration",
-      "title": "Asynchronous Iteration and for-await-of",
-      "summary": "Asynchronous iteration allows you to process data streams where each chunk is delivered via a Promise. By using the for-await-of loop, you can iterate over these streams sequentially as they resolve.",
-      "bullets": [
-        "The for-await-of loop pauses execution at each iteration until the current promise resolves.",
-        "Objects must implement the Symbol.asyncIterator method to be compatible with this syntax.",
-        "This is the standard way to consume Node.js readable streams or paginated API responses in the browser."
-      ],
-      "difficulty": "Advanced",
-      "readMinutes": 4,
-      "code": "const asyncSource = {\n  [Symbol.asyncIterator]: async function* () {\n    yield await Promise.resolve('Data A');\n    yield await Promise.resolve('Data B');\n  }\n};\n\n(async () => {\n  for await (const item of asyncSource) {\n    console.log(item);\n  }\n})();",
-      "codeLanguage": "javascript",
-      "output": "Data A\nData B",
-      "proTip": "Always wrap for-await-of in an async function or use top-level await; otherwise, it will throw a syntax error.",
-      "hash": "44a1592cf960"
-    },
-    {
-      "id": "learn_js_guide_064",
-      "section": "Advanced Asynchronous & Iteration",
-      "title": "Custom Error Classes and AggregateError",
-      "summary": "Extending the base Error class allows you to create domain-specific error types for better debugging. AggregateError is a specific class used to wrap multiple errors into one, typically encountered with Promise.any.",
-      "bullets": [
-        "Custom error classes help you use 'instanceof' to handle specific failure cases differently.",
-        "AggregateError contains an 'errors' property which is an array of all individual errors that occurred.",
-        "Always call super(message) in your custom constructor to ensure the stack trace is captured correctly."
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 4,
-      "code": "class ValidationError extends Error {\n  constructor(message) {\n    super(message);\n    this.name = 'ValidationError';\n  }\n}\n\ntry {\n  throw new AggregateError([\n    new ValidationError('Invalid Email'),\n    new Error('Database Timeout')\n  ], 'Multiple issues detected');\n} catch (err) {\n  console.log(err.message);\n  console.log(err.errors[0].name);\n}",
-      "codeLanguage": "javascript",
-      "output": "Multiple issues detected\nValidationError",
-      "proTip": "Explicitly set 'this.name' in your custom error constructor so that logs show the specific class name instead of just 'Error'.",
-      "hash": "d0fb0b22a0b8"
-    },
-    {
-      "id": "learn_js_guide_066",
-      "section": "Advanced Asynchronous & Iteration",
-      "title": "Static Array Utilities",
-      "summary": "Array.from and Array.of are static methods that provide more predictable ways to create arrays than the standard constructor. They are particularly useful for converting array-like objects and handling single numeric arguments.",
-      "bullets": [
-        "Array.from converts iterables (Sets, Maps) or array-like objects (NodeLists) into real arrays.",
-        "Array.from accepts an optional mapping function as its second argument for on-the-fly transformation.",
-        "Array.of creates an array from its arguments, avoiding the 'empty slots' behavior of the Array(n) constructor."
-      ],
-      "difficulty": "Beginner",
-      "readMinutes": 3,
-      "code": "const set = new Set(['a', 'b']);\nconst fromSet = Array.from(set, char => char.toUpperCase());\nconsole.log(fromSet);\n\nconst singleNum = Array.of(5);\nconsole.log(singleNum);\n\nconst arrayLike = { length: 3 };\nconsole.log(Array.from(arrayLike, (_, i) => i));",
-      "codeLanguage": "javascript",
-      "output": "['A', 'B']\n[5]\n[0, 1, 2]",
-      "proTip": "Use Array.from({ length: n }) to quickly generate a sequence of numbers or initialize an array with specific values without using a loop.",
-      "hash": "7bc2f8db2615"
-    },
-    {
-      "id": "learn_js_guide_068",
-      "section": "Specialized Browser APIs",
-      "title": "MutationObserver API",
-      "summary": "The MutationObserver API provides a way to watch for changes being made to the DOM tree. It is more efficient than the deprecated MutationEvents because it batches multiple changes into a single callback, reducing performance overhead.",
-      "bullets": [
-        "Monitor changes to element attributes, child nodes, or text content",
-        "Configure specific observation targets using an options object",
-        "Disconnect the observer when it is no longer needed to prevent memory leaks"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 4,
-      "code": "const targetNode = document.body; const config = { attributes: true, childList: true, subtree: true }; const callback = (mutationsList) => { for (const mutation of mutationsList) { if (mutation.type === 'childList') { console.log('A child node has been added or removed.'); } else if (mutation.type === 'attributes') { console.log('The ' + mutation.attributeName + ' attribute was modified.'); } } }; const observer = new MutationObserver(callback); observer.observe(targetNode, config); document.body.setAttribute('data-status', 'active');",
-      "codeLanguage": "javascript",
-      "output": "The data-status attribute was modified.",
-      "proTip": "Always call observer.disconnect() when the observed element is removed from the DOM to avoid memory leaks and unnecessary processing.",
-      "hash": "d9bfe8417203"
-    },
-    {
-      "id": "learn_js_guide_070",
-      "section": "Specialized Browser APIs",
-      "title": "Broadcast Channel API",
-      "summary": "The Broadcast Channel API allows simple communication between different browsing contexts like windows, tabs, or iframes on the same origin. It follows a basic pub/sub pattern where messages sent on a channel are received by all other listeners on that same channel.",
-      "bullets": [
-        "Create a named channel to link multiple browser contexts",
-        "Send any serializable data object using the postMessage method",
-        "Listen for incoming messages using the onmessage event handler"
-      ],
-      "difficulty": "Beginner",
-      "readMinutes": 3,
-      "code": "const channel = new BroadcastChannel('app_sync'); channel.onmessage = (event) => { console.log('Received:', event.data); }; channel.postMessage({ type: 'UPDATE_THEME', value: 'dark' });",
-      "codeLanguage": "javascript",
-      "output": "Received: { type: 'UPDATE_THEME', value: 'dark' }",
-      "proTip": "Use unique channel names to avoid cross-talk between different features of your application, and remember to call channel.close() when finished.",
-      "hash": "1c0ada2a4315"
-    },
-    {
-      "id": "learn_js_guide_072",
-      "section": "Specialized Browser APIs",
-      "title": "Web Cryptography API",
-      "summary": "This API provides low-level cryptographic primitives, allowing developers to perform operations like hashing, signature generation, and encryption securely. It is designed to be more secure and performant than pure JavaScript implementations by using the browser's internal engine.",
-      "bullets": [
-        "Generate cryptographically strong random numbers using getRandomValues",
-        "Create secure message digests (hashes) using the SHA-256 algorithm",
-        "Perform asynchronous cryptographic operations using the SubtleCrypto interface"
-      ],
-      "difficulty": "Advanced",
-      "readMinutes": 5,
-      "code": "async function hashMessage(message) { const encoder = new TextEncoder(); const data = encoder.encode(message); const hashBuffer = await crypto.subtle.digest('SHA-256', data); const hashArray = Array.from(new Uint8Array(hashBuffer)); const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join(''); console.log(hashHex); } hashMessage('Hello World');",
-      "codeLanguage": "javascript",
-      "output": "a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e",
-      "proTip": "Never use Math.random() for security-sensitive tasks like generating IDs or tokens; always use crypto.getRandomValues() for true randomness.",
-      "hash": "83e934f2416f"
-    },
-    {
-      "id": "learn_js_guide_074",
-      "section": "Specialized Browser APIs",
-      "title": "Beacon API and Background Sync",
-      "summary": "The Beacon API is used to send small amounts of data to a server without delaying page unloads, while Background Sync allows Service Workers to defer tasks until the user has a stable internet connection. Together, they ensure reliable data delivery even during poor connectivity or site exit.",
-      "bullets": [
-        "Use navigator.sendBeacon to send analytics data asynchronously on page hide",
-        "Register sync events in Service Workers to retry failed requests automatically",
-        "Ensure data integrity by offloading network tasks from the main thread"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 4,
-      "code": "window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { const data = JSON.stringify({ event: 'page_exit', time: Date.now() }); const success = navigator.sendBeacon('/log', data); if (success) console.log('Beacon queued'); } });",
-      "codeLanguage": "javascript",
-      "output": "Beacon queued",
-      "proTip": "The sendBeacon method is limited to small payloads (usually under 64KB) and only supports POST requests to ensure it doesn't block the UI.",
-      "hash": "b2745e743544"
-    },
-    {
-      "id": "learn_js_guide_065",
-      "section": "Low-Level Performance & DOM",
-      "title": "Garbage Collection Internals",
-      "summary": "JavaScript engines use automatic memory management to reclaim memory no longer in use. This is primarily achieved through the Mark-and-Sweep algorithm, which identifies unreachable objects, and generational collection which separates short-lived objects (Scavenge) from long-lived ones (Mark-Sweep-Compact).",
-      "bullets": [
-        "The Scavenge algorithm quickly clears short-lived objects in the 'Young Generation' memory space.",
-        "Mark-Sweep-Compact handles long-lived objects by identifying unreachable nodes and compacting memory.",
-        "Memory leaks often occur when closures or global variables hold onto large objects unnecessarily."
-      ],
-      "difficulty": "Advanced",
-      "readMinutes": 5,
-      "code": "function createLeak() {\n  const largeData = new Array(1000000).fill('data');\n  return function() {\n    // This closure keeps largeData in memory even if not used\n    console.log('Closure active');\n  };\n}\nconst leak = createLeak();",
-      "codeLanguage": "javascript",
-      "proTip": "Use the Chrome DevTools Memory tab to take heap snapshots and identify detached DOM nodes or lingering closures that prevent garbage collection.",
-      "hash": "b693ea04243c"
-    },
-    {
-      "id": "learn_js_guide_067",
-      "section": "Low-Level Performance & DOM",
-      "title": "DocumentFragment and Batch DOM Updates",
-      "summary": "Frequent DOM manipulations cause 'layout thrashing' as the browser recalculates styles and positions for every change. DocumentFragment allows you to build a DOM subtree in memory and inject it into the live document in a single operation, significantly improving performance.",
-      "bullets": [
-        "DocumentFragment is a lightweight container that exists outside the main DOM tree.",
-        "Appending children to a fragment does not trigger expensive browser reflows or repaints.",
-        "When the fragment is appended to the DOM, only its children are moved, leaving the fragment empty."
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 4,
-      "code": "const list = document.getElementById('myList');\nconst fragment = document.createDocumentFragment();\n\n['Item 1', 'Item 2', 'Item 3'].forEach(text => {\n  const li = document.createElement('li');\n  li.textContent = text;\n  fragment.appendChild(li);\n});\n\nlist.appendChild(fragment); // Single reflow instead of three",
-      "codeLanguage": "javascript",
-      "proTip": "Use DocumentFragment whenever you need to append more than two elements to the DOM at once to keep your UI responsive.",
-      "hash": "7114245e9662"
-    },
-    {
-      "id": "learn_js_guide_069",
-      "section": "Modern Language Enhancements",
-      "title": "Logical Assignment Operators",
-      "summary": "Logical assignment operators combine logical operations (&&, ||, ??) with assignment (=). They provide a concise way to assign values to variables only if a specific condition regarding the current value is met, reducing boilerplate code.",
-      "bullets": [
-        "??= (Nullish Coalescing Assignment) assigns only if the current value is null or undefined.",
-        "||= (Logical OR Assignment) assigns if the current value is falsy (0, empty string, false).",
-        "&&= (Logical AND Assignment) assigns only if the current value is truthy."
-      ],
-      "difficulty": "Beginner",
-      "readMinutes": 2,
-      "code": "let settings = { theme: 'dark', timeout: 0 };\n\nsettings.theme ||= 'light'; // Remains 'dark'\nsettings.timeout ??= 3000; // Remains 0 (0 is not null/undefined)\nsettings.user &&= 'Guest'; // Remains undefined\n\nconsole.log(settings.theme);\nconsole.log(settings.timeout);",
-      "codeLanguage": "javascript",
-      "output": "dark\n0",
-      "proTip": "Prefer ??= over ||= when dealing with numeric inputs or empty strings to avoid accidentally overwriting valid 'falsy' values like 0.",
-      "hash": "858a0aa9fc36"
-    },
-    {
-      "id": "learn_js_guide_071",
-      "section": "Modern Language Enhancements",
-      "title": "BigInt and Arbitrary-Precision Math",
-      "summary": "JavaScript's standard Number type cannot safely represent integers larger than 2^53 - 1. BigInt is a built-in object that provides a way to represent whole numbers larger than that limit, while numeric separators improve code readability for large values.",
-      "bullets": [
-        "Create a BigInt by appending 'n' to an integer literal or calling BigInt()",
-        "Numeric separators (_) can be placed between digits to act as visual delimiters",
-        "BigInt cannot be mixed with regular Numbers in arithmetic operations without explicit conversion"
-      ],
-      "difficulty": "Beginner",
-      "readMinutes": 3,
-      "code": "const maxSafe = Number.MAX_SAFE_INTEGER;\nconst bigNum = 9_007_199_254_740_991n + 1n;\nconst billion = 1_000_000_000;\nconsole.log('Safe Limit:', maxSafe);\nconsole.log('BigInt Result:', bigNum);\nconsole.log('Readable Number:', billion);",
-      "codeLanguage": "javascript",
-      "output": "Safe Limit: 9007199254740991\nBigInt Result: 9007199254740992n\nReadable Number: 1000000000",
-      "proTip": "Always use BigInt for financial calculations or high-precision IDs to avoid rounding errors inherent in floating-point numbers.",
-      "hash": "ab533a3f47f3"
-    },
-    {
-      "id": "learn_js_guide_073",
-      "section": "Modern Language Enhancements",
-      "title": "JSON Replacer and Reviver",
-      "summary": "The JSON.stringify and JSON.parse methods accept optional transformation arguments. The 'replacer' filters or modifies values during serialization, while the 'reviver' allows you to transform data back into complex objects during parsing.",
-      "bullets": [
-        "The replacer can be an array of allowed keys or a function that modifies values",
-        "The reviver function is ideal for converting ISO date strings back into Date objects",
-        "These parameters provide a powerful way to handle non-serializable data like Maps or Sets"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 4,
-      "code": "const user = { id: 1, name: 'Alice', joined: new Date('2023-05-01') };\nconst json = JSON.stringify(user, ['name', 'joined']);\nconst parsed = JSON.parse(json, (key, value) => {\n  return key === 'joined' ? new Date(value) : value;\n});\nconsole.log(json);\nconsole.log('Is Date object:', parsed.joined instanceof Date);",
-      "codeLanguage": "javascript",
-      "output": "{\"name\":\"Alice\",\"joined\":\"2023-05-01T00:00:00.000Z\"}\nIs Date object: true",
-      "proTip": "Use the replacer function to strip out sensitive information like passwords or internal IDs before sending objects to the frontend.",
-      "hash": "998e0e42e458"
-    },
-    {
-      "id": "learn_js_guide_075",
-      "section": "Granular Function Patterns",
-      "title": "Default Parameters and Parameter Destructuring",
-      "summary": "Modern JavaScript allows you to set fallback values for function arguments and extract properties from objects directly within the function signature. This pattern reduces boilerplate code and makes function interfaces more descriptive.",
-      "bullets": [
-        "Default parameters ensure a variable has a value if 'undefined' is passed",
-        "Destructuring in parameters allows you to pull specific keys out of an object argument",
-        "Combining both allows for highly flexible functions that handle missing configuration objects"
-      ],
-      "difficulty": "Beginner",
-      "readMinutes": 3,
-      "code": "function configure({ theme = 'light', width = 800, height = 600 } = {}) {\n  console.log(`Setting: ${theme}, Size: ${width}x${height}`);\n}\nconfigure({ theme: 'dark', width: 1024 });\nconfigure();",
-      "codeLanguage": "javascript",
-      "output": "Setting: dark, Size: 1024x600\nSetting: light, Size: 800x600",
-      "proTip": "Always assign an empty object default (= {}) to the entire destructured parameter to prevent the function from crashing if no argument is provided.",
-      "hash": "bf0b40975db0"
-    },
-    {
-      "id": "learn_js_guide_079",
-      "section": "Granular Function Patterns",
-      "title": "Callback Functions and Higher-Order Logic",
-      "summary": "Higher-order functions are functions that take other functions as arguments or return them as results. This pattern allows for powerful abstractions, enabling developers to write more reusable and modular code by separating logic from execution.",
-      "bullets": [
-        "Callbacks are functions passed into other functions to be executed later.",
-        "Higher-order functions enable functional programming patterns like map and filter.",
-        "Returning a function from another function creates a closure for private state."
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 4,
-      "code": "function processUserInput(callback) { const name = \"Alice\"; callback(name); } function greet(name) { console.log(\"Hello, \" + name); } processUserInput(greet);",
-      "codeLanguage": "javascript",
-      "output": "Hello, Alice",
-      "proTip": "Avoid 'callback hell' by keeping your callback functions shallow or using Promises for complex asynchronous flows.",
-      "hash": "2c7a174787df"
-    },
-    {
-      "id": "learn_js_guide_081",
-      "section": "Advanced Data Management",
-      "title": "Deep Cloning with structuredClone",
-      "summary": "The structuredClone method provides a native way to create deep copies of complex objects and arrays, including nested structures. Unlike shallow copies or the JSON.parse(JSON.stringify()) hack, it correctly handles types like Date, Map, and Set.",
-      "bullets": [
-        "Shallow copies only duplicate the top-level properties, leaving nested objects linked.",
-        "structuredClone creates a completely independent copy of the entire data tree.",
-        "It supports circular references and many built-in JS types that JSON methods fail on."
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 3,
-      "code": "const original = { user: { id: 1 }, dates: [new Date(\"2023-01-01\")] }; const clone = structuredClone(original); clone.user.id = 2; console.log(original.user.id); console.log(clone.user.id);",
-      "codeLanguage": "javascript",
-      "output": "1\n2",
-      "proTip": "Use structuredClone instead of JSON hacks to preserve special objects like Dates and RegExps during the cloning process.",
-      "hash": "bb854ab994d8"
-    },
-    {
-      "id": "learn_js_guide_083",
-      "section": "Advanced Data Management",
-      "title": "Object Immutability: Freeze vs Seal",
-      "summary": "JavaScript provides methods to restrict how objects can be modified to ensure data integrity. Object.freeze makes an object completely immutable, while Object.seal prevents adding or removing properties but allows changing existing values.",
-      "bullets": [
-        "Object.freeze prevents all changes: no additions, deletions, or value updates.",
-        "Object.seal prevents adding or removing properties but allows modifying existing ones.",
-        "Both methods are shallow, meaning nested objects can still be modified unless frozen individually."
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 4,
-      "code": "const config = { status: \"active\" }; Object.freeze(config); config.status = \"inactive\"; console.log(config.status); const user = { name: \"Bob\" }; Object.seal(user); user.name = \"Alice\"; user.age = 25; console.log(user.name); console.log(user.age);",
-      "codeLanguage": "javascript",
-      "output": "active\nAlice\nundefined",
-      "proTip": "Always check if an object is frozen using Object.isFrozen() before attempting modifications in complex state management systems.",
-      "hash": "98ad1b63d182"
-    },
-    {
-      "id": "learn_js_guide_085",
-      "section": "Advanced Data Management",
-      "title": "URL and URLSearchParams API",
-      "summary": "The URL and URLSearchParams APIs provide a robust, built-in way to parse and manipulate web addresses and their query parameters. This replaces manual string splitting and regex for handling complex URL structures and search queries.",
-      "bullets": [
-        "The URL constructor validates and breaks down a string into components like host and pathname.",
-        "URLSearchParams allows you to easily get, set, and delete query parameters.",
-        "These APIs automatically handle URL encoding and decoding for special characters."
-      ],
-      "difficulty": "Beginner",
-      "readMinutes": 3,
-      "code": "const myUrl = new URL(\"https://example.com/search?q=js&page=1\"); const params = myUrl.searchParams; params.set(\"q\", \"javascript\"); params.append(\"sort\", \"desc\"); console.log(myUrl.toString()); console.log(params.get(\"page\"));",
-      "codeLanguage": "javascript",
-      "output": "https://example.com/search?q=javascript&page=1&sort=desc\n1",
-      "proTip": "Use the .toString() method on a URL object to get a properly formatted and encoded URL string for network requests.",
-      "hash": "f4c3309c20ac"
+      "hash": "a9a3b18ef436",
+      "sectionOrder": 999,
+      "order": 1060
     },
     {
       "id": "learn_js_guide_pdf_82",
@@ -1604,7 +1900,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "d1c41a21f85a"
+      "hash": "d1c41a21f85a",
+      "sectionOrder": 999,
+      "order": 1081
     },
     {
       "id": "learn_js_guide_pdf_84",
@@ -1618,7 +1916,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "55f88fd02632"
+      "hash": "55f88fd02632",
+      "sectionOrder": 999,
+      "order": 1082
     },
     {
       "id": "learn_js_guide_pdf_86",
@@ -1633,7 +1933,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "10050d52168e"
+      "hash": "10050d52168e",
+      "sectionOrder": 999,
+      "order": 1083
     },
     {
       "id": "learn_js_guide_pdf_88",
@@ -1647,7 +1949,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "ebf37b0e53e1"
+      "hash": "ebf37b0e53e1",
+      "sectionOrder": 999,
+      "order": 1084
     },
     {
       "id": "learn_js_guide_pdf_90",
@@ -1663,7 +1967,9 @@
       "readMinutes": 3,
       "code": "docker run creates a new container from an image and starts it. docker start only starts an existing\ndocker stop sends a SIGTERM signal and allows the application to shut down gracefully. docker kill",
       "codeLanguage": "text",
-      "hash": "fd561c59d694"
+      "hash": "fd561c59d694",
+      "sectionOrder": 999,
+      "order": 1085
     },
     {
       "id": "learn_js_guide_pdf_92",
@@ -1677,7 +1983,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "1f372745fb71"
+      "hash": "1f372745fb71",
+      "sectionOrder": 999,
+      "order": 1086
     },
     {
       "id": "learn_js_guide_pdf_94",
@@ -1691,7 +1999,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "2e94b8002c20"
+      "hash": "2e94b8002c20",
+      "sectionOrder": 999,
+      "order": 1087
     },
     {
       "id": "learn_js_guide_pdf_96",
@@ -1705,7 +2015,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 2,
-      "hash": "d96fd68d3c1c"
+      "hash": "d96fd68d3c1c",
+      "sectionOrder": 999,
+      "order": 1088
     },
     {
       "id": "learn_js_guide_pdf_98",
@@ -1719,7 +2031,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "b0ba263c2f95"
+      "hash": "b0ba263c2f95",
+      "sectionOrder": 999,
+      "order": 1089
     },
     {
       "id": "learn_js_guide_pdf_100",
@@ -1733,7 +2047,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "ae9b43c575f5"
+      "hash": "ae9b43c575f5",
+      "sectionOrder": 999,
+      "order": 1090
     },
     {
       "id": "learn_js_guide_pdf_102",
@@ -1747,7 +2063,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "1402123097cd"
+      "hash": "1402123097cd",
+      "sectionOrder": 999,
+      "order": 1091
     },
     {
       "id": "learn_js_guide_pdf_104",
@@ -1761,7 +2079,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "9795ce515946"
+      "hash": "9795ce515946",
+      "sectionOrder": 999,
+      "order": 1092
     },
     {
       "id": "learn_js_guide_pdf_106",
@@ -1775,7 +2095,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 2,
-      "hash": "d9ac9f905930"
+      "hash": "d9ac9f905930",
+      "sectionOrder": 999,
+      "order": 1093
     },
     {
       "id": "learn_js_guide_pdf_108",
@@ -1789,7 +2111,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 2,
-      "hash": "3a60768508c8"
+      "hash": "3a60768508c8",
+      "sectionOrder": 999,
+      "order": 1094
     },
     {
       "id": "learn_js_guide_pdf_110",
@@ -1803,7 +2127,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 2,
-      "hash": "ef2a370b135f"
+      "hash": "ef2a370b135f",
+      "sectionOrder": 999,
+      "order": 1095
     },
     {
       "id": "learn_js_guide_pdf_112",
@@ -1817,7 +2143,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 2,
-      "hash": "d80b1b151cc0"
+      "hash": "d80b1b151cc0",
+      "sectionOrder": 999,
+      "order": 1096
     },
     {
       "id": "learn_js_guide_pdf_114",
@@ -1831,7 +2159,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "f01bb959f070"
+      "hash": "f01bb959f070",
+      "sectionOrder": 999,
+      "order": 1097
     },
     {
       "id": "learn_js_guide_pdf_116",
@@ -1845,7 +2175,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "42f8171f587c"
+      "hash": "42f8171f587c",
+      "sectionOrder": 999,
+      "order": 1098
     },
     {
       "id": "learn_js_guide_pdf_118",
@@ -1859,7 +2191,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "325da822eb4d"
+      "hash": "325da822eb4d",
+      "sectionOrder": 999,
+      "order": 1099
     },
     {
       "id": "learn_js_guide_pdf_120",
@@ -1873,7 +2207,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "265daac5620c"
+      "hash": "265daac5620c",
+      "sectionOrder": 999,
+      "order": 1100
     },
     {
       "id": "learn_js_guide_pdf_122",
@@ -1887,7 +2223,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 2,
-      "hash": "4220c55a23ff"
+      "hash": "4220c55a23ff",
+      "sectionOrder": 999,
+      "order": 1101
     },
     {
       "id": "learn_js_guide_pdf_124",
@@ -1901,7 +2239,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 2,
-      "hash": "98cc0db0510b"
+      "hash": "98cc0db0510b",
+      "sectionOrder": 999,
+      "order": 1102
     },
     {
       "id": "learn_js_guide_pdf_126",
@@ -1915,7 +2255,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 2,
-      "hash": "4183b7793fd2"
+      "hash": "4183b7793fd2",
+      "sectionOrder": 999,
+      "order": 1103
     },
     {
       "id": "learn_js_guide_pdf_128",
@@ -1929,7 +2271,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "0add6a9d118d"
+      "hash": "0add6a9d118d",
+      "sectionOrder": 999,
+      "order": 1104
     },
     {
       "id": "learn_js_guide_pdf_130",
@@ -1943,7 +2287,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "a935cea732ea"
+      "hash": "a935cea732ea",
+      "sectionOrder": 999,
+      "order": 1105
     },
     {
       "id": "learn_js_guide_pdf_132",
@@ -1957,7 +2303,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "9bb11d848ee8"
+      "hash": "9bb11d848ee8",
+      "sectionOrder": 999,
+      "order": 1106
     },
     {
       "id": "learn_js_guide_pdf_134",
@@ -1971,7 +2319,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "441932b10c73"
+      "hash": "441932b10c73",
+      "sectionOrder": 999,
+      "order": 1107
     },
     {
       "id": "learn_js_guide_pdf_136",
@@ -1985,7 +2335,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "3f31be317c72"
+      "hash": "3f31be317c72",
+      "sectionOrder": 999,
+      "order": 1108
     },
     {
       "id": "learn_js_guide_pdf_138",
@@ -1999,7 +2351,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "1b9ae60daadb"
+      "hash": "1b9ae60daadb",
+      "sectionOrder": 999,
+      "order": 1109
     },
     {
       "id": "learn_js_guide_pdf_140",
@@ -2013,7 +2367,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "70143b566b18"
+      "hash": "70143b566b18",
+      "sectionOrder": 999,
+      "order": 1110
     },
     {
       "id": "learn_js_guide_pdf_142",
@@ -2027,7 +2383,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 2,
-      "hash": "e300ae598503"
+      "hash": "e300ae598503",
+      "sectionOrder": 999,
+      "order": 1111
     },
     {
       "id": "learn_js_guide_pdf_144",
@@ -2041,7 +2399,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "683df9183f65"
+      "hash": "683df9183f65",
+      "sectionOrder": 999,
+      "order": 1112
     },
     {
       "id": "learn_js_guide_pdf_146",
@@ -2055,7 +2415,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "1d6c64b5720e"
+      "hash": "1d6c64b5720e",
+      "sectionOrder": 999,
+      "order": 1113
     },
     {
       "id": "learn_js_guide_pdf_148",
@@ -2069,7 +2431,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "3f04da894b7c"
+      "hash": "3f04da894b7c",
+      "sectionOrder": 999,
+      "order": 1114
     },
     {
       "id": "learn_js_guide_pdf_150",
@@ -2083,7 +2447,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "ab1371492186"
+      "hash": "ab1371492186",
+      "sectionOrder": 999,
+      "order": 1115
     },
     {
       "id": "learn_js_guide_pdf_152",
@@ -2097,7 +2463,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "34139b9bc184"
+      "hash": "34139b9bc184",
+      "sectionOrder": 999,
+      "order": 1116
     },
     {
       "id": "learn_js_guide_pdf_154",
@@ -2111,7 +2479,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "2c2ef85183c9"
+      "hash": "2c2ef85183c9",
+      "sectionOrder": 999,
+      "order": 1117
     },
     {
       "id": "learn_js_guide_pdf_156",
@@ -2125,7 +2495,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "9e44ad7eb20d"
+      "hash": "9e44ad7eb20d",
+      "sectionOrder": 999,
+      "order": 1118
     },
     {
       "id": "learn_js_guide_pdf_158",
@@ -2139,7 +2511,9 @@
       ],
       "difficulty": "Intermediate",
       "readMinutes": 3,
-      "hash": "28cea851e652"
+      "hash": "28cea851e652",
+      "sectionOrder": 999,
+      "order": 1119
     }
   ]
 }
