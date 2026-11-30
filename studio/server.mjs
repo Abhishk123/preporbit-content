@@ -120,7 +120,9 @@ const server = http.createServer(async (req, res) => {
       const { dir, id, apiKey } = await readJsonBody(req);
       if (!dir || !id) return sendJson(res, 400, { error: 'Folder path and module are required' });
       const env = apiKey ? { GEMINI_API_KEY: apiKey } : {};
-      const r = await runCmd(process.execPath, ['tools/pdf-extractor.mjs', '--dir', dir, '--id', id, '--gemini'], env);
+      const args = ['tools/pdf-extractor.mjs', '--dir', dir, '--id', id];
+      if (apiKey || process.env.GEMINI_API_KEY) args.push('--gemini');
+      const r = await runCmd(process.execPath, args, env);
       return sendJson(res, 200, r);
     }
 

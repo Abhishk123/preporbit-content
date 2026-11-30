@@ -17,7 +17,7 @@ import { createRequire } from 'node:module';
 import { cleanAndValidateLesson } from './quality-check.mjs';
 
 const require = createRequire(import.meta.url);
-const pdfParse = require('pdf-parse');
+const { PDFParse } = require('pdf-parse');
 
 const ROOT_DIR = path.resolve(process.cwd());
 const PACKS_DIR = path.join(ROOT_DIR, 'packs');
@@ -89,6 +89,89 @@ function walkPdfs(dirPath) {
   return results;
 }
 
+function isHeadingLine(line) {
+  const s = line.trim();
+  if (s.length < 5 || s.length > 72) return false;
+  if (/[.;,!?]$/.test(s)) return false;
+  if (/^(answer|question|note|output|example|explanation)\s*:?$/i.test(s)) return false;
+  if (/^--\s*\d+\s+of\s+\d+\s*--$/i.test(s)) return false;
+  if (/^(?:\d{1,2}[\.\)]\s+|Q\d*[:\.]\s+|Chapter\s+\d+|Topic\s+\d+)/i.test(s)) return true;
+  if (/^[A-Z][A-Za-z0-9 &/+\-:()]{4,60}$/.test(s) && s.split(' ').length <= 8) return true;
+  return false;
+}
+
+function isCodeLine(line) {
+  const s = line.trim();
+  if (!s) return false;
+  return /^(const |let |var |function |import |export |class |SELECT |INSERT |UPDATE |DELETE |FROM |WHERE |git |docker |npx |npm |chmod |curl |sudo |\$ |await |return )/.test(s)
+    || /(=>|\{\s*$|\}\s*$|;\s*$)/.test(s);
+}
+
+function extractLessonsWithoutAI(text, fileName, packId) {
+  const sectionName = path.basename(fileName, '.pdf')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 40) || 'PDF Notes';
+
+  const lines = text
+    .split('\n')
+    .map((l) => l.replace(/--\s*\d+\s+of\s+\d+\s*--/g, '').trim())
+    .filter(Boolean);
+  const meaningfulChars = lines.join(' ').length;
+  if (meaningfulChars < 200) {
+    console.log(`  [Skipped] ${path.basename(fileName)} appears to be image-only (${meaningfulChars} text chars).`);
+    return [];
+  }
+  const blocks = [];
+  let current = { title: `${sectionName} Overview`, lines: [] };
+
+  for (const line of lines) {
+    if (isHeadingLine(line) && current.lines.length >= 3) {
+      blocks.push(current);
+      current = { title: line.replace(/^\d+[\.\)]\s+/, '').trim(), lines: [] };
+    } else {
+      current.lines.push(line);
+    }
+  }
+  if (current.lines.length >= 3) blocks.push(current);
+
+  const lessons = [];
+  for (const b of blocks.slice(0, 12)) {
+    const bullets = [];
+    const prose = [];
+    const codeLines = [];
+
+    for (const l of b.lines) {
+      if (/^[•\-*✓]\s+/.test(l)) {
+        bullets.push(l.replace(/^[•\-*✓]\s+/, '').trim());
+      } else if (isCodeLine(l)) {
+        codeLines.push(l);
+      } else {
+        prose.push(l);
+      }
+    }
+
+    const summary = prose.join(' ').replace(/\s+/g, ' ').trim().slice(0, 520);
+    if (summary.length < 40) continue;
+
+    const cleanBullets = bullets.length > 0
+      ? bullets.slice(0, 4)
+      : prose.slice(0, 3).map((p) => p.slice(0, 120));
+
+    lessons.push({
+      section: sectionName,
+      title: b.title.slice(0, 80),
+      summary,
+      bullets: cleanBullets,
+      difficulty: 'Intermediate',
+      readMinutes: Math.max(2, Math.min(6, Math.ceil(summary.length / 180))),
+      ...(codeLines.length >= 2 ? { code: codeLines.slice(0, 18).join('\n'), codeLanguage: 'text' } : {}),
+    });
+  }
+  return lessons;
+}
+
 async function scanDuplicates(pdfPaths) {
   const seenHashes = new Map();
   const unique = [];
@@ -156,51 +239,62 @@ async function main() {
     }
 
     const buf = fs.readFileSync(file);
-    const parsed = await pdfParse(buf);
+    const parser = new PDFParse({ data: buf });
+    const parsed = await parser.getText();
+    if (typeof parser.destroy === 'function') await parser.destroy();
     const text = String(parsed.text ?? '').replace(/\s+\n/g, '\n').trim();
-    console.log(`Extracted ${text.length} chars from ${path.basename(file)} (${parsed.numpages} pages).`);
+    console.log(`Extracted ${text.length} chars from ${path.basename(file)} (${parsed.total ?? '?'} pages).`);
 
-    if (!args.gemini) {
-      processed[sha256] = { file, packId, chars: text.length, at: new Date().toISOString() };
-      continue;
-    }
-
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) throw new Error('GEMINI_API_KEY required for --gemini.');
-
-    const existingTitles = pack.lessons.map((l) => l.title).join(', ');
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(process.env.GEMINI_MODEL || 'gemini-3-flash-preview')}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const prompt = `Extract unique, high-value study lessons from this PDF excerpt for "${pack.title}".
+    const meaningfulChars = text.replace(/--\s*\d+\s+of\s+\d+\s*--/g, '').trim().length;
+    let items = [];
+    let usedGemini = false;
+    if (args.gemini && process.env.GEMINI_API_KEY) {
+      usedGemini = true;
+      const apiKey = process.env.GEMINI_API_KEY;
+      const existingTitles = pack.lessons.map((l) => l.title).join(', ');
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(process.env.GEMINI_MODEL || 'gemini-3-flash-preview')}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const prompt = `Extract unique, high-value study lessons from this PDF for "${pack.title}".
 DO NOT repeat any of these existing topics: ${existingTitles || 'none'}.
-Return ONLY a JSON array of objects with keys: section, title, summary, bullets (2-4), code, codeLanguage, output, proTip, difficulty, readMinutes.
-PDF (${path.basename(file)}):\n${text.slice(0, 24000)}`;
+Return ONLY a JSON array of objects with keys: section, title, summary, bullets (2-4), code, codeLanguage, output, proTip, difficulty, readMinutes.`;
 
-    let data = null;
-    for (let attempt = 0; attempt <= 3; attempt++) {
-      if (attempt > 0 || added > 0) {
-        await new Promise((r) => setTimeout(r, 13000));
+      const parts = [{ text: prompt }];
+      if (meaningfulChars >= 200) {
+        parts[0].text += `\n\nPDF (${path.basename(file)}):\n${text.slice(0, 24000)}`;
+      } else {
+        console.log(`  [Gemini PDF Vision] Sending ${path.basename(file)} directly as PDF...`);
+        parts.push({ inlineData: { mimeType: 'application/pdf', data: buf.toString('base64') } });
       }
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.15 },
-        }),
-      });
-      if (res.status === 429 && attempt < 3) {
-        const errText = await res.text();
-        const m = errText.match(/retry in ([\d.]+)s/i);
-        const waitSec = m ? Math.ceil(Number(m[1])) + 2 : 60;
-        console.warn(`Rate limited (429). Waiting ${waitSec}s...`);
-        await new Promise((r) => setTimeout(r, waitSec * 1000));
-        continue;
+
+      let data = null;
+      for (let attempt = 0; attempt <= 3; attempt++) {
+        if (attempt > 0 || added > 0) {
+          await new Promise((r) => setTimeout(r, 13000));
+        }
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.15 },
+          }),
+        });
+        if (res.status === 429 && attempt < 3) {
+          const errText = await res.text();
+          const m = errText.match(/retry in ([\d.]+)s/i);
+          const waitSec = m ? Math.ceil(Number(m[1])) + 2 : 60;
+          console.warn(`Rate limited (429). Waiting ${waitSec}s...`);
+          await new Promise((r) => setTimeout(r, waitSec * 1000));
+          continue;
+        }
+        if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${await res.text()}`);
+        data = await res.json();
+        break;
       }
-      if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${await res.text()}`);
-      data = await res.json();
-      break;
+      items = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '[]');
+    } else {
+      console.log(`  [No-API-Key Mode] Parsing structured sections from ${path.basename(file)}...`);
+      items = extractLessonsWithoutAI(text, file, packId);
     }
-    const items = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '[]');
 
     for (const raw of Array.isArray(items) ? items : []) {
       const checked = cleanAndValidateLesson({
@@ -218,10 +312,12 @@ PDF (${path.basename(file)}):\n${text.slice(0, 24000)}`;
       pack.lessons.push(checked.item);
       added++;
     }
-    processed[sha256] = { file, packId, at: new Date().toISOString() };
+    if (usedGemini || items.length > 0) {
+      processed[sha256] = { file, packId, at: new Date().toISOString() };
+      fs.writeFileSync(PROCESSED_LOG, JSON.stringify(processed, null, 2) + '\n', 'utf8');
+    }
     pack.updatedAt = new Date().toISOString();
     fs.writeFileSync(targetPath, JSON.stringify(pack, null, 2) + '\n', 'utf8');
-    fs.writeFileSync(PROCESSED_LOG, JSON.stringify(processed, null, 2) + '\n', 'utf8');
   }
 
   console.log(`Done. Added ${added} unique lessons, skipped ${skippedDup} duplicate lessons.`);

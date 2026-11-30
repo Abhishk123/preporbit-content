@@ -2,7 +2,7 @@
   "id": "learn_linux_guide",
   "title": "Linux Essentials for Devs & QA",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T10:54:53.744Z",
+  "updatedAt": "2026-11-30T11:19:19.660Z",
   "lessons": [
     {
       "id": "linux_001",
@@ -425,6 +425,78 @@
       "hash": "5d8e8c116d7f",
       "sectionOrder": 6,
       "order": 3
+    },
+    {
+      "id": "learn_linux_guide_pdf_22",
+      "section": "Linux Commands Cheatsheet for SDET",
+      "title": "Linux Commands Cheatsheet for SDET Overview",
+      "summary": "Linux Commands Cheatsheet for SDET & Automation Engineers 1. Live Log Monitoring & Text Processing tail -f -n 100 app.log : Stream the last 100 lines of application logs in real time during test execution. grep -irn \"ERROR\" ./logs : Recursively search all files for case-insensitive \"ERROR\" with line numbers. grep -E \"5[0-9]{2}\" access.log : Use regex to extract all 5xx server HTTP response codes from web logs. awk '{print $1, $7}' access.log | sort | uniq -c : Extract IP and requested URL, count unique occurrences.",
+      "bullets": [
+        "Linux Commands Cheatsheet for SDET & Automation Engineers",
+        "1. Live Log Monitoring & Text Processing",
+        "tail -f -n 100 app.log : Stream the last 100 lines of application logs in real time during test execution."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "8de8c2c8b735"
+    },
+    {
+      "id": "learn_linux_guide_pdf_24",
+      "section": "Linux Commands Cheatsheet for SDET",
+      "title": "Process & Port Management",
+      "summary": "# Find process ID (PID) holding port 3000 lsof -i :3000 # Alternative: ss -tlnp | grep 3000 # Kill process gracefully (SIGTERM) kill <PID> # Force kill hanging browser/node process (SIGKILL) kill -9 <PID> killall -9 node # Run a background service without dying on terminal close nohup node server.js > server.log 2>&1 &",
+      "bullets": [
+        "# Find process ID (PID) holding port 3000",
+        "lsof -i :3000",
+        "# Alternative:"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 2,
+      "hash": "e4f918f175f2"
+    },
+    {
+      "id": "learn_linux_guide_pdf_26",
+      "section": "Linux Commands Cheatsheet for SDET",
+      "title": "Network Diagnostics & API Probing",
+      "summary": "'{\"user\":\"test\"}' : Inspect headers, TLS handshake, status code. response time and status. ping -c 4 staging.server.com : Check packet loss and round-trip network latency. dig +short api.site.com : Perform DNS lookup to verify IP routing.",
+      "bullets": [
+        "'{\"user\":\"test\"}' : Inspect headers, TLS handshake, status code.",
+        "response time and status.",
+        "ping -c 4 staging.server.com : Check packet loss and round-trip network latency."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 2,
+      "code": "curl -iv -X POST https://api.site.com/login -H \"Content-Type: application/json\" -d\ncurl -o /dev/null -s -w \"%{http_code} %{time_total}s\\n\" https://api.site.com/health : Benchmark API",
+      "codeLanguage": "text",
+      "hash": "06963612fa9c"
+    },
+    {
+      "id": "learn_linux_guide_pdf_28",
+      "section": "Linux Commands Cheatsheet for SDET",
+      "title": "Disk, Memory & Docker Verification",
+      "summary": "free -m : Display total, used, and free RAM in megabytes. df -h : Check available disk space across partitions (avoid CI disk-full crashes). df -h /dev/shm : Inspect shared memory partition size (crucial for Chromium Docker containers).",
+      "bullets": [
+        "free -m : Display total, used, and free RAM in megabytes.",
+        "df -h : Check available disk space across partitions (avoid CI disk-full crashes).",
+        "df -h /dev/shm : Inspect shared memory partition size (crucial for Chromium Docker containers)."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 2,
+      "hash": "2282a2b53343"
+    },
+    {
+      "id": "learn_linux_guide_pdf_30",
+      "section": "Linux Commands Cheatsheet for SDET",
+      "title": "Top 5 Linux Interview Questions for Senior SDET",
+      "summary": "Q: How do you check if an API port is open before launching a test suite? We can use nc -z -v -w5 localhost 3000 (netcat) or ss -tlnp | grep 3000 in a pre-test bash script. If the port is closed, the script waits with a retry loop or fails early before starting Playwright. Q: What does \"2>&1\" mean in bash shell scripts? It redirects standard error (file descriptor 2) to standard output (file descriptor 1), so both standard output and error messages are captured in the same log file: ./run_tests.sh > output.log 2>&1",
+      "bullets": [
+        "Q: How do you check if an API port is open before launching a test suite?",
+        "We can use nc -z -v -w5 localhost 3000 (netcat) or ss -tlnp | grep 3000 in a pre-test bash script. If the port is closed",
+        "the script waits with a retry loop or fails early before starting Playwright."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "hash": "da765b1af21e"
     }
   ]
 }

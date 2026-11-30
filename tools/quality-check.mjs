@@ -239,7 +239,7 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
   const fix = process.argv.includes('--fix');
   const files = fs
     .readdirSync(PACKS_DIR)
-    .filter((f) => f.endsWith('.json') && f !== 'registry.json' && f !== 'learn_registry.json');
+    .filter((f) => f.endsWith('.json') && !f.startsWith('.') && f !== 'registry.json' && f !== 'learn_registry.json');
 
   let hasErrors = false;
   const summaryRows = [
