@@ -87,10 +87,18 @@
         <h2>Extract from PDFs (Duplicate-Safe)</h2>
         <div id="localPdfWrap">
           <label>PDF Folder Path</label>
-          <input id="pdfDir" value="C:\Learning Notes" />
+          <div style="display:flex; gap:6px;">
+            <input id="pdfDir" value="C:\Learning Notes" />
+            <button class="secondary" onclick="browseFolder()" title="Refresh folder contents">Browse</button>
+          </div>
+          <label>Pick Subfolder</label>
+          <select id="subfolderSelect" onchange="onSubfolderPicked()"></select>
+          <div id="pdfPickerBox" class="list" style="max-height:170px;"></div>
           <div class="row">
+            <button class="secondary" onclick="toggleAllPdfs(true)">Select All</button>
+            <button class="secondary" onclick="toggleAllPdfs(false)">Clear</button>
             <button class="secondary" onclick="scanPdfs()">Scan Duplicates</button>
-            <button onclick="extractPdfs()">Extract Selected Module</button>
+            <button onclick="extractPdfs()">Extract Checked / Folder</button>
             <button class="success" onclick="extractAllNotes()">Extract All 9 Folders</button>
           </div>
         </div>
@@ -373,19 +381,91 @@
       }
     }
 
+    async function browseFolder(customDir) {
+      if (!IS_LOCAL) return;
+      const dirInput = document.getElementById('pdfDir');
+      const target = customDir || dirInput.value.trim();
+      const res = await fetch(`/api/list-pdfs?dir=${encodeURIComponent(target)}`);
+      const data = await res.json();
+      if (!res.ok) return log(data.error || 'Unable to list folder');
+
+      dirInput.value = data.dir;
+      const subSelect = document.getElementById('subfolderSelect');
+      subSelect.replaceChildren();
+
+      const curOpt = document.createElement('option');
+      curOpt.value = data.dir;
+      curOpt.textContent = `-- Current: ${data.dir} --`;
+      subSelect.appendChild(curOpt);
+
+      if (data.parent && data.parent !== data.dir) {
+        const upOpt = document.createElement('option');
+        upOpt.value = data.parent;
+        upOpt.textContent = '.. (Parent Folder)';
+        subSelect.appendChild(upOpt);
+      }
+
+      for (const sf of data.subfolders || []) {
+        const opt = document.createElement('option');
+        opt.value = sf.path;
+        opt.textContent = sf.name;
+        subSelect.appendChild(opt);
+      }
+
+      const box = document.getElementById('pdfPickerBox');
+      box.replaceChildren();
+      for (const f of data.files || []) {
+        const row = document.createElement('label');
+        row.style.cssText = 'display:flex;align-items:center;gap:8px;margin:0;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-weight:500;color:var(--text);cursor:pointer;';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'pdf-check';
+        cb.value = f.path;
+        cb.style.width = 'auto';
+        cb.checked = !f.processed;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.style.flex = '1';
+        nameSpan.textContent = `${f.name} (${f.sizeKB} KB)`;
+
+        row.append(cb, nameSpan);
+        if (f.processed) {
+          const donePill = document.createElement('span');
+          donePill.className = 'pill';
+          donePill.style.background = '#dcfce7';
+          donePill.style.color = '#15803d';
+          donePill.textContent = 'Done';
+          row.appendChild(donePill);
+        }
+        box.appendChild(row);
+      }
+    }
+
+    function onSubfolderPicked() {
+      const val = document.getElementById('subfolderSelect').value;
+      if (val) browseFolder(val);
+    }
+
+    function toggleAllPdfs(checked) {
+      document.querySelectorAll('.pdf-check').forEach((cb) => (cb.checked = checked));
+    }
+
     async function scanPdfs() {
       const r = await localApi('/api/scan-pdfs', { dir: document.getElementById('pdfDir').value });
       log(r.output || r.error);
     }
 
     async function extractPdfs() {
+      const checkedFiles = Array.from(document.querySelectorAll('.pdf-check:checked')).map((cb) => cb.value);
       const r = await localApi('/api/extract-pdfs', {
         dir: document.getElementById('pdfDir').value,
+        files: checkedFiles,
         id: modSelect.value,
         apiKey: document.getElementById('apiKey').value,
       });
       log(r.output || r.error);
       await loadModules();
+      await browseFolder();
     }
 
     async function extractAllNotes() {
@@ -582,6 +662,7 @@
 
     initMode();
     loadModules();
+    browseFolder();
   </script>
 </body>
 </html>

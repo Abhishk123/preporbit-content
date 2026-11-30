@@ -193,15 +193,20 @@ async function main() {
   const args = parseArgs(process.argv);
   const targetDir = args.dir;
   const targetFile = args.file;
+  const targetFiles = args.files;
 
-  if (!targetDir && !targetFile) {
+  if (!targetDir && !targetFile && !targetFiles) {
     console.error(
-      'Usage: node scripts/pdf_to_pack.mjs (--dir "<folder>" | --file "<pdf>") [--scan-only] [--id <packId> --gemini]'
+      'Usage: node scripts/pdf_to_pack.mjs (--dir "<folder>" | --file "<pdf>" | --files "a.pdf|b.pdf") [--scan-only] [--id <packId> --gemini]'
     );
     process.exit(1);
   }
 
-  const pdfPaths = targetFile ? [path.resolve(targetFile)] : walkPdfs(path.resolve(targetDir));
+  const pdfPaths = targetFiles
+    ? String(targetFiles).split('|').map((s) => path.resolve(s.trim())).filter(Boolean)
+    : targetFile
+      ? [path.resolve(targetFile)]
+      : walkPdfs(path.resolve(targetDir));
   console.log(`Found ${pdfPaths.length} PDF(s). Checking SHA-256 duplicates...`);
 
   const { unique, duplicates } = await scanDuplicates(pdfPaths);

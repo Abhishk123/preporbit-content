@@ -2,6 +2,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -86,6 +87,34 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { output: _liveLog });
   }
 
+  if (req.method === 'GET' && url.pathname === '/api/list-pdfs') {
+    const dir = url.searchParams.get('dir') || 'C:\\Learning Notes';
+    if (!fs.existsSync(dir)) return sendJson(res, 404, { error: `Folder not found: ${dir}` });
+    const processedPath = path.join(PACKS_DIR, '.processed_pdfs.json');
+    const processed = fs.existsSync(processedPath)
+      ? JSON.parse(fs.readFileSync(processedPath, 'utf8'))
+      : {};
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    const subfolders = entries
+      .filter((e) => e.isDirectory() && !e.name.startsWith('.') && !e.name.startsWith('_'))
+      .map((e) => ({ name: e.name, path: path.join(dir, e.name) }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const files = entries
+      .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.pdf'))
+      .map((e) => {
+        const full = path.join(dir, e.name);
+        const h = crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex');
+        return {
+          name: e.name,
+          path: full,
+          sizeKB: Math.round(fs.statSync(full).size / 1024),
+          processed: Boolean(processed[h]),
+        };
+      })
+      .sort((a, b) => a.name.localeCompare(b.name));
+    return sendJson(res, 200, { dir, parent: path.dirname(dir), subfolders, files });
+  }
+
   if (req.method === 'GET' && url.pathname === '/api/modules') {
     const list = MODULES.map((m) => {
       const p = path.join(PACKS_DIR, `${m.id}.json`);
@@ -131,10 +160,14 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'POST' && url.pathname === '/api/extract-pdfs') {
-      const { dir, id, apiKey } = await readJsonBody(req);
-      if (!dir || !id) return sendJson(res, 400, { error: 'Folder path and module are required' });
+      const { dir, files, id, apiKey } = await readJsonBody(req);
+      if ((!dir && (!Array.isArray(files) || files.length === 0)) || !id) {
+        return sendJson(res, 400, { error: 'Folder/files and module are required' });
+      }
       const env = apiKey ? { GEMINI_API_KEY: apiKey } : {};
-      const args = ['tools/pdf-extractor.mjs', '--dir', dir, '--id', id];
+      const args = Array.isArray(files) && files.length > 0
+        ? ['tools/pdf-extractor.mjs', '--files', files.join('|'), '--id', id]
+        : ['tools/pdf-extractor.mjs', '--dir', dir, '--id', id];
       if (apiKey || process.env.GEMINI_API_KEY) args.push('--gemini');
       const r = await runCmd(process.execPath, args, env);
       return sendJson(res, 200, r);
