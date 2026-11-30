@@ -77,6 +77,9 @@ export function cleanAndValidateLesson(raw) {
   const syntax = cleanCodeBlock(raw?.syntax);
   const realWorldExample = cleanCodeBlock(raw?.realWorldExample);
   const commonMistake = cleanText(raw?.commonMistake);
+  const howItWorks = Array.isArray(raw?.howItWorks)
+    ? raw.howItWorks.map((s) => cleanText(s)).filter(Boolean).slice(0, 5)
+    : [];
   const rawDiff = cleanText(raw?.difficulty || 'Beginner').toLowerCase();
   const difficulty =
     rawDiff === 'intermediate'
@@ -132,6 +135,7 @@ export function cleanAndValidateLesson(raw) {
     ...(syntax ? { syntax } : {}),
     ...(realWorldExample ? { realWorldExample } : {}),
     ...(commonMistake ? { commonMistake } : {}),
+    ...(howItWorks.length > 0 ? { howItWorks } : {}),
     ...(raw?.hash ? { hash: String(raw.hash) } : {}),
   };
 

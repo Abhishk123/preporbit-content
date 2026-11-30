@@ -235,6 +235,7 @@ Return ONLY a JSON array of objects with exact keys:
 - "section": string (e.g. "Fundamentals", "Functions & Scope", "Arrays & Objects", "Async JavaScript", "ES6+ & Modern JS")
 - "title": string (concise topic title)
 - "summary": string (clear, beginner-friendly "What & Why" explanation in 2-4 simple sentences, W3Schools/MDN style)
+- "howItWorks": array of 2-4 numbered step-by-step points explaining how it works under the hood
 - "syntax": string (short 1-3 line syntax pattern)
 - "bullets": array of 3-4 concise key takeaways
 - "code": string (simple, valid, runnable code example with no markdown backticks)
