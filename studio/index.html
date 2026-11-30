@@ -89,7 +89,8 @@
           <label>PDF Folder Path</label>
           <div style="display:flex; gap:6px;">
             <input id="pdfDir" value="C:\Learning Notes" />
-            <button class="secondary" onclick="browseFolder()" title="Refresh folder contents">Browse</button>
+            <button class="secondary" onclick="pickFolderDialog()" title="Open Windows folder picker">Pick Folder...</button>
+            <button class="secondary" onclick="browseFolder()" title="Refresh folder contents">Refresh</button>
           </div>
           <label>Pick Subfolder</label>
           <select id="subfolderSelect" onchange="onSubfolderPicked()"></select>
@@ -378,6 +379,19 @@
         } finally {
           setBusy(false);
         }
+      }
+    }
+
+    async function pickFolderDialog() {
+      if (!IS_LOCAL) return;
+      log('Opening folder picker...');
+      const res = await fetch('/api/pick-folder');
+      const data = await res.json();
+      if (data.path) {
+        await browseFolder(data.path);
+        log(`Selected folder: ${data.path}`);
+      } else {
+        log('Folder selection cancelled.');
       }
     }
 

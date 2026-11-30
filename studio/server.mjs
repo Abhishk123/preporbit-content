@@ -87,6 +87,17 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { output: _liveLog });
   }
 
+  if (req.method === 'GET' && url.pathname === '/api/pick-folder') {
+    const r = await runCmd('powershell', [
+      '-NoProfile',
+      '-STA',
+      '-Command',
+      'Add-Type -AssemblyName System.Windows.Forms; $d = New-Object System.Windows.Forms.FolderBrowserDialog; $d.SelectedPath = "C:\\Learning Notes"; if ($d.ShowDialog() -eq "OK") { Write-Output $d.SelectedPath }',
+    ]);
+    const picked = r.output.trim();
+    return sendJson(res, 200, { path: picked });
+  }
+
   if (req.method === 'GET' && url.pathname === '/api/list-pdfs') {
     const dir = url.searchParams.get('dir') || 'C:\\Learning Notes';
     if (!fs.existsSync(dir)) return sendJson(res, 404, { error: `Folder not found: ${dir}` });
