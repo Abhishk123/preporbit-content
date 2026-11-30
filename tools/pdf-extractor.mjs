@@ -175,16 +175,31 @@ DO NOT repeat any of these existing topics: ${existingTitles || 'none'}.
 Return ONLY a JSON array of objects with keys: section, title, summary, bullets (2-4), code, codeLanguage, output, proTip, difficulty, readMinutes.
 PDF (${path.basename(file)}):\n${text.slice(0, 24000)}`;
 
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.15 },
-      }),
-    });
-    if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${await res.text()}`);
-    const data = await res.json();
+    let data = null;
+    for (let attempt = 0; attempt <= 3; attempt++) {
+      if (attempt > 0 || added > 0) {
+        await new Promise((r) => setTimeout(r, 13000));
+      }
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.15 },
+        }),
+      });
+      if (res.status === 429 && attempt < 3) {
+        const errText = await res.text();
+        const m = errText.match(/retry in ([\d.]+)s/i);
+        const waitSec = m ? Math.ceil(Number(m[1])) + 2 : 60;
+        console.warn(`Rate limited (429). Waiting ${waitSec}s...`);
+        await new Promise((r) => setTimeout(r, waitSec * 1000));
+        continue;
+      }
+      if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${await res.text()}`);
+      data = await res.json();
+      break;
+    }
     const items = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '[]');
 
     for (const raw of Array.isArray(items) ? items : []) {
@@ -204,11 +219,11 @@ PDF (${path.basename(file)}):\n${text.slice(0, 24000)}`;
       added++;
     }
     processed[sha256] = { file, packId, at: new Date().toISOString() };
+    pack.updatedAt = new Date().toISOString();
+    fs.writeFileSync(targetPath, JSON.stringify(pack, null, 2) + '\n', 'utf8');
+    fs.writeFileSync(PROCESSED_LOG, JSON.stringify(processed, null, 2) + '\n', 'utf8');
   }
 
-  pack.updatedAt = new Date().toISOString();
-  fs.writeFileSync(targetPath, JSON.stringify(pack, null, 2) + '\n', 'utf8');
-  fs.writeFileSync(PROCESSED_LOG, JSON.stringify(processed, null, 2) + '\n', 'utf8');
   console.log(`Done. Added ${added} unique lessons, skipped ${skippedDup} duplicate lessons.`);
 }
 
