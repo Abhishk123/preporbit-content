@@ -5,25 +5,120 @@
     {
       "section": "Filesystem & Navigation",
       "topics": [
-        { "title": "Directory Structure & Navigation (pwd, ls, cd)", "hint": "absolute vs relative paths, hidden files" },
-        { "title": "File Operations (cp, mv, rm, mkdir, touch)", "hint": "recursive copy, safe delete, wildcards" },
-        { "title": "Viewing & Searching Files (cat, less, head, tail, find)", "hint": "tail -f for live logs, find by name/size" }
+        {
+          "title": "Directory Structure & Navigation (pwd, ls, cd)",
+          "hint": "absolute vs relative paths, hidden files"
+        },
+        {
+          "title": "File Operations (cp, mv, rm, mkdir, touch)",
+          "hint": "recursive copy, safe delete, wildcards"
+        },
+        {
+          "title": "Viewing & Searching Files (cat, less, head, tail, find)",
+          "hint": "tail -f for live logs, find by name/size"
+        }
       ]
     },
     {
       "section": "Permissions, Users & Processes",
       "topics": [
-        { "title": "File Permissions & Ownership (chmod, chown)", "hint": "rwx, numeric 755/644, executable scripts" },
-        { "title": "Processes & Ports (ps, top, lsof, kill)", "hint": "finding what process uses a port and stopping it" },
-        { "title": "Environment Variables & PATH", "hint": "export, ~/.bashrc, env, dotenv in CI/CD" }
+        {
+          "title": "File Permissions & Ownership (chmod, chown)",
+          "hint": "rwx, numeric 755/644, executable scripts"
+        },
+        {
+          "title": "Processes & Ports (ps, top, lsof, kill)",
+          "hint": "finding what process uses a port and stopping it"
+        },
+        {
+          "title": "Environment Variables & PATH",
+          "hint": "export, ~/.bashrc, env, dotenv in CI/CD"
+        }
       ]
     },
     {
       "section": "Text Processing, Networking & Scripting",
       "topics": [
-        { "title": "Pipes, Redirection & grep", "hint": "|, >, >>, 2>&1, searching logs with grep -rn" },
-        { "title": "Networking & APIs (curl, ssh, scp, ss)", "hint": "testing endpoints with curl, SSH keys" },
-        { "title": "Bash Scripting for Automation", "hint": "shebang, exit codes $?, loops, conditionals" }
+        {
+          "title": "Pipes, Redirection & grep",
+          "hint": "|, >, >>, 2>&1, searching logs with grep -rn"
+        },
+        {
+          "title": "Networking & APIs (curl, ssh, scp, ss)",
+          "hint": "testing endpoints with curl, SSH keys"
+        },
+        {
+          "title": "Bash Scripting for Automation",
+          "hint": "shebang, exit codes $?, loops, conditionals"
+        }
+      ]
+    },
+    {
+      "section": "Advanced Text Processing",
+      "topics": [
+        {
+          "title": "Stream Editing with sed",
+          "hint": "Search and replace patterns, line deletion, and in-place file modification using regex."
+        },
+        {
+          "title": "Data Extraction with awk",
+          "hint": "Processing column-based data, field separators, and generating formatted reports from logs."
+        },
+        {
+          "title": "Terminal Editors: Vim & Nano",
+          "hint": "Vim modes (insert, command, visual), saving, quitting, and basic configuration for quick edits."
+        }
+      ]
+    },
+    {
+      "section": "System Maintenance & Logs",
+      "topics": [
+        {
+          "title": "Package Management",
+          "hint": "Using apt, yum, or dnf to install, update, and remove software and manage repositories."
+        },
+        {
+          "title": "Disk Usage Analysis",
+          "hint": "Monitoring storage with df and du; identifying large files and managing disk quotas."
+        },
+        {
+          "title": "System Logs with journalctl",
+          "hint": "Querying the systemd journal, filtering by service, time range, and priority levels."
+        }
+      ]
+    },
+    {
+      "section": "Automation & Customization",
+      "topics": [
+        {
+          "title": "Task Scheduling with Cron",
+          "hint": "Crontab syntax, scheduling recurring scripts, and managing background job output."
+        },
+        {
+          "title": "Shell Aliases & Customization",
+          "hint": "Creating permanent shortcuts in .bashrc and customizing the PS1 command prompt."
+        },
+        {
+          "title": "Archive & Compression",
+          "hint": "Creating and extracting tarballs, zip files, and using gzip/bzip2 for log rotation."
+        }
+      ]
+    },
+    {
+      "section": "Security & Connectivity",
+      "topics": [
+        {
+          "title": "User Groups & Sudoers",
+          "hint": "Managing group memberships and configuring administrative privileges via the visudo file."
+        },
+        {
+          "title": "SSH Key Management",
+          "hint": "Generating RSA/ED25519 keys, using ssh-copy-id, and managing the ssh-agent for passwordless login."
+        },
+        {
+          "title": "File Integrity & Checksums",
+          "hint": "Verifying file consistency and download integrity using md5sum and sha256sum."
+        }
       ]
     }
   ]

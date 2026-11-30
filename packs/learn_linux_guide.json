@@ -2,7 +2,7 @@
   "id": "learn_linux_guide",
   "title": "Linux Essentials for Devs & QA",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T06:00:00Z",
+  "updatedAt": "2026-11-30T10:54:53.744Z",
   "lessons": [
     {
       "id": "linux_001",
@@ -65,6 +65,26 @@
       "hash": "linux003view"
     },
     {
+      "id": "learn_linux_guide_010",
+      "section": "Filesystem & Navigation",
+      "title": "Viewing & Searching Files (cat, less, head, tail, find)",
+      "summary": "Linux provides powerful utilities to inspect file contents and locate files within the directory structure. Tools like tail -f are essential for monitoring logs in real-time, while find allows for granular searches based on metadata like size or name.",
+      "bullets": [
+        "Use cat for small files and less for paginated viewing of large files",
+        "Monitor live log updates using tail -f to see new entries as they happen",
+        "Search for files by name, size, or modification time using the find command"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 4,
+      "code": "# View the last 5 lines of a log file\ntail -n 5 /var/log/syslog\n\n# Find files larger than 100MB in the current directory\nfind . -type f -size +100M\n\n# Search for a file by name in the home directory\nfind /home/user -name \"config.json\"",
+      "codeLanguage": "bash",
+      "output": "[syslog output lines]\n./large_backup.zip\n/home/user/projects/config.json",
+      "proTip": "Use 'grep' in combination with 'find' or 'cat' to filter for specific text patterns within files to narrow down your search results.",
+      "hash": "9cfe12f9a1ce",
+      "sectionOrder": 1,
+      "order": 3
+    },
+    {
       "id": "linux_004",
       "section": "Permissions, Users & Processes",
       "sectionOrder": 2,
@@ -103,6 +123,26 @@
       "output": "node    12345 runner   21u  IPv4  0x1234  TCP *:3000 (LISTEN)",
       "proTip": "Try kill (SIGTERM) before kill -9 (SIGKILL) so servers can flush logs and release temp files cleanly.",
       "hash": "linux005proc"
+    },
+    {
+      "id": "learn_linux_guide_012",
+      "section": "Permissions, Users & Processes",
+      "title": "Processes & Ports (ps, top, lsof, kill)",
+      "summary": "Managing a Linux system involves monitoring running programs and the network ports they occupy. You can identify resource-heavy processes with top and terminate unresponsive ones using kill or kill -9 after identifying their Process ID (PID).",
+      "bullets": [
+        "List all active processes and their PIDs using ps aux or top",
+        "Identify which process is listening on a specific port using lsof -i",
+        "Gracefully stop a process with kill [PID] or force it with kill -9"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 5,
+      "code": "# Find the process ID (PID) using port 8080\nlsof -i :8080\n\n# Kill the process (assuming PID is 1234)\nkill 1234\n\n# View real-time CPU and memory usage\ntop -n 1 -b | head -n 10",
+      "codeLanguage": "bash",
+      "output": "COMMAND  PID  USER   FD   TYPE DEVICE SIZE/OFF NODE NAME\nnode    1234 user   13u  IPv4  12345      0t0  TCP *:8080 (LISTEN)",
+      "proTip": "Always try a standard 'kill' (SIGTERM) before 'kill -9' (SIGKILL) to allow the process to save data and close files properly.",
+      "hash": "c134ca41d9c2",
+      "sectionOrder": 2,
+      "order": 2
     },
     {
       "id": "linux_006",
@@ -165,6 +205,26 @@
       "hash": "linux008curl"
     },
     {
+      "id": "learn_linux_guide_014",
+      "section": "Text Processing, Networking & Scripting",
+      "title": "Networking & APIs (curl, ssh, scp, ss)",
+      "summary": "Linux networking tools allow you to interact with remote servers and web APIs directly from the command line. curl is the standard for HTTP requests, while ssh and scp provide secure remote access and file transfers using encrypted channels.",
+      "bullets": [
+        "Test REST API endpoints and download files using curl commands",
+        "Securely log into remote servers using SSH keys instead of passwords",
+        "Check active network connections and listening ports with the ss utility"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 5,
+      "code": "# Send a GET request to an API\ncurl -i https://jsonplaceholder.typicode.com/posts/1\n\n# Copy a file to a remote server\nscp local_file.txt user@remote-host:/path/to/destination\n\n# List all listening TCP ports\nss -tln",
+      "codeLanguage": "bash",
+      "output": "HTTP/1.1 200 OK\n{ \"userId\": 1, \"id\": 1, \"title\": \"...\", \"body\": \"...\" }\nState  Recv-Q  Send-Q  Local Address:Port\nLISTEN 0       128     0.0.0.0:22",
+      "proTip": "Use 'ssh-copy-id' to easily install your public key on a remote server for secure, passwordless authentication.",
+      "hash": "ee7bab886daf",
+      "sectionOrder": 3,
+      "order": 2
+    },
+    {
       "id": "linux_009",
       "section": "Text Processing, Networking & Scripting",
       "sectionOrder": 3,
@@ -183,6 +243,188 @@
       "output": "Starting suite...\nAll checks passed!",
       "proTip": "Always quote variables in bash (\"$VAR\") to avoid word-splitting bugs when paths contain spaces.",
       "hash": "linux009bash"
+    },
+    {
+      "id": "learn_linux_guide_016",
+      "section": "Advanced Text Processing",
+      "title": "Stream Editing with sed",
+      "summary": "The sed (Stream Editor) utility is a powerful tool for parsing and transforming text in a pipeline or directly within files. It excels at automated search-and-replace operations using regular expressions without needing to open a text editor.",
+      "bullets": [
+        "Replace occurrences of a string globally in a file using the 's' command",
+        "Delete specific lines or ranges of lines based on patterns or line numbers",
+        "Modify files in-place using the -i flag to save changes directly to the source"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 6,
+      "code": "# Replace 'localhost' with '127.0.0.1' in config.txt and save changes\nsed -i 's/localhost/127.0.0.1/g' config.txt\n\n# Delete the first line of a file\nsed '1d' data.csv\n\n# Replace only the first occurrence of 'error' with 'WARNING'\necho \"error: disk full. error: check logs.\" | sed 's/error/WARNING/'",
+      "codeLanguage": "bash",
+      "output": "WARNING: disk full. error: check logs.",
+      "proTip": "When using 'sed -i' on macOS, you must provide an empty string extension like 'sed -i \"\"' to avoid syntax errors.",
+      "hash": "e4a55c633b60",
+      "sectionOrder": 4,
+      "order": 1
+    },
+    {
+      "id": "learn_linux_guide_018",
+      "section": "Advanced Text Processing",
+      "title": "Data Extraction with awk",
+      "summary": "awk is a powerful pattern-scanning and processing language used for manipulating data and generating reports. It treats files as a series of records and fields, making it ideal for processing structured text like CSVs or system logs.",
+      "bullets": [
+        "Uses $1, $2, etc., to reference specific columns in a file",
+        "Supports conditional logic to filter rows based on specific criteria",
+        "Can perform arithmetic operations and format output with printf",
+        "Operates line-by-line without loading the entire file into memory"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "echo \"Alice 25\\nBob 30\\nCharlie 22\" | awk '$2 > 24 {print $1 \" is over 24 years old\"}'",
+      "codeLanguage": "bash",
+      "output": "Alice is over 24 years old\nBob is over 24 years old",
+      "proTip": "Use the -F flag to specify a custom field separator, such as -F',' for CSV files.",
+      "hash": "3c1ba7529d9e",
+      "sectionOrder": 4,
+      "order": 2
+    },
+    {
+      "id": "learn_linux_guide_020",
+      "section": "Advanced Text Processing",
+      "title": "Terminal Editors: Vim & Nano",
+      "summary": "Terminal-based text editors allow you to modify configuration files and scripts directly from the command line. While Nano is user-friendly and intuitive, Vim offers powerful modal editing capabilities for high-speed text manipulation.",
+      "bullets": [
+        "Nano uses simple Ctrl-based shortcuts displayed at the bottom of the screen",
+        "Vim operates in modes: Normal (navigation), Insert (typing), and Command (saving/quitting)",
+        "Press 'i' to enter Insert mode in Vim and 'Esc' to return to Normal mode",
+        "Save and exit Vim by typing :wq in Command mode"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "# To edit a file with nano:\nnano config.txt\n\n# To edit with vim and save:\nvim script.sh\n# (Inside Vim: press i, type text, press Esc, type :wq, press Enter)",
+      "codeLanguage": "bash",
+      "proTip": "If you get stuck in Vim, press Esc several times and type :q! to quit without saving changes.",
+      "hash": "ee1fb9e807f8",
+      "sectionOrder": 4,
+      "order": 3
+    },
+    {
+      "id": "learn_linux_guide_022",
+      "section": "System Maintenance & Logs",
+      "title": "Package Management",
+      "summary": "Package managers automate the process of installing, upgrading, configuring, and removing software on Linux distributions. They handle dependencies automatically, ensuring that all required libraries are present for a program to run.",
+      "bullets": [
+        "Debian-based systems (Ubuntu) use 'apt' for high-level package operations",
+        "RHEL-based systems (CentOS/Fedora) use 'yum' or 'dnf' for management",
+        "Always run 'update' before 'upgrade' to refresh the local package index",
+        "Use 'search' to find available software packages in the official repositories"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 4,
+      "code": "sudo apt update && sudo apt install -y htop\nsudo apt remove htop\nsudo apt autoremove",
+      "codeLanguage": "bash",
+      "output": "Reading package lists... Done\nBuilding dependency tree... Done\n...htop is already the newest version.",
+      "proTip": "Use 'autoremove' regularly to clean up orphaned dependencies that are no longer needed by any installed software.",
+      "hash": "f06077bdeddf",
+      "sectionOrder": 5,
+      "order": 1
+    },
+    {
+      "id": "learn_linux_guide_024",
+      "section": "System Maintenance & Logs",
+      "title": "Disk Usage Analysis",
+      "summary": "Monitoring disk space is crucial for system stability, as a full disk can cause services to crash. Tools like df and du provide insights into filesystem capacity and specific directory sizes.",
+      "bullets": [
+        "'df -h' shows the total capacity and available space of all mounted filesystems",
+        "'du -sh' provides the total size of a specific directory in human-readable format",
+        "The 'sort' command can be piped with 'du' to find the largest files in a folder",
+        "Disk quotas can be implemented to limit the amount of space specific users consume"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "df -h /home\ndu -sh /var/log\ndu -ah /tmp | sort -rh | head -n 5",
+      "codeLanguage": "bash",
+      "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        50G   20G   28G  42% /home\n1.2G    /var/log",
+      "proTip": "Use the -h flag with disk commands to display sizes in GB and MB instead of raw blocks.",
+      "hash": "c9c4e515a552",
+      "sectionOrder": 5,
+      "order": 2
+    },
+    {
+      "id": "learn_linux_guide_026",
+      "section": "System Maintenance & Logs",
+      "title": "System Logs with journalctl",
+      "summary": "The journalctl command is the primary tool for querying and displaying logs from systemd's journal. It centralizes logs from the kernel, services, and boot process, allowing for powerful filtering by time, priority, or specific service.",
+      "bullets": [
+        "Use -u to filter logs for a specific service unit like nginx or sshd",
+        "Filter by time using --since and --until flags with human-readable strings",
+        "View kernel messages specifically with the -k flag for hardware debugging"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 4,
+      "code": "journalctl -u ssh --since \"2023-10-01\" --until \"2023-10-02 12:00:00\" -p err",
+      "codeLanguage": "bash",
+      "output": "-- Logs begin at Sun 2023-10-01 00:00:01 UTC. --\nOct 01 14:20:10 server sshd[1234]: error: PAM: Authentication failure",
+      "proTip": "Use the -f flag to follow logs in real-time, which is essential for debugging live service issues as they happen.",
+      "hash": "d4d2cf19fc1e",
+      "sectionOrder": 5,
+      "order": 3
+    },
+    {
+      "id": "learn_linux_guide_028",
+      "section": "Automation & Customization",
+      "title": "Task Scheduling with Cron",
+      "summary": "Cron is a time-based job scheduler in Unix-like operating systems that enables users to run scripts or commands automatically at specific intervals. It uses a crontab file where each line represents a scheduled task defined by five time fields.",
+      "bullets": [
+        "The five fields represent: minute, hour, day of month, month, and day of week",
+        "Use crontab -e to edit the current user's schedule and crontab -l to list it",
+        "Redirect output to a file or /dev/null to manage background job logs"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 5,
+      "code": "0 2 * * 1-5 /home/user/scripts/backup.sh >> /var/log/backup.log 2>&1",
+      "codeLanguage": "bash",
+      "proTip": "Always use absolute paths for commands and scripts in crontab because the cron environment has a very limited PATH variable compared to your shell.",
+      "hash": "9c7c68d43bbd",
+      "sectionOrder": 6,
+      "order": 1
+    },
+    {
+      "id": "learn_linux_guide_030",
+      "section": "Automation & Customization",
+      "title": "Shell Aliases & Customization",
+      "summary": "Aliases allow you to create short, memorable names for long or complex commands, significantly speeding up your terminal workflow. By adding these to your .bashrc or .zshrc file, you can make these shortcuts permanent and customize your command prompt (PS1).",
+      "bullets": [
+        "Define aliases using the syntax: alias name='command'",
+        "Modify the PS1 variable to change the colors and information shown in your prompt",
+        "Reload your configuration using the source command after making changes to the file"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "alias ll='ls -lah --color=auto'\nalias update='sudo apt update && sudo apt upgrade -y'\nexport PS1=\"\\[\\e[32m\\]\\u@\\h \\[\\e[34m\\]\\w \\$ \\[\\e[0m\\]\"",
+      "codeLanguage": "bash",
+      "output": "user@linux-host ~/documents $",
+      "proTip": "Avoid naming aliases after existing system commands unless you intend to override them; use the 'type' command to check if a name is already in use.",
+      "hash": "2dd06e375187",
+      "sectionOrder": 6,
+      "order": 2
+    },
+    {
+      "id": "learn_linux_guide_032",
+      "section": "Automation & Customization",
+      "title": "Archive & Compression",
+      "summary": "Archiving bundles multiple files into one (tar), while compression reduces the file size (gzip, bzip2). The tar utility is the standard tool for creating 'tarballs', which are often compressed simultaneously to save disk space and bandwidth.",
+      "bullets": [
+        "Use -c to create, -x to extract, and -v for verbose output to see progress",
+        "The -z flag applies gzip compression, while -j applies bzip2 for higher compression",
+        "The -f flag must always come last in the options string as it specifies the filename"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 4,
+      "code": "tar -czvf logs_backup.tar.gz /var/log/nginx\ntar -xzvf logs_backup.tar.gz -C /tmp/restored_logs",
+      "codeLanguage": "bash",
+      "output": "/var/log/nginx/\n/var/log/nginx/access.log\n/var/log/nginx/error.log",
+      "proTip": "Always use the -t flag (e.g., tar -tf archive.tar.gz) to list the contents of an archive before extracting it to avoid accidentally overwriting files.",
+      "hash": "5d8e8c116d7f",
+      "sectionOrder": 6,
+      "order": 3
     }
   ]
 }
