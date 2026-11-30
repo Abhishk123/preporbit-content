@@ -89,7 +89,7 @@ export function cleanAndValidateLesson(raw) {
   if (title.length < 4 || title.length > 90) {
     errors.push(`Invalid title length (${title.length})`);
   }
-  if (/(?:^RUN\s|\b(?:using|from|the|in|for|of|with|and|to|or|a|an)$)/i.test(title)) {
+  if (/(?:^RUN\s|\s(?:using|from|the|for|with|and|to|or|a|an)$)/i.test(title)) {
     errors.push(`Fragmented/incomplete title: "${title}"`);
   }
   if (summary.length < 30) {
