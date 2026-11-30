@@ -395,6 +395,30 @@
       }
     }
 
+    function autoSelectModuleForPath(folderPath) {
+      const p = String(folderPath || '').toLowerCase();
+      const map = [
+        ['01 -', 'learn_linux_guide'],
+        ['02 -', 'learn_git_actions_guide'],
+        ['03 -', 'learn_js_guide'],
+        ['04 -', 'learn_ts_angular_guide'],
+        ['05 -', 'learn_node_api_guide'],
+        ['06 -', 'learn_sql_db_guide'],
+        ['07 -', 'learn_playwright_js_guide'],
+        ['08 -', 'learn_docker_aws_guide'],
+        ['09 -', 'learn_ai_roadmap_guide'],
+      ];
+      for (const [prefix, targetId] of map) {
+        if (p.includes(prefix)) {
+          if (modSelect.value !== targetId) {
+            modSelect.value = targetId;
+            loadItems();
+          }
+          break;
+        }
+      }
+    }
+
     async function browseFolder(customDir) {
       if (!IS_LOCAL) return;
       const dirInput = document.getElementById('pdfDir');
@@ -404,6 +428,7 @@
       if (!res.ok) return log(data.error || 'Unable to list folder');
 
       dirInput.value = data.dir;
+      autoSelectModuleForPath(data.dir);
       const subSelect = document.getElementById('subfolderSelect');
       subSelect.replaceChildren();
 
