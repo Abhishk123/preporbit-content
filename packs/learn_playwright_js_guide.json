@@ -2,7 +2,7 @@
   "id": "learn_playwright_js_guide",
   "title": "Playwright with JavaScript",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T06:00:00Z",
+  "updatedAt": "2026-11-30T07:43:19.013Z",
   "lessons": [
     {
       "id": "pw_001",
@@ -125,6 +125,25 @@
       "hash": "pw006auth"
     },
     {
+      "id": "pw_010",
+      "section": "Framework Design & Patterns",
+      "sectionOrder": 2,
+      "order": 4,
+      "title": "API-First Test Data Seeding",
+      "summary": "Instead of creating users or orders slowly through UI forms before every test, use Playwright request.post() to seed backend test state in ~50ms, then open the browser only for the target user journey.",
+      "bullets": [
+        "Cuts E2E suite runtime dramatically and eliminates unrelated UI setup flakiness",
+        "Clean up seeded test data in fixture teardown when needed",
+        "Combine with storageState for near-instant authenticated tests"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "test('order appears in history', async ({ page, request }) => {\n  const res = await request.post('/api/orders', { data: { item: 'Pro', qty: 1 } });\n  const { id } = await res.json();\n  await page.goto(`/orders/${id}`);\n  await expect(page.getByText('Pro')).toBeVisible();\n});",
+      "codeLanguage": "javascript",
+      "proTip": "Reserve UI forms for 1 dedicated creation smoke test; seed all other tests via API.",
+      "hash": "a2fc4a8aa515"
+    },
+    {
       "id": "pw_007",
       "section": "API, Network & CI Debugging",
       "sectionOrder": 3,
@@ -183,6 +202,44 @@
       "output": "",
       "proTip": "Use --shard=1/4 in GitHub Actions matrix jobs to split a 20-minute suite across 4 runners in 5 minutes.",
       "hash": "pw009ci"
+    },
+    {
+      "id": "pw_011",
+      "section": "API, Network & CI Debugging",
+      "sectionOrder": 3,
+      "order": 4,
+      "title": "Accessibility & Visual Regression Testing",
+      "summary": "Playwright supports pixel-perfect visual regression with toHaveScreenshot() and automated WCAG accessibility audits using @axe-core/playwright inside the same test suite.",
+      "bullets": [
+        "toHaveScreenshot() compares current DOM rendering against committed baseline PNGs",
+        "Mask dynamic timestamps or avatars with mask: [page.locator(\".timestamp\")]",
+        "Run AxeBuilder({ page }).analyze() on key pages to catch contrast and ARIA issues early"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "await expect(page).toHaveScreenshot('dashboard.png', {\n  mask: [page.locator('.live-clock')],\n  maxDiffPixelRatio: 0.01,\n});",
+      "codeLanguage": "javascript",
+      "proTip": "Generate visual baselines inside Docker/Linux so font rendering matches your CI runner.",
+      "hash": "e0853163a11f"
+    },
+    {
+      "id": "pw_012",
+      "section": "API, Network & CI Debugging",
+      "sectionOrder": 3,
+      "order": 5,
+      "title": "Docker Chromium & /dev/shm Configuration",
+      "summary": "Chromium uses /dev/shm (shared memory) for inter-process communication. Docker containers default /dev/shm to 64MB, which causes random browser crashes on heavy pages unless configured properly.",
+      "bullets": [
+        "Run containers with --ipc=host or --shm-size=2gb",
+        "Use official mcr.microsoft.com/playwright Docker images matching your package.json version",
+        "Combine with --shard=1/4 in GitHub Actions for fast parallel execution"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 3,
+      "code": "docker run --rm --ipc=host -v $(pwd):/work -w /work mcr.microsoft.com/playwright:v1.49.0-noble npx playwright test",
+      "codeLanguage": "bash",
+      "proTip": "In docker-compose.yml, add shm_size: \"2gb\" to your playwright service to prevent tab crashes.",
+      "hash": "c9a8febb129f"
     }
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "name": "preporbit-content",
+  "version": "1.0.0",
+  "description": "This repository powers **Over-the-Air (OTA)** exam questions and study modules for **PrepOrbit**—with **zero backend server required**.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pdf-parse": "^2.4.5"
+  }
+}

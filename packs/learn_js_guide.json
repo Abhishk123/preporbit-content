@@ -1521,24 +1521,6 @@
       "hash": "bf0b40975db0"
     },
     {
-      "id": "learn_js_guide_077",
-      "section": "Granular Function Patterns",
-      "title": "IIFE (Immediately Invoked Function Expressions)",
-      "summary": "An IIFE is a JavaScript function that runs as soon as it is defined. Historically, it was the primary method for creating private scopes and implementing the Module Pattern, ensuring that internal variables do not leak into the global namespace.",
-      "bullets": [
-        "Defined using a function expression wrapped in parentheses followed by () to execute it",
-        "Variables declared inside an IIFE cannot be accessed from the outside world",
-        "Useful for one-time initialization logic or creating closures with private state"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 4,
-      "code": "const counter = (function() {\n  let privateCount = 0;\n  return {\n    increment: () => ++privateCount,\n    getValue: () => privateCount\n  };\n})();\nconsole.log(counter.increment());\nconsole.log(typeof privateCount);",
-      "codeLanguage": "javascript",
-      "output": "1\nundefined",
-      "proTip": "While ES Modules have largely replaced IIFEs for file-level scoping, IIFEs are still useful for executing async code at the top level of a script.",
-      "hash": "0221c7c52458"
-    },
-    {
       "id": "learn_js_guide_079",
       "section": "Granular Function Patterns",
       "title": "Callback Functions and Higher-Order Logic",
