@@ -1,0 +1,188 @@
+{
+  "id": "learn_git_actions_guide",
+  "title": "Git & GitHub Actions (CI/CD)",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-30T06:00:00Z",
+  "lessons": [
+    {
+      "id": "git_001",
+      "section": "Git Fundamentals",
+      "sectionOrder": 1,
+      "order": 1,
+      "title": "Repository Lifecycle (init, status, add, commit)",
+      "summary": "Git tracks changes across three areas: Working Directory, Staging Area (index), and Repository history. Staging lets you craft clean, atomic commits containing only related changes.",
+      "bullets": [
+        "git status shows modified, staged, and untracked files",
+        "git add -p lets you stage specific hunks interactively",
+        "Write clear imperative commit messages (e.g. 'feat: add login Playwright test')"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "git status\ngit add tests/login.spec.js\ngit commit -m \"test: add login smoke test\"",
+      "codeLanguage": "bash",
+      "output": "[main 4a1b2c3] test: add login smoke test\n 1 file changed, 24 insertions(+)",
+      "proTip": "Always check git diff --staged before committing so debug console.logs or .env files never slip in.",
+      "hash": "git001lifecycle"
+    },
+    {
+      "id": "git_002",
+      "section": "Git Fundamentals",
+      "sectionOrder": 1,
+      "order": 2,
+      "title": "Branching & Merging",
+      "summary": "Branches let you build features or write new test suites in isolation without breaking main. Modern Git uses git switch to create and move between branches cleanly.",
+      "bullets": [
+        "git switch -c feat/checkout creates and switches to a new branch",
+        "git merge combines another branch into your current branch",
+        "Delete merged feature branches locally and remotely to keep the repo tidy"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "git switch -c feat/api-tests\n# work & commit...\ngit switch main\ngit merge feat/api-tests\ngit branch -d feat/api-tests",
+      "codeLanguage": "bash",
+      "output": "Switched to a new branch 'feat/api-tests'\nUpdating 4a1b2c3..9f8e7d6\nFast-forward",
+      "proTip": "Pull the latest main before branching so you start from up-to-date code and avoid avoidable conflicts.",
+      "hash": "git002branch"
+    },
+    {
+      "id": "git_003",
+      "section": "Git Fundamentals",
+      "sectionOrder": 1,
+      "order": 3,
+      "title": "Undoing Changes (restore, reset, revert, stash)",
+      "summary": "Knowing how to undo safely saves hours. Use git restore for uncommitted files, git stash to shelve work temporarily, and git revert to undo a pushed commit without rewriting shared history.",
+      "bullets": [
+        "git restore <file> discards uncommitted working tree edits",
+        "git stash push -m 'wip' saves local changes cleanly before switching branches",
+        "git revert <sha> creates a new inverse commit — safe for shared branches like main"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "git stash push -m \"wip: cart test\"\ngit switch main\ngit switch feat/cart\ngit stash pop",
+      "codeLanguage": "bash",
+      "output": "Saved working directory and index state On feat/cart: wip: cart test\nDropped refs/stash@{0}",
+      "proTip": "Never run git reset --hard on a shared branch after pushing; use git revert instead.",
+      "hash": "git003undo"
+    },
+    {
+      "id": "git_004",
+      "section": "Collaboration & Advanced Git",
+      "sectionOrder": 2,
+      "order": 1,
+      "title": "Rebase, Cherry-Pick & Resolving Conflicts",
+      "summary": "Rebasing replays your feature commits on top of the latest main for a clean linear history. Cherry-pick copies a single commit from another branch without merging everything.",
+      "bullets": [
+        "git pull --rebase avoids noisy merge commits when syncing your branch",
+        "During a conflict, edit the <<<< ==== >>>> markers, then git add and git rebase --continue",
+        "git cherry-pick <sha> applies one specific hotfix commit to another branch"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "git fetch origin\ngit rebase origin/main\n# after resolving any conflict:\ngit add .\ngit rebase --continue",
+      "codeLanguage": "bash",
+      "output": "Successfully rebased and updated refs/heads/feat/api-tests.",
+      "proTip": "Run git rebase --abort anytime during a messy rebase to return safely to how things were before.",
+      "hash": "git004rebase"
+    },
+    {
+      "id": "git_005",
+      "section": "Collaboration & Advanced Git",
+      "sectionOrder": 2,
+      "order": 2,
+      "title": "Pull Requests & Code Review Best Practices",
+      "summary": "Pull Requests (PRs) trigger automated CI checks and peer review before code lands on main. Small, focused PRs get reviewed faster and cause fewer regressions.",
+      "bullets": [
+        "Keep PRs focused on one feature or bugfix",
+        "Include test results or screenshots in the PR description",
+        "Enable branch protection rules on main requiring passing CI checks"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "git push -u origin feat/api-tests\ngh pr create --title \"test: add checkout API tests\" --body \"Covers 200 and 400 flows\"",
+      "codeLanguage": "bash",
+      "output": "https://github.com/org/repo/pull/42",
+      "proTip": "Review your own PR diff on GitHub first — you will catch 80% of stray comments and formatting issues before anyone else sees them.",
+      "hash": "git005pr"
+    },
+    {
+      "id": "git_006",
+      "section": "GitHub Actions CI/CD",
+      "sectionOrder": 3,
+      "order": 1,
+      "title": "Workflow YAML Anatomy (on, jobs, steps)",
+      "summary": "GitHub Actions workflows live in .github/workflows/*.yml. Each workflow defines triggers (on), one or more runner jobs (jobs), and sequential commands or reusable actions (steps).",
+      "bullets": [
+        "on: [push, pull_request] runs automatically on code changes",
+        "schedule: cron runs nightly regressions; workflow_dispatch adds a manual Run button",
+        "runs-on: ubuntu-latest provisions a fresh Linux VM per job"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "name: CI\non:\n  push:\n    branches: [main]\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 20\n      - run: npm ci && npm test",
+      "codeLanguage": "yaml",
+      "output": "",
+      "proTip": "Use npm ci instead of npm install in CI — it is faster and strictly respects package-lock.json.",
+      "hash": "git006yaml"
+    },
+    {
+      "id": "git_007",
+      "section": "GitHub Actions CI/CD",
+      "sectionOrder": 3,
+      "order": 2,
+      "title": "Secrets, Environment Variables & Permissions",
+      "summary": "Never commit API keys or test credentials into YAML files. Store them in Repository Secrets and inject them via ${{ secrets.NAME }} with minimal job permissions.",
+      "bullets": [
+        "Set permissions: contents: read by default (least privilege)",
+        "Use contents: write only when a workflow needs to commit back to the repo",
+        "Reference secrets via env: inside the specific step that needs them"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "permissions:\n  contents: read\nsteps:\n  - name: Run API tests\n    env:\n      API_KEY: ${{ secrets.STAGING_API_KEY }}\n    run: npx playwright test",
+      "codeLanguage": "yaml",
+      "output": "",
+      "proTip": "For pull_request workflows from forks, GitHub intentionally blocks repository secrets for security.",
+      "hash": "git007secrets"
+    },
+    {
+      "id": "git_008",
+      "section": "GitHub Actions CI/CD",
+      "sectionOrder": 3,
+      "order": 3,
+      "title": "Caching, Matrix Builds & Artifacts",
+      "summary": "Speed up CI by caching dependencies and running OS/browser combinations in parallel with strategy.matrix. Always upload Playwright HTML reports and traces as artifacts on failure.",
+      "bullets": [
+        "actions/setup-node with cache: 'npm' speeds up installs dramatically",
+        "if: always() ensures test reports upload even when tests fail",
+        "strategy.matrix runs multiple shards or browsers concurrently"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "- uses: actions/upload-artifact@v4\n  if: ${{ !cancelled() }}\n  with:\n    name: playwright-report\n    path: playwright-report/\n    retention-days: 14",
+      "codeLanguage": "yaml",
+      "output": "",
+      "proTip": "Use if: ${{ !cancelled() }} so reports are uploaded on both pass and fail, without wasting storage on cancelled runs.",
+      "hash": "git008artifacts"
+    },
+    {
+      "id": "git_009",
+      "section": "GitHub Actions CI/CD",
+      "sectionOrder": 3,
+      "order": 4,
+      "title": "Automated Test & Scheduled Pipelines",
+      "summary": "Combine PR smoke tests with nightly full-regression cron schedules and $GITHUB_STEP_SUMMARY markdown reports so the team gets instant visibility on every run.",
+      "bullets": [
+        "Run fast smoke tests on every PR; full E2E suite on nightly cron",
+        "Write markdown tables to $GITHUB_STEP_SUMMARY for clean run dashboards",
+        "Fail the pipeline early on lint/typecheck before booting browsers"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 3,
+      "code": "on:\n  pull_request:\n  schedule:\n    - cron: '0 2 * * *'\nsteps:\n  - run: npx playwright install --with-deps chromium\n  - run: npx playwright test --project=chromium",
+      "codeLanguage": "yaml",
+      "output": "",
+      "proTip": "Install only the browser you test (e.g. chromium) in CI instead of all 3 browsers to save 1-2 minutes per run.",
+      "hash": "git009pipelines"
+    }
+  ]
+}

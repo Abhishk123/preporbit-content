@@ -1,0 +1,30 @@
+{
+  "id": "learn_linux_guide",
+  "title": "Linux Essentials for Automation & Devs",
+  "sections": [
+    {
+      "section": "Filesystem & Navigation",
+      "topics": [
+        { "title": "Directory Structure & Navigation (pwd, ls, cd)", "hint": "absolute vs relative paths, hidden files" },
+        { "title": "File Operations (cp, mv, rm, mkdir, touch)", "hint": "recursive copy, safe delete, wildcards" },
+        { "title": "Viewing & Searching Files (cat, less, head, tail, find)", "hint": "tail -f for live logs, find by name/size" }
+      ]
+    },
+    {
+      "section": "Permissions, Users & Processes",
+      "topics": [
+        { "title": "File Permissions & Ownership (chmod, chown)", "hint": "rwx, numeric 755/644, executable scripts" },
+        { "title": "Processes & Ports (ps, top, lsof, kill)", "hint": "finding what process uses a port and stopping it" },
+        { "title": "Environment Variables & PATH", "hint": "export, ~/.bashrc, env, dotenv in CI/CD" }
+      ]
+    },
+    {
+      "section": "Text Processing, Networking & Scripting",
+      "topics": [
+        { "title": "Pipes, Redirection & grep", "hint": "|, >, >>, 2>&1, searching logs with grep -rn" },
+        { "title": "Networking & APIs (curl, ssh, scp, ss)", "hint": "testing endpoints with curl, SSH keys" },
+        { "title": "Bash Scripting for Automation", "hint": "shebang, exit codes $?, loops, conditionals" }
+      ]
+    }
+  ]
+}

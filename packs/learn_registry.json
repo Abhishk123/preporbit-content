@@ -15,11 +15,51 @@
     {
       "id": "learn_js_guide",
       "title": "JavaScript Complete Guide",
-      "subtitle": "Closures, Async/Await, Array methods & copyable code examples",
+      "subtitle": "Basic to Advanced: Functions, Closures, Async/Await & Patterns",
       "category": "Programming & Coding",
       "icon": "code",
       "isBundled": false,
       "assetPath": "assets/packs/learn_js_guide.json",
+      "status": "active"
+    },
+    {
+      "id": "learn_playwright_js_guide",
+      "title": "Playwright with JavaScript",
+      "subtitle": "Locators, POM, API mocking, Fixtures, Auth & Trace Viewer",
+      "category": "Automation & DevOps",
+      "icon": "playwright",
+      "isBundled": false,
+      "assetPath": "assets/packs/learn_playwright_js_guide.json",
+      "status": "active"
+    },
+    {
+      "id": "learn_linux_guide",
+      "title": "Linux Essentials for Devs & QA",
+      "subtitle": "Filesystem, Permissions, Ports, grep, SSH & Bash Scripting",
+      "category": "Automation & DevOps",
+      "icon": "terminal",
+      "isBundled": false,
+      "assetPath": "assets/packs/learn_linux_guide.json",
+      "status": "active"
+    },
+    {
+      "id": "learn_git_actions_guide",
+      "title": "Git & GitHub Actions (CI/CD)",
+      "subtitle": "Branching, Rebase, Workflows, Secrets, Matrix & CI Pipelines",
+      "category": "Automation & DevOps",
+      "icon": "git",
+      "isBundled": false,
+      "assetPath": "assets/packs/learn_git_actions_guide.json",
+      "status": "active"
+    },
+    {
+      "id": "learn_ai_roadmap_guide",
+      "title": "AI Engineering & Automation Roadmap",
+      "subtitle": "Prompts, Tool Calling, RAG, Agents, MCP & Interview Prep",
+      "category": "AI & Future Skills",
+      "icon": "ai",
+      "isBundled": false,
+      "assetPath": "assets/packs/learn_ai_roadmap_guide.json",
       "status": "active"
     },
     {

@@ -1,0 +1,30 @@
+{
+  "id": "learn_playwright_js_guide",
+  "title": "Playwright with JavaScript",
+  "sections": [
+    {
+      "section": "Setup & Architecture",
+      "topics": [
+        { "title": "Playwright Architecture & Project Setup", "hint": "browser contexts, pages, npm init playwright" },
+        { "title": "Locators & Auto-Waiting", "hint": "getByRole, getByText, getByTestId, why avoid sleep" },
+        { "title": "Web-First Assertions (expect)", "hint": "toBeVisible, toHaveText, toHaveURL auto-retry" }
+      ]
+    },
+    {
+      "section": "Framework Design & Patterns",
+      "topics": [
+        { "title": "Page Object Model (POM) in JS", "hint": "clean page classes, reusable actions & locators" },
+        { "title": "Custom Fixtures & Test Hooks", "hint": "test.extend, beforeEach, authenticated page fixture" },
+        { "title": "Authentication State Reuse (storageState)", "hint": "login once, reuse cookies/localStorage across tests" }
+      ]
+    },
+    {
+      "section": "API, Network & CI Debugging",
+      "topics": [
+        { "title": "API Testing & Network Mocking (page.route)", "hint": "request fixture, intercepting & mocking JSON responses" },
+        { "title": "Handling Popups, Frames & File Uploads", "hint": "frameLocator, waitForEvent('popup'), setInputFiles" },
+        { "title": "Parallelism, Retries & Trace Viewer", "hint": "workers, trace: on-first-retry, HTML reporter in CI" }
+      ]
+    }
+  ]
+}

@@ -517,6 +517,48 @@ async function main() {
     added++;
   }
 
+  if (kind === 'learn' && args.menu) {
+    const menuPath = path.resolve(ROOT_DIR, args.menu);
+    if (fs.existsSync(menuPath)) {
+      const menu = JSON.parse(fs.readFileSync(menuPath, 'utf8'));
+      const sectionOrderMap = new Map();
+      const topicOrderMap = new Map();
+      (menu.sections ?? []).forEach((sec, sIdx) => {
+        const secKey = String(sec.section ?? '').toLowerCase().trim();
+        sectionOrderMap.set(secKey, sIdx + 1);
+        (sec.topics ?? []).forEach((t, tIdx) => {
+          const title = typeof t === 'string' ? t : t.title;
+          if (title) {
+            topicOrderMap.set(title.toLowerCase().trim(), {
+              section: sec.section,
+              sectionOrder: sIdx + 1,
+              order: tIdx + 1,
+            });
+          }
+        });
+      });
+
+      existingList.forEach((lesson, idx) => {
+        const tInfo = topicOrderMap.get(String(lesson.title ?? '').toLowerCase().trim());
+        if (tInfo) {
+          lesson.section = tInfo.section;
+          lesson.sectionOrder = tInfo.sectionOrder;
+          lesson.order = tInfo.order;
+        } else {
+          const secKey = String(lesson.section ?? '').toLowerCase().trim();
+          lesson.sectionOrder = sectionOrderMap.get(secKey) ?? 999;
+          lesson.order = lesson.order ?? (1000 + idx);
+        }
+      });
+
+      existingList.sort((a, b) => {
+        const sDiff = (a.sectionOrder ?? 999) - (b.sectionOrder ?? 999);
+        if (sDiff !== 0) return sDiff;
+        return (a.order ?? 999) - (b.order ?? 999);
+      });
+    }
+  }
+
   existing[listKey] = existingList;
   existing.updatedAt = new Date().toISOString();
   fs.writeFileSync(targetPath, JSON.stringify(existing, null, 2) + '\n', 'utf8');

@@ -1,0 +1,208 @@
+{
+  "id": "learn_ai_roadmap_guide",
+  "title": "AI Engineering & Automation Roadmap",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-30T06:00:00Z",
+  "lessons": [
+    {
+      "id": "ai_001",
+      "section": "AI & LLM Foundations",
+      "sectionOrder": 1,
+      "order": 1,
+      "title": "How LLMs Work: Tokens, Context & Temperature",
+      "summary": "Large Language Models predict the next token given a prompt. Tokens are word pieces (~4 characters in English), the context window is the total input + output limit, and temperature controls randomness.",
+      "bullets": [
+        "Lower temperature (0.0 - 0.2) gives deterministic, repeatable answers for automation & JSON",
+        "Higher temperature (0.7 - 1.0) increases creativity for brainstorming",
+        "Exceeding the context window truncates earlier instructions or causes higher cost/latency"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const config = {\n  model: 'gemini-3-flash',\n  generationConfig: {\n    temperature: 0.1,\n    responseMimeType: 'application/json',\n  },\n};\nconsole.log('Deterministic JSON mode:', config.generationConfig.temperature);",
+      "codeLanguage": "javascript",
+      "output": "Deterministic JSON mode: 0.1",
+      "proTip": "In test automation, data extraction, or CI bots, always use low temperature (0.0-0.2) and structured JSON output.",
+      "hash": "ai001tokens"
+    },
+    {
+      "id": "ai_002",
+      "section": "AI & LLM Foundations",
+      "sectionOrder": 1,
+      "order": 2,
+      "title": "Prompt Engineering Patterns for Developers",
+      "summary": "Great prompts treat the LLM like a strict API: define a clear Role, Task, Constraints, Input Data, and exact Output Schema. Providing 1-2 concrete examples (few-shot) dramatically improves formatting accuracy.",
+      "bullets": [
+        "Zero-shot: clear instruction with no examples (fast for simple tasks)",
+        "Few-shot: include 1-3 input/output examples to lock down tone & JSON structure",
+        "Structured output: specify exact JSON keys, types, and enum values"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const prompt = `Role: QA Engineer.\nTask: Convert the bug report into JSON.\nSchema: { \"severity\": \"low|medium|high\", \"steps\": string[] }\nBug: \"Checkout button freezes on mobile Safari.\"`;\nconsole.log(prompt.includes('Schema'));",
+      "codeLanguage": "javascript",
+      "output": "true",
+      "proTip": "Put static instructions first and variable user input at the end — it improves clarity and enables prompt caching.",
+      "hash": "ai002prompts"
+    },
+    {
+      "id": "ai_003",
+      "section": "AI & LLM Foundations",
+      "sectionOrder": 1,
+      "order": 3,
+      "title": "Hallucinations, Grounding & Verification",
+      "summary": "LLMs can confidently invent APIs, selectors, or facts when uncertain (hallucination). Never trust raw LLM output blindly in production — ground prompts with real source data and validate outputs deterministically in code.",
+      "bullets": [
+        "Grounding: pass actual DOM/logs/docs in the prompt and instruct 'only use provided context'",
+        "Deterministic verification: parse JSON, check schemas, and run syntax/AST checks",
+        "Fail-closed: reject invalid responses and retry or fall back safely"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "function verifyAiJson(raw) {\n  const parsed = JSON.parse(raw);\n  if (!Array.isArray(parsed.steps) || parsed.steps.length === 0) {\n    throw new Error('Invalid AI response: missing steps');\n  }\n  return parsed;\n}\nconsole.log(verifyAiJson('{\"steps\":[\"Open login\"]}'));",
+      "codeLanguage": "javascript",
+      "output": "{ steps: [ 'Open login' ] }",
+      "proTip": "In interviews, always mention separating 'probabilistic generation' (the LLM) from 'deterministic validation' (schema + code checks).",
+      "hash": "ai003grounding"
+    },
+    {
+      "id": "ai_004",
+      "section": "Applied AI Architecture",
+      "sectionOrder": 2,
+      "order": 1,
+      "title": "Function / Tool Calling with APIs",
+      "summary": "Tool calling lets an LLM request real actions — like querying a database, running a Playwright check, or fetching Jira tickets — by emitting structured function arguments that your code executes safely.",
+      "bullets": [
+        "You register tool schemas (name, description, JSON parameters)",
+        "The model returns a tool_call request; YOUR code executes the function and returns the result",
+        "Never execute destructive tools without validation or user confirmation"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const tools = {\n  getTestStatus: ({ suite }) => ({ suite, passed: 42, failed: 1 }),\n};\nconst call = { name: 'getTestStatus', args: { suite: 'smoke' } };\nconsole.log(tools[call.name](call.args));",
+      "codeLanguage": "javascript",
+      "output": "{ suite: 'smoke', passed: 42, failed: 1 }",
+      "proTip": "Keep tool schemas small and single-purpose with strict parameter descriptions so the model picks the right tool reliably.",
+      "hash": "ai004tools"
+    },
+    {
+      "id": "ai_005",
+      "section": "Applied AI Architecture",
+      "sectionOrder": 2,
+      "order": 2,
+      "title": "RAG: Embeddings, Chunking & Vector Search",
+      "summary": "Retrieval-Augmented Generation (RAG) solves the problem of private or up-to-date knowledge. Documents are split into chunks, converted into vector embeddings, and the top-k relevant chunks are injected into the prompt at query time.",
+      "bullets": [
+        "Chunking: split docs into 300-800 token pieces with slight overlap",
+        "Embeddings map text meaning to vectors so semantic search finds synonyms",
+        "Hybrid search (vector + keyword BM25) outperforms pure vector search on error codes & IDs"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "function chunkText(text, size = 200) {\n  const chunks = [];\n  for (let i = 0; i < text.length; i += size) {\n    chunks.push(text.slice(i, i + size));\n  }\n  return chunks;\n}\nconsole.log('Chunks:', chunkText('Playwright locator guide '.repeat(20)).length);",
+      "codeLanguage": "javascript",
+      "output": "Chunks: 3",
+      "proTip": "For codebases and error logs, combine keyword search (grep/BM25) with vector search because exact symbol names matter.",
+      "hash": "ai005rag"
+    },
+    {
+      "id": "ai_006",
+      "section": "Applied AI Architecture",
+      "sectionOrder": 2,
+      "order": 3,
+      "title": "AI Agents & Multi-Step Workflows",
+      "summary": "An AI Agent runs in a loop: Observe state -> Reason/Plan -> Call a Tool -> Inspect result -> Repeat until done. Good agent systems cap max iterations, handle retries, and log every step.",
+      "bullets": [
+        "Workflows use fixed code orchestration; Agents let the LLM choose the next step",
+        "Always enforce maxSteps / token budgets to prevent infinite loops",
+        "Use human-in-the-loop checkpoints before irreversible actions (deploy, delete, push)"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "async function runAgentLoop(maxSteps = 3) {\n  for (let step = 1; step <= maxSteps; step++) {\n    const done = step === 2;\n    console.log(`Step ${step}: done=${done}`);\n    if (done) return 'Completed';\n  }\n  return 'Max steps reached';\n}\nrunAgentLoop().then(console.log);",
+      "codeLanguage": "javascript",
+      "output": "Step 1: done=false\nStep 2: done=true\nCompleted",
+      "proTip": "Start with a deterministic workflow script first; only add an autonomous agent loop where dynamic decisions are truly needed.",
+      "hash": "ai006agents"
+    },
+    {
+      "id": "ai_007",
+      "section": "Applied AI Architecture",
+      "sectionOrder": 2,
+      "order": 4,
+      "title": "Model Context Protocol (MCP) Basics",
+      "summary": "MCP is an open standard that connects AI assistants (IDEs, agents) to external tools, databases, and browser/test runners through a uniform client-server protocol instead of custom one-off glue code.",
+      "bullets": [
+        "MCP Servers expose Tools (actions), Resources (read-only data), and Prompts",
+        "Write an MCP server once and reuse it across compatible AI clients",
+        "Great for exposing internal QA dashboards, Playwright runners, or Jira queries to agents"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 3,
+      "code": "const mcpToolDef = {\n  name: 'run_playwright_smoke',\n  description: 'Runs Playwright smoke suite and returns pass/fail summary',\n  inputSchema: { type: 'object', properties: { env: { type: 'string' } }, required: ['env'] },\n};\nconsole.log(mcpToolDef.name);",
+      "codeLanguage": "javascript",
+      "output": "run_playwright_smoke",
+      "proTip": "Keep MCP tool outputs concise and structured — dumping megabytes of raw HTML wastes the agent's context window.",
+      "hash": "ai007mcp"
+    },
+    {
+      "id": "ai_008",
+      "section": "AI for Test Automation & Interviews",
+      "sectionOrder": 3,
+      "order": 1,
+      "title": "AI-Assisted Test Generation & Self-Healing",
+      "summary": "Automation engineers use AI to turn PR diffs or specs into Playwright test drafts, summarize flaky CI failure traces, and suggest resilient getByRole locators when UI markup shifts.",
+      "bullets": [
+        "Feed DOM snapshot + user story to draft Page Objects and assertions faster",
+        "Always review and run AI-generated tests locally — never merge unverified tests",
+        "Use AI to triage CI failure logs and group duplicate root causes"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "function buildTriagePrompt(errorLog) {\n  return `Summarize the root cause in 2 lines and suggest 1 fix:\\n${errorLog}`;\n}\nconsole.log(buildTriagePrompt('TimeoutError: locator.click: #submit not visible'));",
+      "codeLanguage": "javascript",
+      "output": "Summarize the root cause in 2 lines and suggest 1 fix:\nTimeoutError: locator.click: #submit not visible",
+      "proTip": "Prefer stable data-testid and ARIA roles first; use AI self-healing only as a diagnostic fallback, not a crutch for bad selectors.",
+      "hash": "ai008qa"
+    },
+    {
+      "id": "ai_009",
+      "section": "AI for Test Automation & Interviews",
+      "sectionOrder": 3,
+      "order": 2,
+      "title": "Evaluating AI Outputs (Evals, Golden Sets & Guardrails)",
+      "summary": "Unlike traditional unit tests where 2 + 2 === 4, AI features need Evals: running your prompt/agent against a Golden Dataset of test cases and measuring schema validity, accuracy, latency, and cost.",
+      "bullets": [
+        "Code-based evals: JSON schema, regex, syntax check (fast & free)",
+        "LLM-as-a-Judge: use a stronger model with a rubric to grade open-ended answers",
+        "Track pass rate across prompt/model changes in CI before shipping"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 3,
+      "code": "const goldenCases = [\n  { input: '2+2', expected: '4', actual: '4' },\n  { input: 'capital of India', expected: 'New Delhi', actual: 'New Delhi' },\n];\nconst passRate = goldenCases.filter(c => c.actual === c.expected).length / goldenCases.length;\nconsole.log('Eval pass rate:', (passRate * 100) + '%');",
+      "codeLanguage": "javascript",
+      "output": "Eval pass rate: 100%",
+      "proTip": "In AI Automation interviews, knowing how to build an Eval suite (Golden Set + automated graders) sets you apart immediately.",
+      "hash": "ai009evals"
+    },
+    {
+      "id": "ai_010",
+      "section": "AI for Test Automation & Interviews",
+      "sectionOrder": 3,
+      "order": 3,
+      "title": "AI Automation Developer Interview Roadmap",
+      "summary": "Interviewers test both core engineering (JS, Playwright, CI/CD, Linux) and practical AI skills: how you handle hallucinations, design RAG/tool-calling pipelines, test non-deterministic AI outputs, and keep costs low.",
+      "bullets": [
+        "Expect questions on: Prompting vs RAG vs Fine-Tuning (when to use each)",
+        "Explain how you test an AI chatbot or agent (Golden Datasets, schema guards, latency)",
+        "Show real projects: e.g. CI failure analyzer, Playwright generator, or OTA content pipeline"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 4,
+      "code": "const interviewChecklist = [\n  'Prompting vs RAG vs Fine-Tuning',\n  'Tool Calling & Agent Loops',\n  'Deterministic Validation & Evals',\n  'Playwright + CI/CD Integration',\n];\nconsole.table(interviewChecklist);",
+      "codeLanguage": "javascript",
+      "output": "0: Prompting vs RAG vs Fine-Tuning\n1: Tool Calling & Agent Loops\n2: Deterministic Validation & Evals\n3: Playwright + CI/CD Integration",
+      "proTip": "Always back up your answer with a concrete example from your own GitHub Actions + Gemini + Analyzer pipeline!",
+      "hash": "ai010interview"
+    }
+  ]
+}

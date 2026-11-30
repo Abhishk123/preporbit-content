@@ -1,0 +1,188 @@
+{
+  "id": "learn_playwright_js_guide",
+  "title": "Playwright with JavaScript",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-30T06:00:00Z",
+  "lessons": [
+    {
+      "id": "pw_001",
+      "section": "Setup & Architecture",
+      "sectionOrder": 1,
+      "order": 1,
+      "title": "Playwright Architecture & Project Setup",
+      "summary": "Playwright runs out-of-process over a persistent WebSocket connection and isolates each test in its own lightweight BrowserContext (like a fresh incognito profile). One Browser instance can run dozens of isolated contexts in milliseconds.",
+      "bullets": [
+        "Browser -> BrowserContext (isolated cookies/storage) -> Page (tab)",
+        "Supports Chromium, Firefox, and WebKit with one unified JS API",
+        "Initialize a project in seconds with npm init playwright@latest"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const { test, expect } = require('@playwright/test');\n\ntest('homepage loads', async ({ page }) => {\n  await page.goto('https://playwright.dev');\n  await expect(page).toHaveTitle(/Playwright/);\n});",
+      "codeLanguage": "javascript",
+      "output": "Running 1 test using 1 worker\n  1 passed (1.8s)",
+      "proTip": "Each test receives a brand-new { page } and BrowserContext automatically — never share mutable state between tests.",
+      "hash": "pw001arch"
+    },
+    {
+      "id": "pw_002",
+      "section": "Setup & Architecture",
+      "sectionOrder": 1,
+      "order": 2,
+      "title": "Locators & Auto-Waiting",
+      "summary": "Locators are lazy queries that re-evaluate on every action and automatically wait for elements to be attached, visible, stable, and enabled. User-facing locators like getByRole make tests resilient to CSS/DOM refactors.",
+      "bullets": [
+        "Prefer getByRole, getByLabel, getByText, and getByTestId over brittle XPath/CSS",
+        "Never use waitForTimeout(3000) — Playwright auto-waits before clicking or filling",
+        "Locators are strict: if a locator matches 2+ elements, Playwright throws an error"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "await page.getByLabel('Email').fill('qa@preporbit.dev');\nawait page.getByLabel('Password').fill('Secret123!');\nawait page.getByRole('button', { name: 'Sign in' }).click();",
+      "codeLanguage": "javascript",
+      "output": "",
+      "proTip": "Use npx playwright codegen <url> to inspect and test user-facing getByRole locators interactively.",
+      "hash": "pw002locators"
+    },
+    {
+      "id": "pw_003",
+      "section": "Setup & Architecture",
+      "sectionOrder": 1,
+      "order": 3,
+      "title": "Web-First Assertions (expect)",
+      "summary": "Web-first assertions like expect(locator).toBeVisible() automatically retry until the condition becomes true or the timeout expires. Plain JS assertions like expect(await locator.isVisible()).toBe(true) do NOT retry and cause flaky tests.",
+      "bullets": [
+        "Always await async web-first assertions: await expect(loc).toHaveText(...)",
+        "Common matchers: toBeVisible(), toBeEnabled(), toHaveValue(), toHaveURL()",
+        "Use expect.soft() when you want a test to check multiple fields before failing"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const toast = page.getByRole('status');\nawait expect(toast).toBeVisible();\nawait expect(toast).toHaveText('Profile saved');\nawait expect(page).toHaveURL(/\\/dashboard$/);",
+      "codeLanguage": "javascript",
+      "output": "",
+      "proTip": "If you ever forget await before expect(locator).toBeVisible(), ESLint plugin-playwright catches it immediately.",
+      "hash": "pw003assertions"
+    },
+    {
+      "id": "pw_004",
+      "section": "Framework Design & Patterns",
+      "sectionOrder": 2,
+      "order": 1,
+      "title": "Page Object Model (POM) in JS",
+      "summary": "The Page Object Model wraps page locators and user flows into reusable classes so tests read like plain English and UI selector changes only need updating in one place.",
+      "bullets": [
+        "Keep locators and page actions inside pages/*.page.js",
+        "Keep assertions inside the test files (or dedicated verify* helpers)",
+        "Pass page into the Page Object constructor"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "class LoginPage {\n  constructor(page) {\n    this.page = page;\n    this.emailInput = page.getByLabel('Email');\n    this.submitBtn = page.getByRole('button', { name: 'Login' });\n  }\n  async login(email) {\n    await this.emailInput.fill(email);\n    await this.submitBtn.click();\n  }\n}\nmodule.exports = { LoginPage };",
+      "codeLanguage": "javascript",
+      "output": "",
+      "proTip": "Don't over-abstract into tiny 1-line getters; group meaningful user actions like login() or addToCart().",
+      "hash": "pw004pom"
+    },
+    {
+      "id": "pw_005",
+      "section": "Framework Design & Patterns",
+      "sectionOrder": 2,
+      "order": 2,
+      "title": "Custom Fixtures & Test Hooks",
+      "summary": "Playwright fixtures (test.extend) are superior to beforeEach hooks because they encapsulate setup + teardown together, run lazily only for tests that request them, and keep test files clean.",
+      "bullets": [
+        "Use test.extend({ loginPage: async ({ page }, use) => ... })",
+        "Code before await use(val) is setup; code after await use(val) is teardown",
+        "Fixtures compose cleanly across multiple Page Objects and API clients"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const base = require('@playwright/test');\nconst { LoginPage } = require('./login.page');\n\nconst test = base.test.extend({\n  loginPage: async ({ page }, use) => {\n    await use(new LoginPage(page));\n  },\n});\nmodule.exports = { test, expect: base.expect };",
+      "codeLanguage": "javascript",
+      "output": "",
+      "proTip": "Export both your custom test and expect from fixtures.js so every spec imports from one place.",
+      "hash": "pw005fixtures"
+    },
+    {
+      "id": "pw_006",
+      "section": "Framework Design & Patterns",
+      "sectionOrder": 2,
+      "order": 3,
+      "title": "Authentication State Reuse (storageState)",
+      "summary": "Logging in through the UI before every test wastes minutes. Instead, sign in once in a setup project, save cookies and localStorage with storageState(), and reuse that authenticated state across all tests.",
+      "bullets": [
+        "page.context().storageState({ path: '.auth/user.json' }) saves session state",
+        "Configure dependencies: ['setup'] and use: { storageState: '.auth/user.json' } in playwright.config.js",
+        "Add .auth/ to .gitignore so session tokens are never committed"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "// auth.setup.js\nconst { test } = require('@playwright/test');\ntest('authenticate', async ({ page }) => {\n  await page.goto('/login');\n  await page.getByLabel('Email').fill(process.env.TEST_USER);\n  await page.getByRole('button', { name: 'Sign in' }).click();\n  await page.context().storageState({ path: '.auth/user.json' });\n});",
+      "codeLanguage": "javascript",
+      "output": "",
+      "proTip": "For multi-role testing (admin vs customer), create separate storageState files like .auth/admin.json and .auth/user.json.",
+      "hash": "pw006auth"
+    },
+    {
+      "id": "pw_007",
+      "section": "API, Network & CI Debugging",
+      "sectionOrder": 3,
+      "order": 1,
+      "title": "API Testing & Network Mocking (page.route)",
+      "summary": "Playwright's request fixture tests REST APIs directly without launching a browser, while page.route() intercepts browser network calls to mock edge cases like 500 errors or slow responses.",
+      "bullets": [
+        "Use request.post() / request.get() to seed test data via API before UI checks",
+        "page.route('**/api/items', route => route.fulfill({ json: [...] })) mocks responses",
+        "route.abort() simulates offline or failed network requests"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "await page.route('**/api/profile', async (route) => {\n  await route.fulfill({\n    status: 200,\n    contentType: 'application/json',\n    body: JSON.stringify({ name: 'Mock User', plan: 'Pro' }),\n  });\n});",
+      "codeLanguage": "javascript",
+      "output": "",
+      "proTip": "Always register page.route() BEFORE calling page.goto() so initial page-load API requests are intercepted.",
+      "hash": "pw007route"
+    },
+    {
+      "id": "pw_008",
+      "section": "API, Network & CI Debugging",
+      "sectionOrder": 3,
+      "order": 2,
+      "title": "Handling Popups, Frames & File Uploads",
+      "summary": "Real apps use iframes, new browser tabs, and file upload dialogs. Playwright handles iframes via frameLocator(), new tabs via waitForEvent('popup'), and file inputs via setInputFiles().",
+      "bullets": [
+        "page.frameLocator('#checkout-iframe').getByRole(...) interacts cleanly inside iframes",
+        "Start waiting for popup before clicking: const [popup] = await Promise.all([page.waitForEvent('popup'), link.click()])",
+        "input.setInputFiles('fixtures/sample.pdf') uploads files without OS dialogs"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const [popup] = await Promise.all([\n  page.waitForEvent('popup'),\n  page.getByRole('link', { name: 'Open Docs' }).click(),\n]);\nawait popup.waitForLoadState();\nawait page.locator('input[type=\"file\"]').setInputFiles('tests/data/id.png');",
+      "codeLanguage": "javascript",
+      "output": "",
+      "proTip": "Register page.on('dialog', d => d.accept()) before triggering browser alert/confirm dialogs.",
+      "hash": "pw008frames"
+    },
+    {
+      "id": "pw_009",
+      "section": "API, Network & CI Debugging",
+      "sectionOrder": 3,
+      "order": 3,
+      "title": "Parallelism, Retries & Trace Viewer",
+      "summary": "Playwright runs test files in parallel across worker processes. Enabling trace: 'on-first-retry' records DOM snapshots, console logs, and network waterfalls for failed CI tests without slowing down passing runs.",
+      "bullets": [
+        "Set retries: process.env.CI ? 2 : 0 in playwright.config.js",
+        "trace: 'on-first-retry' captures full time-travel debugging traces on failures",
+        "Open any trace locally with npx playwright show-trace trace.zip"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 3,
+      "code": "// playwright.config.js\nmodule.exports = {\n  retries: process.env.CI ? 2 : 0,\n  workers: process.env.CI ? 2 : undefined,\n  use: {\n    trace: 'on-first-retry',\n    screenshot: 'only-on-failure',\n  },\n};",
+      "codeLanguage": "javascript",
+      "output": "",
+      "proTip": "Use --shard=1/4 in GitHub Actions matrix jobs to split a 20-minute suite across 4 runners in 5 minutes.",
+      "hash": "pw009ci"
+    }
+  ]
+}

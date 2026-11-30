@@ -109,6 +109,12 @@ export function cleanAndValidateLesson(raw) {
   const cleaned = {
     ...(raw?.id ? { id: String(raw.id) } : {}),
     section,
+    ...(Number.isFinite(Number(raw?.sectionOrder)) && Number(raw?.sectionOrder) > 0
+      ? { sectionOrder: Number(raw.sectionOrder) }
+      : {}),
+    ...(Number.isFinite(Number(raw?.order)) && Number(raw?.order) > 0
+      ? { order: Number(raw.order) }
+      : {}),
     title,
     summary,
     bullets,

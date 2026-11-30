@@ -20,7 +20,9 @@
       "codeLanguage": "javascript",
       "output": "inside\nPrepOrbit 15",
       "proTip": "Always start with const. Switch to let only when you actually need to reassign the variable.",
-      "hash": "js01varletconst"
+      "hash": "js01varletconst",
+      "sectionOrder": 1,
+      "order": 1
     },
     {
       "id": "js_lesson_002",
@@ -38,7 +40,9 @@
       "codeLanguage": "javascript",
       "output": "string\nnumber\nboolean\nundefined\nobject\ntrue",
       "proTip": "Never rely on typeof x === 'object' alone when checking for plain objects — check x !== null && !Array.isArray(x) too.",
-      "hash": "js02datatypes"
+      "hash": "js02datatypes",
+      "sectionOrder": 1,
+      "order": 2
     },
     {
       "id": "js_lesson_003",
@@ -56,11 +60,13 @@
       "codeLanguage": "javascript",
       "output": "false\ntrue\n10\n0\nAsha undefined",
       "proTip": "Use ?? for numeric defaults like 0 or empty strings '' so valid falsy values are preserved.",
-      "hash": "js03operators"
+      "hash": "js03operators",
+      "sectionOrder": 1,
+      "order": 3
     },
     {
       "id": "js_lesson_004",
-      "section": "Control Flow & Loops",
+      "section": "Control Flow & Error Handling",
       "title": "Conditionals: if/else, switch & Ternary",
       "summary": "Conditional statements control which branch of code executes. In JavaScript, values like false, 0, '', null, undefined, and NaN are falsy, while everything else (including [] and {}) is truthy.",
       "bullets": [
@@ -74,11 +80,13 @@
       "codeLanguage": "javascript",
       "output": "Gold\nPass",
       "proTip": "Avoid chaining multiple nested ternaries — use early returns in a small helper function instead.",
-      "hash": "js04conditionals"
+      "hash": "js04conditionals",
+      "sectionOrder": 2,
+      "order": 1
     },
     {
       "id": "js_lesson_005",
-      "section": "Control Flow & Loops",
+      "section": "Control Flow & Error Handling",
       "title": "Loops: for, while, for...of & for...in",
       "summary": "JavaScript offers classic index loops as well as modern iterators. Use for...of to loop over values in arrays, strings, Maps, and Sets, and use for...in (or Object.keys) for object property names.",
       "bullets": [
@@ -92,11 +100,13 @@
       "codeLanguage": "javascript",
       "output": "Lang: JS\nLang: Python\nmath -> 95\nscience -> 88",
       "proTip": "Never use for...in on arrays because it iterates over keys as strings and can include custom properties.",
-      "hash": "js05loops"
+      "hash": "js05loops",
+      "sectionOrder": 2,
+      "order": 2
     },
     {
       "id": "js_lesson_006",
-      "section": "Control Flow & Loops",
+      "section": "Control Flow & Error Handling",
       "title": "Error Handling with try / catch / finally",
       "summary": "Runtime errors can crash an application if left unhandled. Wrapping risky operations like JSON.parse or network calls in try/catch lets you recover gracefully, while finally always runs for cleanup.",
       "bullets": [
@@ -110,12 +120,14 @@
       "codeLanguage": "javascript",
       "output": "Parse error: Expected property name or '}' in JSON at position 1\nConfig step done\n{ theme: 'light' }",
       "proTip": "Only catch errors you can meaningfully handle or log; don't swallow errors silently with empty catch blocks.",
-      "hash": "js06trycatch"
+      "hash": "js06trycatch",
+      "sectionOrder": 2,
+      "order": 3
     },
     {
       "id": "js_lesson_007",
-      "section": "Functions & Scope",
-      "title": "Function Declarations, Expressions & Arrows",
+      "section": "Functions",
+      "title": "Function Declarations & Expressions",
       "summary": "Functions are first-class values in JavaScript — they can be stored in variables, passed as arguments, and returned from other functions. Arrow functions provide concise syntax and inherit 'this' from their surrounding scope.",
       "bullets": [
         "Function declarations are hoisted and can be called before their definition",
@@ -128,11 +140,93 @@
       "codeLanguage": "javascript",
       "output": "5\n20\n{ name: 'Riya', active: true }",
       "proTip": "When returning an object literal implicitly from an arrow function, wrap it in parentheses: () => ({ key: value }).",
-      "hash": "js07functions"
+      "hash": "js07functions",
+      "sectionOrder": 3,
+      "order": 1
+    },
+    {
+      "id": "js_fn_arrow",
+      "section": "Functions",
+      "title": "Arrow Functions",
+      "summary": "Arrow functions (=>) provide shorter syntax than traditional function expressions and support implicit return for single expressions. Crucially, they do not bind their own this — instead, they inherit this lexically from the enclosing scope.",
+      "bullets": [
+        "Single-expression arrows return automatically without curly braces or return",
+        "Wrap object literal returns in parentheses: () => ({ id: 1 })",
+        "Ideal for callbacks (map, filter, event listeners) where preserving outer this matters"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const square = (n) => n * n;\nconst makeTag = (label) => ({ label, active: true });\n\nconsole.log(square(6));\nconsole.log(makeTag('JS'));",
+      "codeLanguage": "javascript",
+      "output": "36\n{ label: 'JS', active: true }",
+      "proTip": "Avoid using arrow functions as object methods when you need this to refer to the object itself.",
+      "hash": "jsfnarrow01",
+      "sectionOrder": 3,
+      "order": 2
+    },
+    {
+      "id": "js_fn_params",
+      "section": "Functions",
+      "title": "Default & Rest Parameters",
+      "summary": "Default parameters assign fallback values when an argument is omitted or undefined. Rest parameters (...args) gather any remaining arguments into a true Array, replacing the legacy arguments object.",
+      "bullets": [
+        "Defaults trigger on undefined, not on null or 0",
+        "Rest parameter (...items) must always be the last parameter in the list",
+        "Unlike arguments, rest parameters support .map(), .filter(), and .reduce() directly"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "function greet(name = 'Learner', ...roles) {\n  return `${name}: ${roles.join(', ') || 'member'}`;\n}\nconsole.log(greet());\nconsole.log(greet('Asha', 'QA', 'Automation'));",
+      "codeLanguage": "javascript",
+      "output": "Learner: member\nAsha: QA, Automation",
+      "proTip": "Place required parameters first and defaulted/rest parameters at the end.",
+      "hash": "jsfnparams02",
+      "sectionOrder": 3,
+      "order": 3
+    },
+    {
+      "id": "js_fn_callbacks",
+      "section": "Functions",
+      "title": "Callback Functions",
+      "summary": "A callback is a function passed as an argument to another function so it can be executed later — either synchronously (like array.forEach) or asynchronously (like timers, events, or API responses).",
+      "bullets": [
+        "Functions in JS are first-class values and can be passed like any variable",
+        "Callbacks decouple what happens from when it happens",
+        "Deeply nested async callbacks (callback hell) are better written with Promises/async-await"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "function processUser(name, onDone) {\n  const formatted = name.trim().toUpperCase();\n  onDone(formatted);\n}\n\nprocessUser('  kiran ', (result) => console.log('Processed:', result));",
+      "codeLanguage": "javascript",
+      "output": "Processed: KIRAN",
+      "proTip": "Always pass the function reference (onDone) rather than invoking it immediately (onDone()).",
+      "hash": "jsfncallback03",
+      "sectionOrder": 3,
+      "order": 4
+    },
+    {
+      "id": "js_fn_hof",
+      "section": "Functions",
+      "title": "Higher-Order Functions",
+      "summary": "A Higher-Order Function (HOF) either takes one or more functions as arguments, returns a new function, or both. Array methods like map, filter, and reduce, as well as function factories, are classic HOFs.",
+      "bullets": [
+        "Enables reusable behavior composition (logging, retries, memoization)",
+        "Returning a customized function from an HOF pairs naturally with closures",
+        "Keeps business logic DRY and declarative"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "function multiplier(factor) {\n  return (num) => num * factor;\n}\n\nconst double = multiplier(2);\nconst triple = multiplier(3);\nconsole.log(double(5), triple(5));",
+      "codeLanguage": "javascript",
+      "output": "10 15",
+      "proTip": "Use HOFs to wrap Playwright or API helpers with reusable retry or timing logic.",
+      "hash": "jsfnhof04",
+      "sectionOrder": 3,
+      "order": 5
     },
     {
       "id": "js_lesson_008",
-      "section": "Functions & Scope",
+      "section": "Functions",
       "title": "Closures & Lexical Scope",
       "summary": "A closure is formed when an inner function remembers and accesses variables from its outer function even after the outer function has finished executing. Closures power private state, factory functions, and event callbacks.",
       "bullets": [
@@ -146,11 +240,13 @@
       "codeLanguage": "javascript",
       "output": "11\n12\n12",
       "proTip": "Inside a loop, always use let instead of var so each callback closure captures its own loop value.",
-      "hash": "js08closures"
+      "hash": "js08closures",
+      "sectionOrder": 3,
+      "order": 6
     },
     {
       "id": "js_lesson_009",
-      "section": "Functions & Scope",
+      "section": "Functions",
       "title": "Hoisting & Temporal Dead Zone (TDZ)",
       "summary": "Before executing code, the JavaScript engine scans declarations and allocates memory. Function declarations are hoisted with their body, var is hoisted as undefined, while let and const stay in the Temporal Dead Zone until their line runs.",
       "bullets": [
@@ -164,7 +260,90 @@
       "codeLanguage": "javascript",
       "output": "Hello!\nundefined\nsafe after declaration",
       "proTip": "Declare variables and helper functions at the top of their scope so you never depend on hoisting quirks.",
-      "hash": "js09hoisting"
+      "hash": "js09hoisting",
+      "sectionOrder": 3,
+      "order": 7
+    },
+    {
+      "id": "js_fn_iife",
+      "section": "Functions",
+      "title": "IIFE (Immediately Invoked Function Expressions)",
+      "summary": "An IIFE is a function expression that runs immediately after it is defined. Historically used to avoid polluting the global scope before ES Modules, it is still handy for one-off async initialization blocks.",
+      "bullets": [
+        "Wrapped in parentheses (function() { ... })() or (() => { ... })()",
+        "Variables inside an IIFE stay private and cannot leak to global scope",
+        "Async IIFEs let you use await at the top level in CommonJS scripts"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 2,
+      "code": "const config = (() => {\n  const env = 'staging';\n  return { baseUrl: `https://${env}.example.com` };\n})();\n\nconsole.log(config.baseUrl);",
+      "codeLanguage": "javascript",
+      "output": "https://staging.example.com",
+      "proTip": "In modern ES Modules, top-level await and module scope often replace classic IIFEs.",
+      "hash": "jsfniife05",
+      "sectionOrder": 3,
+      "order": 8
+    },
+    {
+      "id": "js_fn_recursion",
+      "section": "Functions",
+      "title": "Recursion",
+      "summary": "Recursion is when a function calls itself to solve a smaller piece of a problem. Every recursive function needs a clear base case to stop calling itself and a recursive step that moves toward that base case.",
+      "bullets": [
+        "Always define the base case first to prevent Maximum call stack size exceeded",
+        "Ideal for nested trees, menus, JSON objects, and directory traversal",
+        "Each recursive call adds a frame to the Call Stack"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "function factorial(n) {\n  if (n <= 1) return 1;\n  return n * factorial(n - 1);\n}\n\nconsole.log(factorial(5));",
+      "codeLanguage": "javascript",
+      "output": "120",
+      "proTip": "For very deep trees or large counts, prefer an iterative loop with a stack/queue to avoid stack overflow.",
+      "hash": "jsfnrecursion06",
+      "sectionOrder": 3,
+      "order": 9
+    },
+    {
+      "id": "js_fn_bind",
+      "section": "Functions",
+      "title": "this, call, apply & bind",
+      "summary": "In regular functions, this depends on how the function is called. call() and apply() invoke a function immediately with an explicit this value, while bind() returns a new function with this permanently bound.",
+      "bullets": [
+        "call(obj, arg1, arg2) passes arguments individually",
+        "apply(obj, [arg1, arg2]) passes arguments as an array",
+        "bind(obj) creates a reusable bound function without calling it yet"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "function introduce(city) {\n  return `${this.name} from ${city}`;\n}\nconst dev = { name: 'Riya' };\n\nconsole.log(introduce.call(dev, 'Bengaluru'));\nconst bound = introduce.bind(dev);\nconsole.log(bound('Pune'));",
+      "codeLanguage": "javascript",
+      "output": "Riya from Bengaluru\nRiya from Pune",
+      "proTip": "Remember: arrow functions ignore call/apply/bind for this because their this is lexically locked.",
+      "hash": "jsfnbind07",
+      "sectionOrder": 3,
+      "order": 11
+    },
+    {
+      "id": "learn_js_guide_019",
+      "section": "Functions",
+      "title": "Function Declarations, Expressions & Arrow Functions",
+      "summary": "JavaScript offers multiple ways to define functions, each with unique behavior regarding hoisting and 'this' binding. Arrow functions provide a concise syntax and inherit 'this' from their surrounding lexical scope, unlike traditional functions which define their own context.",
+      "bullets": [
+        "Function declarations are hoisted, while expressions and arrow functions are not.",
+        "Arrow functions do not have their own 'this' context, making them ideal for callbacks.",
+        "Arrow functions allow for implicit returns in single-line expressions without the return keyword.",
+        "Use declarations for general utility and arrows for methods needing lexical 'this' or short logic."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const add = (a, b) => a + b;\nconst person = {\n  name: 'Alice',\n  greet: function() {\n    setTimeout(() => console.log('Hi ' + this.name), 100);\n  }\n};\nperson.greet();\nconsole.log(add(5, 3));",
+      "codeLanguage": "javascript",
+      "output": "Hi Alice\n8",
+      "proTip": "Use arrow functions for callbacks to avoid 'that = this' or '.bind(this)' hacks when accessing the outer scope's context.",
+      "hash": "e1611ab344ba",
+      "sectionOrder": 3,
+      "order": 118
     },
     {
       "id": "js_lesson_010",
@@ -182,25 +361,9 @@
       "codeLanguage": "javascript",
       "output": "Total: 675",
       "proTip": "Always pass an initial value (like 0 or {}) as the second argument to reduce() to prevent errors on empty arrays.",
-      "hash": "js10arrays"
-    },
-    {
-      "id": "js_lesson_011",
-      "section": "Arrays & Objects",
-      "title": "Objects, Methods & the this Keyword",
-      "summary": "Objects store key-value pairs and behavior via methods. Inside a regular object method, 'this' refers to the object that called the method. You can explicitly bind 'this' using call(), apply(), or bind().",
-      "bullets": [
-        "Use shorthand syntax { name, greet() {} } for cleaner object literals",
-        "Arrow functions inside object methods do not bind 'this' to the object",
-        "Object.keys(), Object.values(), and Object.entries() convert objects to arrays"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 3,
-      "code": "const student = {\n  name: 'Kiran',\n  marks: 88,\n  describe() {\n    return `${this.name} scored ${this.marks}`;\n  },\n};\n\nconsole.log(student.describe());\nconsole.log(Object.keys(student));",
-      "codeLanguage": "javascript",
-      "output": "Kiran scored 88\n[ 'name', 'marks', 'describe' ]",
-      "proTip": "If you pass an object method as a callback (e.g. setTimeout), wrap it in an arrow function or use .bind(obj) so 'this' isn't lost.",
-      "hash": "js11objects"
+      "hash": "js10arrays",
+      "sectionOrder": 4,
+      "order": 1
     },
     {
       "id": "js_lesson_012",
@@ -218,7 +381,29 @@
       "codeLanguage": "javascript",
       "output": "Meera { id: 1, name: 'Meera', role: 'learner' }\n30",
       "proTip": "Spread only performs a shallow copy — use structuredClone(obj) when you need a true deep copy of nested objects.",
-      "hash": "js12destructuring"
+      "hash": "js12destructuring",
+      "sectionOrder": 4,
+      "order": 3
+    },
+    {
+      "id": "js_lesson_011",
+      "section": "Arrays & Objects",
+      "title": "Objects, Methods & the this Keyword",
+      "summary": "Objects store key-value pairs and behavior via methods. Inside a regular object method, 'this' refers to the object that called the method. You can explicitly bind 'this' using call(), apply(), or bind().",
+      "bullets": [
+        "Use shorthand syntax { name, greet() {} } for cleaner object literals",
+        "Arrow functions inside object methods do not bind 'this' to the object",
+        "Object.keys(), Object.values(), and Object.entries() convert objects to arrays"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const student = {\n  name: 'Kiran',\n  marks: 88,\n  describe() {\n    return `${this.name} scored ${this.marks}`;\n  },\n};\n\nconsole.log(student.describe());\nconsole.log(Object.keys(student));",
+      "codeLanguage": "javascript",
+      "output": "Kiran scored 88\n[ 'name', 'marks', 'describe' ]",
+      "proTip": "If you pass an object method as a callback (e.g. setTimeout), wrap it in an arrow function or use .bind(obj) so 'this' isn't lost.",
+      "hash": "js11objects",
+      "sectionOrder": 4,
+      "order": 110
     },
     {
       "id": "js_lesson_013",
@@ -236,7 +421,9 @@
       "codeLanguage": "javascript",
       "output": "1: sync start\n2: sync end\n3: promise microtask\n4: setTimeout",
       "proTip": "Even setTimeout(fn, 0) waits until both the Call Stack and all pending Promise microtasks are empty.",
-      "hash": "js13eventloop"
+      "hash": "js13eventloop",
+      "sectionOrder": 5,
+      "order": 1
     },
     {
       "id": "js_lesson_014",
@@ -254,7 +441,9 @@
       "codeLanguage": "javascript",
       "output": "Users loaded | Packs loaded",
       "proTip": "Use Promise.allSettled() when loading independent dashboard widgets so one failed API call doesn't break the others.",
-      "hash": "js14promises"
+      "hash": "js14promises",
+      "sectionOrder": 5,
+      "order": 2
     },
     {
       "id": "js_lesson_015",
@@ -272,11 +461,13 @@
       "codeLanguage": "javascript",
       "output": "Score: 95%",
       "proTip": "Don't put await inside a forEach callback — use for...of for sequential awaits or Promise.all(arr.map(...)) for parallel awaits.",
-      "hash": "js15asyncawait"
+      "hash": "js15asyncawait",
+      "sectionOrder": 5,
+      "order": 3
     },
     {
       "id": "js_lesson_016",
-      "section": "ES6+ & Patterns",
+      "section": "ES6+, OOP & Patterns",
       "title": "ES Modules: import & export",
       "summary": "ES Modules split code into reusable, maintainable files with explicit dependencies. You can export multiple named symbols per file and/or a single default export, allowing bundlers to tree-shake unused code.",
       "bullets": [
@@ -290,11 +481,13 @@
       "codeLanguage": "javascript",
       "output": "16 3.14159",
       "proTip": "Prefer named exports in shared utility files — they make refactoring and IDE auto-imports much more reliable.",
-      "hash": "js16esm"
+      "hash": "js16esm",
+      "sectionOrder": 6,
+      "order": 2
     },
     {
       "id": "js_lesson_017",
-      "section": "ES6+ & Patterns",
+      "section": "ES6+, OOP & Patterns",
       "title": "Map, Set & WeakMap",
       "summary": "Set stores unique values with O(1) lookup, making array deduplication trivial. Map stores key-value pairs where keys can be any type (even objects or functions) and preserves insertion order reliably.",
       "bullets": [
@@ -308,11 +501,13 @@
       "codeLanguage": "javascript",
       "output": "[ 'js', 'node', 'flutter' ]\n7 2",
       "proTip": "Use Set.has() instead of Array.includes() when checking membership repeatedly in large lists.",
-      "hash": "js17mapset"
+      "hash": "js17mapset",
+      "sectionOrder": 6,
+      "order": 3
     },
     {
       "id": "js_lesson_018",
-      "section": "ES6+ & Patterns",
+      "section": "ES6+, OOP & Patterns",
       "title": "Debounce & Throttle Utilities",
       "summary": "Debouncing delays a function until a pause in rapid events (like typing in a search box), while throttling limits a function to run at most once per time interval (like scroll or resize tracking). Both combine closures and timers.",
       "bullets": [
@@ -326,26 +521,9 @@
       "codeLanguage": "javascript",
       "output": "Query: js",
       "proTip": "Notice that 'j' was cancelled and only 'js' ran after the 200ms pause — saving unnecessary API calls.",
-      "hash": "js18debounce"
-    },
-    {
-      "id": "learn_js_guide_019",
-      "section": "Functions & Scope",
-      "title": "Function Declarations, Expressions & Arrow Functions",
-      "summary": "JavaScript offers multiple ways to define functions, each with unique behavior regarding hoisting and 'this' binding. Arrow functions provide a concise syntax and inherit 'this' from their surrounding lexical scope, unlike traditional functions which define their own context.",
-      "bullets": [
-        "Function declarations are hoisted, while expressions and arrow functions are not.",
-        "Arrow functions do not have their own 'this' context, making them ideal for callbacks.",
-        "Arrow functions allow for implicit returns in single-line expressions without the return keyword.",
-        "Use declarations for general utility and arrows for methods needing lexical 'this' or short logic."
-      ],
-      "difficulty": "Beginner",
-      "readMinutes": 3,
-      "code": "const add = (a, b) => a + b;\nconst person = {\n  name: 'Alice',\n  greet: function() {\n    setTimeout(() => console.log('Hi ' + this.name), 100);\n  }\n};\nperson.greet();\nconsole.log(add(5, 3));",
-      "codeLanguage": "javascript",
-      "output": "Hi Alice\n8",
-      "proTip": "Use arrow functions for callbacks to avoid 'that = this' or '.bind(this)' hacks when accessing the outer scope's context.",
-      "hash": "e1611ab344ba"
+      "hash": "js18debounce",
+      "sectionOrder": 6,
+      "order": 4
     },
     {
       "id": "learn_js_guide_021",
@@ -364,7 +542,9 @@
       "codeLanguage": "javascript",
       "output": "Dog makes a noise.\ntrue",
       "proTip": "Avoid modifying built-in prototypes like Array.prototype as it can cause unexpected bugs and compatibility issues with other libraries.",
-      "hash": "f3b7c46426e5"
+      "hash": "f3b7c46426e5",
+      "sectionOrder": 7,
+      "order": 119
     },
     {
       "id": "learn_js_guide_023",
@@ -383,7 +563,9 @@
       "codeLanguage": "javascript",
       "output": "Balance: 150",
       "proTip": "Use private fields (#) instead of underscore conventions (_variable) to enforce hard privacy that the engine actually protects.",
-      "hash": "a24cd3137a28"
+      "hash": "a24cd3137a28",
+      "sectionOrder": 7,
+      "order": 120
     },
     {
       "id": "learn_js_guide_025",
@@ -402,7 +584,9 @@
       "codeLanguage": "javascript",
       "output": "120\n2\n1\n0",
       "proTip": "Always identify and test your base case first to avoid the 'Maximum call stack size exceeded' error.",
-      "hash": "f8f007cb62b8"
+      "hash": "f8f007cb62b8",
+      "sectionOrder": 8,
+      "order": 121
     },
     {
       "id": "learn_js_guide_027",
@@ -420,7 +604,9 @@
       "codeLanguage": "javascript",
       "output": "Step 1\nStep 2\ntrue",
       "proTip": "Use generators to handle infinite sequences or to pause asynchronous workflows without blocking the main execution thread.",
-      "hash": "bf979edcd482"
+      "hash": "bf979edcd482",
+      "sectionOrder": 8,
+      "order": 122
     },
     {
       "id": "learn_js_guide_029",
@@ -438,7 +624,9 @@
       "codeLanguage": "javascript",
       "output": "John\nProperty does not exist",
       "proTip": "Always use Reflect inside your Proxy traps to ensure the default behavior of the operation is preserved if you don't intend to change it.",
-      "hash": "5a22cb305b82"
+      "hash": "5a22cb305b82",
+      "sectionOrder": 8,
+      "order": 123
     },
     {
       "id": "learn_js_guide_031",
@@ -456,7 +644,9 @@
       "codeLanguage": "javascript",
       "output": "Delete button clicked via delegation",
       "proTip": "Prefer event delegation for dynamic lists; it uses less memory and handles new items automatically without needing new listeners.",
-      "hash": "bad36a007998"
+      "hash": "bad36a007998",
+      "sectionOrder": 9,
+      "order": 124
     },
     {
       "id": "learn_js_guide_033",
@@ -474,7 +664,9 @@
       "codeLanguage": "javascript",
       "output": "Theme is: dark\n80",
       "proTip": "Web Storage only stores strings. Always use JSON.stringify() when saving objects and JSON.parse() when retrieving them.",
-      "hash": "035a322ec71a"
+      "hash": "035a322ec71a",
+      "sectionOrder": 9,
+      "order": 125
     },
     {
       "id": "learn_js_guide_035",
@@ -492,7 +684,9 @@
       "codeLanguage": "javascript",
       "output": "Element is now visible!",
       "proTip": "Always call observer.disconnect() when a component unmounts to prevent memory leaks and unnecessary background processing.",
-      "hash": "4848dbdb9afa"
+      "hash": "4848dbdb9afa",
+      "sectionOrder": 9,
+      "order": 126
     },
     {
       "id": "learn_js_guide_037",
@@ -509,7 +703,9 @@
       "code": "let user = { name: 'Alex', data: new Array(1000).fill('data') };\nuser = null; // The object is now unreachable\n\nfunction createLeak() {\n  const largeData = new Array(1000).fill('leak');\n  return () => console.log('Closure active');\n}\nconst leakFunc = createLeak(); // largeData stays in memory because of the returned function",
       "codeLanguage": "javascript",
       "proTip": "Use WeakMap and WeakSet for object references that should not prevent garbage collection when the object is otherwise unreferenced.",
-      "hash": "86214afd666c"
+      "hash": "86214afd666c",
+      "sectionOrder": 10,
+      "order": 127
     },
     {
       "id": "learn_js_guide_039",
@@ -527,7 +723,9 @@
       "codeLanguage": "javascript",
       "output": "Result from worker: 50",
       "proTip": "Avoid passing massive objects to workers frequently; the data is cloned by default, which can be slow. Use Transferable Objects for high-performance data transfer.",
-      "hash": "99644360cc44"
+      "hash": "99644360cc44",
+      "sectionOrder": 10,
+      "order": 128
     },
     {
       "id": "learn_js_guide_041",
@@ -545,7 +743,9 @@
       "codeLanguage": "javascript",
       "output": "Extracted Price: 150\nIs valid email: true",
       "proTip": "Use the 'y' (sticky) flag for high-performance parsing when you need to match starting exactly at the current index.",
-      "hash": "10c80472a4e7"
+      "hash": "10c80472a4e7",
+      "sectionOrder": 10,
+      "order": 129
     },
     {
       "id": "learn_js_guide_031",
@@ -563,7 +763,9 @@
       "codeLanguage": "javascript",
       "output": "123.456,78 €\nlundi 25 décembre 2023",
       "proTip": "Always specify a fallback locale or use 'undefined' to default to the user's browser settings while ensuring consistent formatting across environments.",
-      "hash": "dba37310d926"
+      "hash": "dba37310d926",
+      "sectionOrder": 10,
+      "order": 130
     },
     {
       "id": "learn_js_guide_033",
@@ -581,7 +783,9 @@
       "codeLanguage": "javascript",
       "output": "Original: [1, 2, 3]\nTransformed: [3, 5, 7]",
       "proTip": "Use methods like .map(), .filter(), and .reduce() instead of for-loops to maintain a declarative style and avoid manual state management.",
-      "hash": "96b4420eff33"
+      "hash": "96b4420eff33",
+      "sectionOrder": 11,
+      "order": 131
     },
     {
       "id": "learn_js_guide_035",
@@ -599,7 +803,9 @@
       "codeLanguage": "javascript",
       "output": "10\n15\nHello, Alice!",
       "proTip": "Currying is particularly useful in event handling and configuration-heavy logic where some data is known upfront and other data arrives later.",
-      "hash": "aaaf40cdae77"
+      "hash": "aaaf40cdae77",
+      "sectionOrder": 11,
+      "order": 132
     },
     {
       "id": "learn_js_guide_037",
@@ -617,7 +823,9 @@
       "codeLanguage": "javascript",
       "output": "Fetch aborted successfully",
       "proTip": "Always check if the error name is 'AbortError' in your catch block to distinguish between network failures and intentional cancellations.",
-      "hash": "3e16f20d6577"
+      "hash": "3e16f20d6577",
+      "sectionOrder": 12,
+      "order": 133
     },
     {
       "id": "learn_js_guide_039",
@@ -636,7 +844,9 @@
       "codeLanguage": "javascript",
       "output": "Connected\nReceived: Hello Server!\nDisconnected",
       "proTip": "Always implement a heartbeat or 'ping' interval to detect 'ghost' connections where the socket appears open but the network path is actually broken.",
-      "hash": "3476e35e02c5"
+      "hash": "3476e35e02c5",
+      "sectionOrder": 12,
+      "order": 134
     },
     {
       "id": "learn_js_guide_041",
@@ -655,7 +865,9 @@
       "codeLanguage": "javascript",
       "output": "Stream Chunk A",
       "proTip": "Use the pipeThrough() method to keep your code modular by separating data fetching, transformation, and final output logic.",
-      "hash": "4ae9e8b0cb45"
+      "hash": "4ae9e8b0cb45",
+      "sectionOrder": 12,
+      "order": 135
     },
     {
       "id": "learn_js_guide_043",
@@ -674,7 +886,9 @@
       "codeLanguage": "javascript",
       "output": "First element: 100\nBuffer byte length: 16",
       "proTip": "Use TypedArrays when performing heavy mathematical computations or processing image/audio data to avoid the performance overhead of dynamic arrays.",
-      "hash": "0d20cbd85b09"
+      "hash": "0d20cbd85b09",
+      "sectionOrder": 13,
+      "order": 136
     },
     {
       "id": "learn_js_guide_045",
@@ -693,7 +907,9 @@
       "codeLanguage": "javascript",
       "output": "File content: Hello World",
       "proTip": "Always call URL.revokeObjectURL() when you are finished with a temporary Blob URL to free up memory and prevent leaks.",
-      "hash": "aa3184ce404e"
+      "hash": "aa3184ce404e",
+      "sectionOrder": 13,
+      "order": 137
     },
     {
       "id": "learn_js_guide_047",
@@ -711,7 +927,9 @@
       "code": "class MyButton extends HTMLElement {\n  constructor() {\n    super();\n    const shadow = this.attachShadow({mode: 'open'});\n    const btn = document.createElement('button');\n    btn.textContent = 'Shadow Button';\n    const style = document.createElement('style');\n    style.textContent = 'button { background: #3498db; color: white; border: none; padding: 10px; }';\n    shadow.appendChild(style);\n    shadow.appendChild(btn);\n  }\n}\ncustomElements.define('my-button', MyButton);",
       "codeLanguage": "javascript",
       "proTip": "Always call super() first in your constructor to ensure the correct prototype chain is established for your custom element.",
-      "hash": "29deb38cf15e"
+      "hash": "29deb38cf15e",
+      "sectionOrder": 14,
+      "order": 138
     },
     {
       "id": "learn_js_guide_049",
@@ -729,7 +947,9 @@
       "code": "const template = document.createElement('template');\ntemplate.innerHTML = `\n  <div class='card'>\n    <h3><slot name='title'>Default Title</slot></h3>\n    <p><slot>Default description text</slot></p>\n  </div>\n`;\n\nclass InfoCard extends HTMLElement {\n  constructor() {\n    super();\n    this.attachShadow({mode: 'open'}).appendChild(template.content.cloneNode(true));\n  }\n}\ncustomElements.define('info-card', InfoCard);",
       "codeLanguage": "javascript",
       "proTip": "Use the 'slotchange' event to detect when the content inside a slot has been added or updated by the parent component.",
-      "hash": "76572bb2054c"
+      "hash": "76572bb2054c",
+      "sectionOrder": 14,
+      "order": 139
     },
     {
       "id": "learn_js_guide_051",
@@ -748,7 +968,9 @@
       "codeLanguage": "javascript",
       "output": "true",
       "proTip": "Don't over-engineer; only apply design patterns when they solve a specific complexity or scalability issue in your project.",
-      "hash": "4761a92f42d4"
+      "hash": "4761a92f42d4",
+      "sectionOrder": 15,
+      "order": 140
     },
     {
       "id": "learn_js_guide_053",
@@ -767,7 +989,9 @@
       "codeLanguage": "javascript",
       "output": "<img src=\"x\" onerror=\"alert(1)\">",
       "proTip": "Never use innerHTML with untrusted user data; always prefer textContent or a dedicated sanitization library like DOMPurify.",
-      "hash": "a2ddf1d2ce13"
+      "hash": "a2ddf1d2ce13",
+      "sectionOrder": 15,
+      "order": 141
     },
     {
       "id": "learn_js_guide_043",
@@ -786,7 +1010,9 @@
       "codeLanguage": "javascript",
       "output": "Calculating result\n15\nFetching from cache\n15",
       "proTip": "Only memoize pure functions; if a function depends on external variables that change, the cache will become stale and return incorrect data.",
-      "hash": "914ef9fd31ae"
+      "hash": "914ef9fd31ae",
+      "sectionOrder": 15,
+      "order": 142
     },
     {
       "id": "learn_js_guide_045",
@@ -805,7 +1031,9 @@
       "codeLanguage": "javascript",
       "output": "Alice\nBob",
       "proTip": "Always initialize object properties in the constructor in the same order to help V8 reuse Hidden Classes and optimize property lookups.",
-      "hash": "7b266598897d"
+      "hash": "7b266598897d",
+      "sectionOrder": 16,
+      "order": 143
     },
     {
       "id": "learn_js_guide_047",
@@ -824,7 +1052,9 @@
       "codeLanguage": "javascript",
       "output": "Profiling identifies this loop as a bottleneck",
       "proTip": "Use the 'Performance' tab in Chrome DevTools to record a trace; look for red bars at the top which indicate frame drops and main-thread blocking.",
-      "hash": "6a8526e9c39d"
+      "hash": "6a8526e9c39d",
+      "sectionOrder": 16,
+      "order": 144
     },
     {
       "id": "learn_js_guide_049",
@@ -843,7 +1073,9 @@
       "codeLanguage": "javascript",
       "output": "Animation Complete",
       "proTip": "Use the CSS property 'will-change: transform' to inform the browser to promote an element to its own layer, reducing the cost of repaints.",
-      "hash": "996364157985"
+      "hash": "996364157985",
+      "sectionOrder": 16,
+      "order": 145
     },
     {
       "id": "learn_js_guide_051",
@@ -862,7 +1094,9 @@
       "codeLanguage": "javascript",
       "output": "15",
       "proTip": "Use Vite for new projects; its 'Hot Module Replacement' is significantly faster than older tools like Webpack because it doesn't rebuild the entire bundle on every save.",
-      "hash": "3b06877bbaf7"
+      "hash": "3b06877bbaf7",
+      "sectionOrder": 17,
+      "order": 146
     },
     {
       "id": "learn_js_guide_053",
@@ -881,7 +1115,9 @@
       "codeLanguage": "javascript",
       "output": "PASS ./math.test.js\n✓ calculates total with 10% tax (3 ms)",
       "proTip": "Don't aim for 100% test coverage; focus your testing efforts on complex business logic and edge cases rather than trivial code.",
-      "hash": "3965a1d4811a"
+      "hash": "3965a1d4811a",
+      "sectionOrder": 17,
+      "order": 147
     },
     {
       "id": "learn_js_guide_055",
@@ -900,7 +1136,9 @@
       "codeLanguage": "javascript",
       "output": "Service Worker registered!",
       "proTip": "Service Workers require HTTPS to function (except on localhost) because they have the power to intercept and modify all network requests.",
-      "hash": "9c8aba9f6d83"
+      "hash": "9c8aba9f6d83",
+      "sectionOrder": 18,
+      "order": 148
     },
     {
       "id": "learn_js_guide_057",
@@ -917,7 +1155,9 @@
       "code": "const box = document.querySelector('.box');\nconst animation = box.animate([\n  { transform: 'translateX(0px)', opacity: 1 },\n  { transform: 'translateX(100px)', opacity: 0 }\n], {\n  duration: 1000,\n  iterations: Infinity,\n  direction: 'alternate'\n});\n\nanimation.pause();\nsetTimeout(() => animation.play(), 2000);",
       "codeLanguage": "javascript",
       "proTip": "Use the 'finished' promise on the animation object to trigger logic exactly when an animation completes without using event listeners.",
-      "hash": "5ff1b52d86e3"
+      "hash": "5ff1b52d86e3",
+      "sectionOrder": 18,
+      "order": 149
     },
     {
       "id": "learn_js_guide_059",
@@ -934,7 +1174,9 @@
       "code": "const status = document.getElementById('status-message');\nfunction updateStatus(text) {\n  status.textContent = text;\n  status.setAttribute('aria-live', 'polite');\n}\n\nconst closeBtn = document.querySelector('.close-modal');\ncloseBtn.addEventListener('keydown', (e) => {\n  if (e.key === 'Escape') closeModal();\n});",
       "codeLanguage": "javascript",
       "proTip": "Never remove focus from the page entirely; always move it to a logical next element to prevent 'focus traps' that frustrate keyboard users.",
-      "hash": "b232dd2629ed"
+      "hash": "b232dd2629ed",
+      "sectionOrder": 18,
+      "order": 150
     },
     {
       "id": "learn_js_guide_061",
@@ -952,7 +1194,9 @@
       "codeLanguage": "javascript",
       "output": "State changed: 1",
       "proTip": "Keep your state 'normalized' or flat to avoid complex nested updates that can lead to performance bottlenecks and difficult bugs.",
-      "hash": "664e87a43ceb"
+      "hash": "664e87a43ceb",
+      "sectionOrder": 19,
+      "order": 151
     },
     {
       "id": "learn_js_guide_063",

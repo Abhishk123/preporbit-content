@@ -1,0 +1,31 @@
+{
+  "id": "learn_ai_roadmap_guide",
+  "title": "AI Engineering & Automation Roadmap",
+  "sections": [
+    {
+      "section": "AI & LLM Foundations",
+      "topics": [
+        { "title": "How LLMs Work: Tokens, Context & Temperature", "hint": "tokenization, context window limits, deterministic temperature" },
+        { "title": "Prompt Engineering Patterns for Developers", "hint": "zero-shot, few-shot, role prompting, structured JSON output" },
+        { "title": "Hallucinations, Grounding & Verification", "hint": "why LLMs hallucinate and how to verify outputs in code" }
+      ]
+    },
+    {
+      "section": "Applied AI Architecture",
+      "topics": [
+        { "title": "Function / Tool Calling with APIs", "hint": "JSON schemas, letting models call tools safely" },
+        { "title": "RAG: Embeddings, Chunking & Vector Search", "hint": "retrieving private docs/logs before answering" },
+        { "title": "AI Agents & Multi-Step Workflows", "hint": "planner-executor loops, retries, human-in-the-loop" },
+        { "title": "Model Context Protocol (MCP) Basics", "hint": "standardizing tools, resources & IDE/agent integrations" }
+      ]
+    },
+    {
+      "section": "AI for Test Automation & Interviews",
+      "topics": [
+        { "title": "AI-Assisted Test Generation & Self-Healing Locators", "hint": "generating Playwright tests, resilient locator strategies" },
+        { "title": "Evaluating AI Outputs (Evals, Golden Sets & Guardrails)", "hint": "accuracy metrics, latency, cost, schema validation" },
+        { "title": "AI Automation Developer Interview Roadmap", "hint": "key system design & scenario questions to crack interviews" }
+      ]
+    }
+  ]
+}

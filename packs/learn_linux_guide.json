@@ -1,0 +1,188 @@
+{
+  "id": "learn_linux_guide",
+  "title": "Linux Essentials for Devs & QA",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-30T06:00:00Z",
+  "lessons": [
+    {
+      "id": "linux_001",
+      "section": "Filesystem & Navigation",
+      "sectionOrder": 1,
+      "order": 1,
+      "title": "Directory Structure & Navigation (pwd, ls, cd)",
+      "summary": "Linux organizes everything under a single root directory (/). Understanding pwd (print working directory), ls (list), and cd (change directory) lets you navigate servers, Docker containers, and CI runners effortlessly.",
+      "bullets": [
+        "~ is your home directory; / is system root; .. is parent directory",
+        "ls -la lists all files including hidden dotfiles (.env, .gitignore) with permissions",
+        "cd - jumps back to the previous directory"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "pwd\nls -la\ncd /var/log\ncd -",
+      "codeLanguage": "bash",
+      "output": "/home/runner\ndrwxr-xr-x 4 runner runner 4096 Nov 30 06:00 .\n/home/runner",
+      "proTip": "Use Tab autocomplete when typing long paths in Linux — it prevents typos and shows matching directory names.",
+      "hash": "linux001nav"
+    },
+    {
+      "id": "linux_002",
+      "section": "Filesystem & Navigation",
+      "sectionOrder": 1,
+      "order": 2,
+      "title": "File Operations (cp, mv, rm, mkdir, touch)",
+      "summary": "Create, copy, move, and remove files and folders cleanly from the terminal. Knowing flags like -p for mkdir and -r for recursive operations is essential in automation scripts and Dockerfiles.",
+      "bullets": [
+        "mkdir -p a/b/c creates nested parent directories without errors if they exist",
+        "cp -r copies directories recursively; mv renames or moves files",
+        "rm -rf deletes recursively without prompting — always double-check the path"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "mkdir -p reports/screenshots\ntouch reports/run.log\ncp reports/run.log reports/run.bak.log\nmv reports/run.bak.log reports/archive.log",
+      "codeLanguage": "bash",
+      "output": "",
+      "proTip": "In CI scripts, prefer mkdir -p so repeated runs never fail with 'File exists'.",
+      "hash": "linux002files"
+    },
+    {
+      "id": "linux_003",
+      "section": "Filesystem & Navigation",
+      "sectionOrder": 1,
+      "order": 3,
+      "title": "Viewing & Searching Files (cat, less, tail, find)",
+      "summary": "Reading huge log files in CI or on test servers requires targeted commands instead of opening an editor. tail -f streams live logs, while find locates files by name, extension, or modification time.",
+      "bullets": [
+        "head -n 20 and tail -n 50 inspect the start or end of a log file",
+        "tail -f app.log watches new log lines in real time",
+        "find . -name '*.spec.js' recursively locates matching test files"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "tail -n 20 test-results/error.log\nfind ./tests -type f -name '*.spec.js'",
+      "codeLanguage": "bash",
+      "output": "./tests/login.spec.js\n./tests/checkout.spec.js",
+      "proTip": "Use less +G app.log to jump straight to the bottom of a large file without loading it all into memory.",
+      "hash": "linux003view"
+    },
+    {
+      "id": "linux_004",
+      "section": "Permissions, Users & Processes",
+      "sectionOrder": 2,
+      "order": 1,
+      "title": "File Permissions & Ownership (chmod, chown)",
+      "summary": "Linux controls read (r=4), write (w=2), and execute (x=1) permissions for Owner, Group, and Others. Shell scripts and binaries in CI often fail with 'Permission denied' until marked executable with chmod +x.",
+      "bullets": [
+        "chmod +x script.sh makes a script executable",
+        "755 (rwxr-xr-x) is standard for scripts/folders; 644 (rw-r--r--) for regular files",
+        "600 (rw-------) is required for private SSH keys"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "chmod +x ./scripts/run-tests.sh\nchmod 600 ~/.ssh/id_ed25519\nls -l ./scripts/run-tests.sh",
+      "codeLanguage": "bash",
+      "output": "-rwxr-xr-x 1 runner runner 512 Nov 30 06:00 ./scripts/run-tests.sh",
+      "proTip": "Always commit shell scripts with executable permission (git update-index --chmod=+x script.sh) so GitHub Actions runners can run them directly.",
+      "hash": "linux004chmod"
+    },
+    {
+      "id": "linux_005",
+      "section": "Permissions, Users & Processes",
+      "sectionOrder": 2,
+      "order": 2,
+      "title": "Processes & Ports (ps, lsof, kill)",
+      "summary": "When a local dev server or test runner hangs and blocks a port like 3000 or 8080, you need to find the process ID (PID) and terminate it cleanly.",
+      "bullets": [
+        "lsof -i :3000 shows which process is listening on port 3000",
+        "ps aux | grep node finds running Node.js processes",
+        "kill <PID> sends SIGTERM (graceful); kill -9 <PID> force-kills immediately"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "lsof -i :3000\nps aux | grep node\nkill -15 12345",
+      "codeLanguage": "bash",
+      "output": "node    12345 runner   21u  IPv4  0x1234  TCP *:3000 (LISTEN)",
+      "proTip": "Try kill (SIGTERM) before kill -9 (SIGKILL) so servers can flush logs and release temp files cleanly.",
+      "hash": "linux005proc"
+    },
+    {
+      "id": "linux_006",
+      "section": "Permissions, Users & Processes",
+      "sectionOrder": 2,
+      "order": 3,
+      "title": "Environment Variables & PATH",
+      "summary": "Environment variables configure base URLs, API keys, and headless modes without hardcoding secrets. PATH tells Linux which directories to search when you type a command like node or npx.",
+      "bullets": [
+        "export VAR=value makes a variable visible to child processes",
+        "echo $PATH shows colon-separated binary search directories",
+        "Inline env vars (BASE_URL=https://staging.app npx playwright test) apply to one command only"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 2,
+      "code": "export CI=true\nwhich node\necho $PATH\nBASE_URL=https://staging.example.com npx playwright test",
+      "codeLanguage": "bash",
+      "output": "/usr/local/bin/node\n/usr/local/bin:/usr/bin:/bin",
+      "proTip": "Never echo secret tokens in CI logs; GitHub Actions masks registered secrets automatically.",
+      "hash": "linux006env"
+    },
+    {
+      "id": "linux_007",
+      "section": "Text Processing, Networking & Scripting",
+      "sectionOrder": 3,
+      "order": 1,
+      "title": "Pipes, Redirection & grep",
+      "summary": "Linux shines when chaining small commands with pipes (|). Combine grep, sort, uniq, and output redirection (>, >>, 2>&1) to filter test failures from thousands of log lines in seconds.",
+      "bullets": [
+        "| sends stdout of one command as stdin to the next",
+        "> overwrites a file; >> appends; 2>&1 merges stderr into stdout",
+        "grep -rn 'FAIL' logs/ searches recursively with line numbers"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "grep -i 'error' app.log | tail -n 10\nnpx playwright test > run.log 2>&1",
+      "codeLanguage": "bash",
+      "output": "2026-11-30 ERROR Timeout waiting for selector #submit",
+      "proTip": "Use grep -E 'ERROR|WARN' to match multiple patterns in a single pass.",
+      "hash": "linux007grep"
+    },
+    {
+      "id": "linux_008",
+      "section": "Text Processing, Networking & Scripting",
+      "sectionOrder": 3,
+      "order": 2,
+      "title": "Networking & APIs (curl, ssh, ss)",
+      "summary": "Before debugging UI tests, verify that backend APIs and ports are actually reachable. curl tests HTTP endpoints directly from the shell, while ss inspects open sockets.",
+      "bullets": [
+        "curl -i shows response headers + status code + body",
+        "curl -X POST -H 'Content-Type: application/json' -d '{...}' tests APIs quickly",
+        "ss -tulpn lists active listening TCP/UDP ports"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "curl -fsS https://api.github.com/zen\ncurl -s -o /dev/null -w '%{http_code}\\n' https://example.com",
+      "codeLanguage": "bash",
+      "output": "Design for failure.\n200",
+      "proTip": "In CI health-check loops, use curl -fsS so non-2xx HTTP status codes return a non-zero exit code.",
+      "hash": "linux008curl"
+    },
+    {
+      "id": "linux_009",
+      "section": "Text Processing, Networking & Scripting",
+      "sectionOrder": 3,
+      "order": 3,
+      "title": "Bash Scripting for Automation",
+      "summary": "Bash scripts automate repetitive setup, test execution, and cleanup tasks. Using set -euo pipefail at the top makes scripts fail fast on errors instead of silently continuing.",
+      "bullets": [
+        "#!/usr/bin/env bash at line 1 sets the interpreter",
+        "set -euo pipefail exits on any failed command, unset variable, or failed pipe",
+        "$? holds the exit code of the previous command (0 = success)"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "#!/usr/bin/env bash\nset -euo pipefail\n\necho 'Starting suite...'\nnpx playwright test\necho 'All checks passed!'",
+      "codeLanguage": "bash",
+      "output": "Starting suite...\nAll checks passed!",
+      "proTip": "Always quote variables in bash (\"$VAR\") to avoid word-splitting bugs when paths contain spaces.",
+      "hash": "linux009bash"
+    }
+  ]
+}

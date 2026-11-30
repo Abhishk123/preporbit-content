@@ -1,0 +1,30 @@
+{
+  "id": "learn_git_actions_guide",
+  "title": "Git & GitHub Actions (CI/CD)",
+  "sections": [
+    {
+      "section": "Git Fundamentals",
+      "topics": [
+        { "title": "Repository Lifecycle (init, status, add, commit)", "hint": "working tree, staging area, meaningful commits" },
+        { "title": "Branching & Merging", "hint": "git switch -c, fast-forward vs merge commit" },
+        { "title": "Undoing Changes (restore, reset, revert, stash)", "hint": "safe revert on shared branches vs local reset" }
+      ]
+    },
+    {
+      "section": "Collaboration & Advanced Git",
+      "topics": [
+        { "title": "Rebase, Cherry-Pick & Resolving Conflicts", "hint": "git pull --rebase, resolving merge markers" },
+        { "title": "Pull Requests & Code Review Best Practices", "hint": "small focused PRs, branch protection" }
+      ]
+    },
+    {
+      "section": "GitHub Actions CI/CD",
+      "topics": [
+        { "title": "Workflow YAML Anatomy (on, jobs, steps)", "hint": "push, pull_request, schedule cron, workflow_dispatch" },
+        { "title": "Secrets, Environment Variables & Permissions", "hint": "secrets.TOKEN, GITHUB_TOKEN, least privilege" },
+        { "title": "Caching, Matrix Builds & Artifacts", "hint": "actions/cache, matrix node/OS, uploading Playwright reports" },
+        { "title": "Automated Test & Scheduled Pipelines", "hint": "running Playwright/lint on PRs and cron jobs" }
+      ]
+    }
+  ]
+}
