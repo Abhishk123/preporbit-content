@@ -1,0 +1,88 @@
+{
+  "id": "learn_ts_angular_guide",
+  "title": "TypeScript & Angular for QA",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-30T11:00:00Z",
+  "lessons": [
+    {
+      "id": "ts_001",
+      "section": "TypeScript Essentials",
+      "sectionOrder": 1,
+      "order": 1,
+      "title": "Static Types, Interfaces & Type Aliases",
+      "summary": "TypeScript catches typos, null mismatches, and wrong API payload shapes at compile time before tests even run. Use interface for object contracts and type for unions, tuples, or function signatures.",
+      "bullets": [
+        "Optional properties use ?: (e.g. role?: string)",
+        "readonly prevents accidental mutation of config or test fixtures",
+        "Strict mode (strict: true) enforces null/undefined checks"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "interface User {\n  readonly id: number;\n  name: string;\n  role?: 'admin' | 'qa';\n}\nconst tester: User = { id: 1, name: 'Asha', role: 'qa' };",
+      "codeLanguage": "typescript",
+      "output": "",
+      "proTip": "Typing your Page Objects and API response models in Playwright gives instant IDE autocomplete across the whole team.",
+      "hash": "ts001types"
+    },
+    {
+      "id": "ts_002",
+      "section": "TypeScript Essentials",
+      "sectionOrder": 1,
+      "order": 2,
+      "title": "Generics & Utility Types (Partial, Pick, Omit)",
+      "summary": "Generics let you write reusable functions and API wrappers that preserve exact response types. Built-in utility types like Partial<T>, Pick<T, K>, and Omit<T, K> derive new types without duplicating fields.",
+      "bullets": [
+        "Partial<User> makes all fields optional (great for PATCH test payloads)",
+        "Omit<User, 'id'> removes server-generated fields from POST request types",
+        "Generics (<T>) preserve type safety in helper functions"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "interface ApiResult<T> {\n  status: number;\n  data: T;\n}\ntype CreateUser = Omit<{ id: number; name: string }, 'id'>;",
+      "codeLanguage": "typescript",
+      "output": "",
+      "proTip": "Use Partial<T> for test data builder defaults: createOrder({ status: 'PAID' }).",
+      "hash": "ts002generics"
+    },
+    {
+      "id": "ts_003",
+      "section": "Angular Architecture & Testing",
+      "sectionOrder": 2,
+      "order": 1,
+      "title": "Angular Change Detection (Default vs OnPush)",
+      "summary": "Angular uses Zone.js to track async operations and update the DOM. Components using ChangeDetectionStrategy.OnPush only re-render when an @Input() reference changes, an Observable emits via async pipe, or a DOM event fires inside the component.",
+      "bullets": [
+        "OnPush skips re-renders on mutated objects — always pass a new reference",
+        "If an automation script triggers state without proper event bubbling, UI may stay stale",
+        "Use web-first assertions (expect(locator).toHaveText) so Playwright waits for the next render"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "// Prefer triggering real user events in Playwright\nawait page.getByRole('textbox', { name: 'Search' }).fill('orders');\nawait expect(page.getByRole('row')).toHaveCount(3);",
+      "codeLanguage": "typescript",
+      "output": "",
+      "proTip": "Never rely on waitForLoadState('networkidle') on Angular apps with polling or WebSockets — assert on visible UI elements instead.",
+      "hash": "ts003onpush"
+    },
+    {
+      "id": "ts_004",
+      "section": "Angular Architecture & Testing",
+      "sectionOrder": 2,
+      "order": 2,
+      "title": "Shadow DOM & RxJS Debounce Timing",
+      "summary": "Angular search inputs often use RxJS debounceTime(300) before calling an API. In Playwright, await the API response or assert the updated list rather than sleeping, and rely on Playwright's automatic Shadow DOM piercing for custom web components.",
+      "bullets": [
+        "Playwright CSS and role locators pierce open Shadow DOM automatically",
+        "Use Promise.all([page.waitForResponse('**/api/search*'), input.fill('qa')]) for debounced inputs",
+        "Avoid hardcoding sleep(300) which breaks under slow CI CPUs"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "await Promise.all([\n  page.waitForResponse((r) => r.url().includes('/api/search') && r.status() === 200),\n  page.getByPlaceholder('Search...').fill('playwright'),\n]);",
+      "codeLanguage": "typescript",
+      "output": "",
+      "proTip": "Register waitForResponse BEFORE triggering the fill/click so you never miss fast responses.",
+      "hash": "ts004shadow"
+    }
+  ]
+}

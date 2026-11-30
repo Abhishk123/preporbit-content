@@ -1,0 +1,68 @@
+{
+  "id": "learn_node_api_guide",
+  "title": "Node.js, Express & REST APIs",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-30T11:00:00Z",
+  "lessons": [
+    {
+      "id": "node_001",
+      "section": "Node.js Internals",
+      "sectionOrder": 1,
+      "order": 1,
+      "title": "V8 Event Loop, process.nextTick & Microtasks",
+      "summary": "Node.js runs JavaScript on a single main thread using libuv's Event Loop for non-blocking I/O. Between each event loop phase, Node drains process.nextTick() first, then Promise microtasks, before moving to timers (setTimeout) or I/O callbacks.",
+      "bullets": [
+        "Execution order: sync code -> process.nextTick -> Promise.then -> setTimeout",
+        "Never block the event loop with heavy synchronous CPU loops or fs.readFileSync in request handlers",
+        "Use async/await with fs.promises for scalable file I/O"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "setTimeout(() => console.log('4: setTimeout'), 0);\nPromise.resolve().then(() => console.log('3: promise'));\nprocess.nextTick(() => console.log('2: nextTick'));\nconsole.log('1: sync');",
+      "codeLanguage": "javascript",
+      "output": "1: sync\n2: nextTick\n3: promise\n4: setTimeout",
+      "proTip": "In interviews, remember that process.nextTick() runs even before Promise microtasks in Node.js.",
+      "hash": "node001loop"
+    },
+    {
+      "id": "node_002",
+      "section": "REST APIs & Contract Testing",
+      "sectionOrder": 2,
+      "order": 1,
+      "title": "HTTP Methods & Status Codes (2xx, 4xx, 5xx)",
+      "summary": "REST APIs use standard HTTP verbs and status codes to communicate outcomes clearly. Knowing the difference between PUT vs PATCH and 401 vs 403 is a staple in every backend and SDET interview.",
+      "bullets": [
+        "PUT replaces the entire resource; PATCH applies a partial update",
+        "401 Unauthorized = missing or invalid auth token; 403 Forbidden = valid token but insufficient permission",
+        "201 Created = resource created; 204 No Content = success with empty body (e.g. DELETE)"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const statusMeaning = {\n  200: 'OK',\n  201: 'Created',\n  401: 'Unauthorized (auth required)',\n  403: 'Forbidden (no permission)',\n  429: 'Too Many Requests',\n};\nconsole.log(statusMeaning[403]);",
+      "codeLanguage": "javascript",
+      "output": "Forbidden (no permission)",
+      "proTip": "Always test both 401 (unauthenticated) and 403 (wrong role) in your API security test suite.",
+      "hash": "node002http"
+    },
+    {
+      "id": "node_003",
+      "section": "REST APIs & Contract Testing",
+      "sectionOrder": 2,
+      "order": 2,
+      "title": "JSON Schema & Contract Validation",
+      "summary": "Checking only res.status() === 200 misses silent backend regressions like renamed fields or wrong types. Contract tests validate the entire JSON payload shape using schemas (Zod or Ajv) before UI tests run.",
+      "bullets": [
+        "Validate required keys, data types, and allowed enum values",
+        "Catch breaking API changes in <100ms before booting browsers",
+        "Combine with Playwright's request fixture for fast API+UI coverage"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "function validateUserPayload(u) {\n  if (typeof u.id !== 'number') throw new Error('id must be number');\n  if (typeof u.email !== 'string') throw new Error('email must be string');\n  return true;\n}\nconsole.log(validateUserPayload({ id: 1, email: 'qa@preporbit.dev' }));",
+      "codeLanguage": "javascript",
+      "output": "true",
+      "proTip": "Run contract tests on every backend PR so frontend/QA teams never get surprised by undocumented field changes.",
+      "hash": "node003schema"
+    }
+  ]
+}

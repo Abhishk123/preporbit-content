@@ -23,6 +23,36 @@
       "status": "active"
     },
     {
+      "id": "learn_ts_angular_guide",
+      "title": "TypeScript & Angular for QA",
+      "subtitle": "Types, Generics, OnPush Change Detection, RxJS & Shadow DOM",
+      "category": "Programming & Coding",
+      "icon": "code",
+      "isBundled": false,
+      "assetPath": "assets/packs/learn_ts_angular_guide.json",
+      "status": "active"
+    },
+    {
+      "id": "learn_node_api_guide",
+      "title": "Node.js, Express & REST APIs",
+      "subtitle": "Event Loop, HTTP Status Codes, Mock Servers & Schema Contracts",
+      "category": "Programming & Coding",
+      "icon": "api",
+      "isBundled": false,
+      "assetPath": "assets/packs/learn_node_api_guide.json",
+      "status": "active"
+    },
+    {
+      "id": "learn_sql_db_guide",
+      "title": "SQL, PostgreSQL & Databases",
+      "subtitle": "JOINs, CTEs, Window Functions & Direct DB Assertions",
+      "category": "Programming & Coding",
+      "icon": "storage",
+      "isBundled": false,
+      "assetPath": "assets/packs/learn_sql_db_guide.json",
+      "status": "active"
+    },
+    {
       "id": "learn_playwright_js_guide",
       "title": "Playwright with JavaScript",
       "subtitle": "Locators, POM, API mocking, Fixtures, Auth & Trace Viewer",
@@ -53,24 +83,24 @@
       "status": "active"
     },
     {
+      "id": "learn_docker_aws_guide",
+      "title": "Docker, CI/CD & Cloud (AWS)",
+      "subtitle": "Dockerfiles, Compose /dev/shm, Jenkins & AWS S3 Reports",
+      "category": "Automation & DevOps",
+      "icon": "cloud",
+      "isBundled": false,
+      "assetPath": "assets/packs/learn_docker_aws_guide.json",
+      "status": "active"
+    },
+    {
       "id": "learn_ai_roadmap_guide",
       "title": "AI Engineering & Automation Roadmap",
-      "subtitle": "Prompts, Tool Calling, RAG, Agents, MCP & Interview Prep",
+      "subtitle": "Prompts, Tool Calling, RAG, Agents, MCP, Evals & Interview Prep",
       "category": "AI & Future Skills",
       "icon": "ai",
       "isBundled": false,
       "assetPath": "assets/packs/learn_ai_roadmap_guide.json",
       "status": "active"
-    },
-    {
-      "id": "learn_java",
-      "title": "Java Concepts",
-      "subtitle": "OOP, Collections & Streams (OTA)",
-      "category": "Programming & Coding",
-      "icon": "code",
-      "isBundled": false,
-      "assetPath": "assets/packs/learn_java.json",
-      "status": "coming_soon"
     }
   ]
 }

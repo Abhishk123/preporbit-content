@@ -90,7 +90,8 @@
           <input id="pdfDir" value="C:\Learning Notes" />
           <div class="row">
             <button class="secondary" onclick="scanPdfs()">Scan Duplicates</button>
-            <button onclick="extractPdfs()">Extract Unique Lessons</button>
+            <button onclick="extractPdfs()">Extract Selected Module</button>
+            <button class="success" onclick="extractAllNotes()">Extract All 9 Folders</button>
           </div>
         </div>
         <div id="cloudPdfWrap" class="hidden">
@@ -136,9 +137,13 @@
 
     const CLOUD_MODULES = [
       { name: 'JavaScript Complete Guide', actionName: 'JavaScript', kind: 'learn', id: 'learn_js_guide' },
+      { name: 'TypeScript & Angular for QA', actionName: 'TypeScript & Angular', kind: 'learn', id: 'learn_ts_angular_guide' },
+      { name: 'Node.js, Express & REST APIs', actionName: 'Node.js & APIs', kind: 'learn', id: 'learn_node_api_guide' },
+      { name: 'SQL, PostgreSQL & Databases', actionName: 'SQL & Databases', kind: 'learn', id: 'learn_sql_db_guide' },
       { name: 'Playwright with JavaScript', actionName: 'Playwright', kind: 'learn', id: 'learn_playwright_js_guide' },
       { name: 'Linux Essentials', actionName: 'Linux', kind: 'learn', id: 'learn_linux_guide' },
       { name: 'Git & GitHub Actions', actionName: 'Git & Actions', kind: 'learn', id: 'learn_git_actions_guide' },
+      { name: 'Docker, CI/CD & Cloud (AWS)', actionName: 'Docker & AWS', kind: 'learn', id: 'learn_docker_aws_guide' },
       { name: 'AI Engineering Roadmap', actionName: 'AI Roadmap', kind: 'learn', id: 'learn_ai_roadmap_guide' },
       { name: 'JS Coding Quiz (MCQs)', actionName: 'JS Quiz', kind: 'exam', id: 'js_coding_quiz' },
       { name: 'RTO Driving Quiz (MCQs)', actionName: 'RTO Quiz', kind: 'exam', id: 'llr_rto_in' },
@@ -364,6 +369,15 @@
       const r = await localApi('/api/extract-pdfs', {
         dir: document.getElementById('pdfDir').value,
         id: modSelect.value,
+        apiKey: document.getElementById('apiKey').value,
+      });
+      log(r.output || r.error);
+      await loadModules();
+    }
+
+    async function extractAllNotes() {
+      const r = await localApi('/api/extract-all-notes', {
+        dir: document.getElementById('pdfDir').value,
         apiKey: document.getElementById('apiKey').value,
       });
       log(r.output || r.error);

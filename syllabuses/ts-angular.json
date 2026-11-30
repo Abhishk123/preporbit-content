@@ -1,0 +1,22 @@
+{
+  "id": "learn_ts_angular_guide",
+  "title": "TypeScript & Angular for QA",
+  "sections": [
+    {
+      "section": "TypeScript Essentials",
+      "topics": [
+        { "title": "Static Types, Interfaces & Type Aliases", "hint": "type vs interface, optional properties, readonly" },
+        { "title": "Generics & Utility Types (Partial, Pick, Omit)", "hint": "reusable typed API responses and fixtures" },
+        { "title": "Union Types, Narrowing & Enums", "hint": "discriminated unions and type guards" }
+      ]
+    },
+    {
+      "section": "Angular Architecture & Testing",
+      "topics": [
+        { "title": "Angular Change Detection (Default vs OnPush)", "hint": "why DOM updates wait on @Input or Observables" },
+        { "title": "Zone.js, RxJS Streams & Debounce Timing", "hint": "handling polling & networkidle in Playwright" },
+        { "title": "Shadow DOM & Component Locators", "hint": "piercing shadow roots cleanly in Playwright" }
+      ]
+    }
+  ]
+}

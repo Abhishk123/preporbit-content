@@ -1,0 +1,21 @@
+{
+  "id": "learn_docker_aws_guide",
+  "title": "Docker, CI/CD & Cloud (AWS)",
+  "sections": [
+    {
+      "section": "Docker & Containers",
+      "topics": [
+        { "title": "Dockerfile, Images & Multi-Stage Builds", "hint": "FROM, COPY, RUN, CMD, layer caching" },
+        { "title": "Docker Compose & Service Networking", "hint": "app + postgres + playwright containers together" },
+        { "title": "Chromium /dev/shm & Container Troubleshooting", "hint": "--ipc=host and --shm-size=2gb" }
+      ]
+    },
+    {
+      "section": "Cloud & CI/CD Grids",
+      "topics": [
+        { "title": "Jenkins Declarative Pipelines vs GitHub Actions", "hint": "stages, agents, artifacts, credentials" },
+        { "title": "AWS S3 & CloudWatch for Test Artifacts", "hint": "storing Playwright HTML reports & logs" }
+      ]
+    }
+  ]
+}

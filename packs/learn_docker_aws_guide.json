@@ -1,0 +1,68 @@
+{
+  "id": "learn_docker_aws_guide",
+  "title": "Docker, CI/CD & Cloud (AWS)",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-30T11:00:00Z",
+  "lessons": [
+    {
+      "id": "doc_001",
+      "section": "Docker & Containers",
+      "sectionOrder": 1,
+      "order": 1,
+      "title": "Dockerfile, Images & Layer Caching",
+      "summary": "A Dockerfile defines reproducible container images layer by layer. Copying package.json and running npm ci BEFORE copying your source code lets Docker cache dependencies so rebuilds take seconds instead of minutes.",
+      "bullets": [
+        "Image = read-only blueprint; Container = running instance of an image",
+        "Order instructions from least-frequently changed (OS, deps) to most-frequently changed (app code)",
+        "Use .dockerignore to exclude node_modules, .git, and test-results from the build context"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "FROM mcr.microsoft.com/playwright:v1.49.0-noble\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nCMD [\"npx\", \"playwright\", \"test\"]",
+      "codeLanguage": "dockerfile",
+      "output": "",
+      "proTip": "Always pin exact Playwright Docker image tags matching your package.json @playwright/test version.",
+      "hash": "doc001dockerfile"
+    },
+    {
+      "id": "doc_002",
+      "section": "Docker & Containers",
+      "sectionOrder": 1,
+      "order": 2,
+      "title": "Docker Compose & Chromium /dev/shm Fix",
+      "summary": "Docker Compose spins up your app, PostgreSQL database, mock server, and Playwright runner together on an isolated network. Remember to allocate shared memory (--ipc=host or shm_size: 2gb) so Chromium tabs never crash.",
+      "bullets": [
+        "Services talk to each other by service name (e.g. http://app:3000, postgres://db:5432)",
+        "Use depends_on with healthcheck so tests wait until the app/DB is actually ready",
+        "Set shm_size: '2gb' on browser containers to prevent /dev/shm out-of-memory crashes"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "services:\n  e2e:\n    build: .\n    shm_size: '2gb'\n    environment:\n      - BASE_URL=http://app:3000\n    depends_on:\n      - app",
+      "codeLanguage": "yaml",
+      "output": "",
+      "proTip": "Run docker compose up --abort-on-container-exit --exit-code-from e2e in CI so Compose exits with your test suite's pass/fail code.",
+      "hash": "doc002compose"
+    },
+    {
+      "id": "doc_003",
+      "section": "Cloud & CI/CD Grids",
+      "sectionOrder": 2,
+      "order": 1,
+      "title": "AWS S3 & CloudWatch for Test Artifacts",
+      "summary": "Storing Playwright HTML reports, failure screenshots, and trace zips in AWS S3 gives your team shareable links in Slack/PR comments, while CloudWatch aggregates backend logs to correlate UI failures with server exceptions.",
+      "bullets": [
+        "Upload reports with aws s3 sync playwright-report/ s3://qa-reports/$RUN_ID/",
+        "Configure S3 Lifecycle Rules to auto-expire old test artifacts after 14-30 days",
+        "Never hardcode AWS keys — use GitHub OIDC (aws-actions/configure-aws-credentials) or IAM roles"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "aws s3 sync ./playwright-report s3://preporbit-qa-reports/run-101/ --no-progress",
+      "codeLanguage": "bash",
+      "output": "",
+      "proTip": "Prefer GitHub OIDC temporary credentials over static AWS_ACCESS_KEY_ID secrets in modern CI pipelines.",
+      "hash": "doc003aws"
+    }
+  ]
+}

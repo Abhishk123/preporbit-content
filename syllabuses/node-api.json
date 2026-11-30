@@ -1,0 +1,21 @@
+{
+  "id": "learn_node_api_guide",
+  "title": "Node.js, Express & REST APIs",
+  "sections": [
+    {
+      "section": "Node.js Internals",
+      "topics": [
+        { "title": "V8 Event Loop, process.nextTick & Microtasks", "hint": "execution order of nextTick, Promises, setTimeout" },
+        { "title": "Child Processes & Test Server Lifecycle", "hint": "spawn, SIGTERM teardown in automation" }
+      ]
+    },
+    {
+      "section": "REST APIs & Contract Testing",
+      "topics": [
+        { "title": "HTTP Methods & Status Codes (2xx, 4xx, 5xx)", "hint": "PUT vs PATCH, 401 vs 403, 429 rate limits" },
+        { "title": "In-Memory Express Mock Servers", "hint": "stubbing 3rd-party endpoints for E2E suites" },
+        { "title": "JSON Schema & Contract Validation (Zod / Ajv)", "hint": "catching breaking API changes before UI runs" }
+      ]
+    }
+  ]
+}

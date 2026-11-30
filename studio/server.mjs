@@ -12,9 +12,13 @@ const PORT = 4173;
 
 const MODULES = [
   { name: 'JavaScript Complete Guide', kind: 'learn', id: 'learn_js_guide', syllabus: 'syllabuses/javascript.json' },
+  { name: 'TypeScript & Angular for QA', kind: 'learn', id: 'learn_ts_angular_guide', syllabus: 'syllabuses/ts-angular.json' },
+  { name: 'Node.js, Express & REST APIs', kind: 'learn', id: 'learn_node_api_guide', syllabus: 'syllabuses/node-api.json' },
+  { name: 'SQL, PostgreSQL & Databases', kind: 'learn', id: 'learn_sql_db_guide', syllabus: 'syllabuses/sql-db.json' },
   { name: 'Playwright with JavaScript', kind: 'learn', id: 'learn_playwright_js_guide', syllabus: 'syllabuses/playwright.json' },
   { name: 'Linux Essentials', kind: 'learn', id: 'learn_linux_guide', syllabus: 'syllabuses/linux.json' },
   { name: 'Git & GitHub Actions', kind: 'learn', id: 'learn_git_actions_guide', syllabus: 'syllabuses/git-actions.json' },
+  { name: 'Docker, CI/CD & Cloud (AWS)', kind: 'learn', id: 'learn_docker_aws_guide', syllabus: 'syllabuses/docker-aws.json' },
   { name: 'AI Engineering Roadmap', kind: 'learn', id: 'learn_ai_roadmap_guide', syllabus: 'syllabuses/ai-roadmap.json' },
   { name: 'JS Coding Quiz (MCQs)', kind: 'exam', id: 'js_coding_quiz', syllabus: '' },
   { name: 'RTO Driving Quiz (MCQs)', kind: 'exam', id: 'llr_rto_in', syllabus: '' },
@@ -117,6 +121,13 @@ const server = http.createServer(async (req, res) => {
       if (!dir || !id) return sendJson(res, 400, { error: 'Folder path and module are required' });
       const env = apiKey ? { GEMINI_API_KEY: apiKey } : {};
       const r = await runCmd(process.execPath, ['tools/pdf-extractor.mjs', '--dir', dir, '--id', id, '--gemini'], env);
+      return sendJson(res, 200, r);
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/extract-all-notes') {
+      const { dir, apiKey } = await readJsonBody(req);
+      const env = apiKey ? { GEMINI_API_KEY: apiKey } : {};
+      const r = await runCmd(process.execPath, ['tools/extract-all-notes.mjs', dir || 'C:\\Learning Notes'], env);
       return sendJson(res, 200, r);
     }
 

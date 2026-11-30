@@ -12,9 +12,13 @@ on:
         type: choice
         options:
           - JavaScript
+          - TypeScript & Angular
+          - Node.js & APIs
+          - SQL & Databases
           - Playwright
           - Linux
           - Git & Actions
+          - Docker & AWS
           - AI Roadmap
           - JS Quiz
           - RTO Quiz
@@ -45,11 +49,15 @@ jobs:
         run: |
           MODULE="${{ github.event.inputs.module || 'JavaScript' }}"
           case "$MODULE" in
-            "JavaScript")    KIND="learn"; ID="learn_js_guide";            MENU="syllabuses/javascript.json";  SUBJECT="JavaScript Complete Guide" ;;
-            "Playwright")    KIND="learn"; ID="learn_playwright_js_guide"; MENU="syllabuses/playwright.json";  SUBJECT="Playwright with JavaScript" ;;
-            "Linux")         KIND="learn"; ID="learn_linux_guide";         MENU="syllabuses/linux.json";       SUBJECT="Linux Essentials for Devs & QA" ;;
-            "Git & Actions") KIND="learn"; ID="learn_git_actions_guide";   MENU="syllabuses/git-actions.json"; SUBJECT="Git & GitHub Actions (CI/CD)" ;;
-            "AI Roadmap")    KIND="learn"; ID="learn_ai_roadmap_guide";    MENU="syllabuses/ai-roadmap.json";  SUBJECT="AI Engineering & Automation Roadmap" ;;
+            "JavaScript")           KIND="learn"; ID="learn_js_guide";            MENU="syllabuses/javascript.json";  SUBJECT="JavaScript Complete Guide" ;;
+            "TypeScript & Angular") KIND="learn"; ID="learn_ts_angular_guide";    MENU="syllabuses/ts-angular.json";  SUBJECT="TypeScript & Angular for QA" ;;
+            "Node.js & APIs")       KIND="learn"; ID="learn_node_api_guide";      MENU="syllabuses/node-api.json";    SUBJECT="Node.js, Express & REST APIs" ;;
+            "SQL & Databases")      KIND="learn"; ID="learn_sql_db_guide";        MENU="syllabuses/sql-db.json";      SUBJECT="SQL, PostgreSQL & Databases" ;;
+            "Playwright")           KIND="learn"; ID="learn_playwright_js_guide"; MENU="syllabuses/playwright.json";  SUBJECT="Playwright with JavaScript" ;;
+            "Linux")                KIND="learn"; ID="learn_linux_guide";         MENU="syllabuses/linux.json";       SUBJECT="Linux Essentials for Devs & QA" ;;
+            "Git & Actions")        KIND="learn"; ID="learn_git_actions_guide";   MENU="syllabuses/git-actions.json"; SUBJECT="Git & GitHub Actions (CI/CD)" ;;
+            "Docker & AWS")         KIND="learn"; ID="learn_docker_aws_guide";    MENU="syllabuses/docker-aws.json";  SUBJECT="Docker, CI/CD & Cloud (AWS)" ;;
+            "AI Roadmap")           KIND="learn"; ID="learn_ai_roadmap_guide";    MENU="syllabuses/ai-roadmap.json";  SUBJECT="AI Engineering & Automation Roadmap" ;;
             "JS Quiz")       KIND="exam";  ID="js_coding_quiz";            MENU="";                           SUBJECT="JavaScript Coding Interview MCQs" ;;
             "RTO Quiz")      KIND="exam";  ID="llr_rto_in";                MENU="";                           SUBJECT="Indian RTO Driving Licence Mock Test" ;;
           esac

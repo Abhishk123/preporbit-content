@@ -1,0 +1,88 @@
+{
+  "id": "learn_sql_db_guide",
+  "title": "SQL, PostgreSQL & Databases",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-30T11:00:00Z",
+  "lessons": [
+    {
+      "id": "sql_001",
+      "section": "Core SQL & Joins",
+      "sectionOrder": 1,
+      "order": 1,
+      "title": "SELECT, WHERE, GROUP BY & HAVING",
+      "summary": "WHERE filters individual rows BEFORE grouping, while HAVING filters aggregated groups AFTER GROUP BY runs. Knowing SQL's logical execution order makes complex reporting and data validation queries effortless.",
+      "bullets": [
+        "Execution order: FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT",
+        "Use WHERE for row conditions (e.g. status = 'PAID') and HAVING for aggregates (COUNT(*) > 5)",
+        "Always use parameterized queries ($1, $2) in Node/pg to prevent SQL injection"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "SELECT customer_id, COUNT(*) AS order_count, SUM(total) AS spent\nFROM orders\nWHERE status = 'PAID'\nGROUP BY customer_id\nHAVING COUNT(*) >= 3\nORDER BY spent DESC;",
+      "codeLanguage": "sql",
+      "output": "",
+      "proTip": "Filter as many rows as possible in WHERE before GROUP BY so the database aggregates a smaller dataset.",
+      "hash": "sql001groupby"
+    },
+    {
+      "id": "sql_002",
+      "section": "Core SQL & Joins",
+      "sectionOrder": 1,
+      "order": 2,
+      "title": "INNER, LEFT, RIGHT & FULL JOINs",
+      "summary": "JOINs combine rows across related tables. INNER JOIN keeps only matching rows in both tables, LEFT JOIN keeps all left rows (with NULLs when no right match exists), and FULL JOIN keeps all rows from both sides.",
+      "bullets": [
+        "Use LEFT JOIN + WHERE right.id IS NULL to find orphan/missing records",
+        "INNER JOIN is the most common join for valid parent-child relationships",
+        "Always index foreign key columns used in JOIN ON conditions"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "SELECT u.id, u.email, o.id AS order_id\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nWHERE o.id IS NULL;",
+      "codeLanguage": "sql",
+      "output": "",
+      "proTip": "In QA, LEFT JOIN ... WHERE child.id IS NULL is the fastest way to verify no records were left behind or failed to sync.",
+      "hash": "sql002joins"
+    },
+    {
+      "id": "sql_003",
+      "section": "Core SQL & Joins",
+      "sectionOrder": 1,
+      "order": 3,
+      "title": "CTEs (WITH) & Window Functions (ROW_NUMBER, RANK)",
+      "summary": "Window functions calculate rankings or running totals across related rows WITHOUT collapsing them into a single row like GROUP BY does. Paired with CTEs (WITH), they make top-N per group queries super clean.",
+      "bullets": [
+        "ROW_NUMBER() assigns 1, 2, 3...; RANK() leaves gaps on ties; DENSE_RANK() has no gaps",
+        "PARTITION BY resets the window per group (e.g. per user_id)",
+        "CTEs (WITH ranked AS (...)) break complex queries into readable named steps"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "WITH ranked AS (\n  SELECT user_id, id AS order_id, created_at,\n         ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_at DESC) AS rn\n  FROM orders\n)\nSELECT user_id, order_id FROM ranked WHERE rn = 1;",
+      "codeLanguage": "sql",
+      "output": "",
+      "proTip": "Knowing the difference between ROW_NUMBER, RANK, and DENSE_RANK is one of the most frequent SQL interview questions.",
+      "hash": "sql003window"
+    },
+    {
+      "id": "sql_004",
+      "section": "Database Verification in Automation",
+      "sectionOrder": 2,
+      "order": 1,
+      "title": "Direct PostgreSQL Assertions with pg",
+      "summary": "UI success toasts don't always guarantee data was persisted accurately. Senior SDETs connect Playwright fixtures to PostgreSQL via the pg library to assert exact column values, statuses, and foreign keys right after UI or API actions.",
+      "bullets": [
+        "Use a shared pg.Pool in a test fixture and close it in teardown",
+        "Always use parameterized queries ($1) — never string-interpolate test IDs",
+        "For async queues (Kafka/RabbitMQ), poll the DB with expect.poll() until the row arrives"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const { rows } = await dbPool.query(\n  'SELECT status, total FROM orders WHERE order_id = $1',\n  [orderId]\n);\nexpect(rows[0]).toEqual({ status: 'CONFIRMED', total: 499 });",
+      "codeLanguage": "javascript",
+      "output": "",
+      "proTip": "Wrap DB polling in Playwright's expect.poll(async () => (await query())[0]?.status).toBe('CONFIRMED') for clean auto-retry!",
+      "hash": "sql004pg"
+    }
+  ]
+}

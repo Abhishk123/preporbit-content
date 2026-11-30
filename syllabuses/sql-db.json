@@ -1,0 +1,21 @@
+{
+  "id": "learn_sql_db_guide",
+  "title": "SQL, PostgreSQL & Databases",
+  "sections": [
+    {
+      "section": "Core SQL & Joins",
+      "topics": [
+        { "title": "SELECT, WHERE, GROUP BY & HAVING", "hint": "filtering vs aggregate filtering" },
+        { "title": "INNER, LEFT, RIGHT & FULL JOINs", "hint": "combining relational tables accurately" },
+        { "title": "CTEs (WITH) & Window Functions (ROW_NUMBER, RANK)", "hint": "top-N per group and clean multi-step queries" }
+      ]
+    },
+    {
+      "section": "Database Verification in Automation",
+      "topics": [
+        { "title": "Direct PostgreSQL Assertions with pg", "hint": "verifying UI writes against DB tables" },
+        { "title": "Eventual Consistency & Polling Helpers", "hint": "handling async Kafka/queue writes reliably" }
+      ]
+    }
+  ]
+}
