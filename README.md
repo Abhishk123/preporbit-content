@@ -1,27 +1,23 @@
-# PrepOrbit Content & Scraper Repo
+# PrepOrbit Content Studio
 
-This repository powers **Over-the-Air (OTA)** exam questions and study modules for **PrepOrbit**—with **zero backend server required**.
+Manages **Over-the-Air (OTA)** study guides and mock tests for **PrepOrbit**—with zero backend server.
 
-## How It Works (No Server Needed)
-1. **GitHub Actions** runs `scripts/scrape_and_generate.mjs` (on a weekly schedule or manually via **Run workflow**).
-2. The script scrapes a webpage (or takes a topic/file), uses **Gemini API** (`GEMINI_API_KEY` stored in GitHub Secrets) to extract validated JSON, and commits updated files into `packs/`.
-3. **GitHub Pages** (or Cloudflare Pages / `jsnsworks.site`) serves `packs/` as static HTTPS JSON files.
-4. **PrepOrbit** fetches `packs/registry.json` and `packs/learn_registry.json` automatically—updating the app without Play Store rebuilds.
+## Quick Start (Simple Web UI)
+Double-click **`start-studio.bat`** (or run `npm run studio`) to open **PrepOrbit Content Studio** at `http://localhost:4173`:
+- Select a module by name (no IDs or CLI flags needed)
+- Scan & extract local PDFs (`C:\Learning Notes`) with automatic duplicate detection
+- Discover missing topics & scrape URLs with Gemini AI
+- Run quality checks, delete unwanted items, and publish to GitHub in one click
 
-## Setup (One-Time)
-1. Push this folder to a GitHub repository (e.g. `preporbit-content`).
-2. Go to **Settings → Secrets and variables → Actions → New repository secret**:
-   - Name: `GEMINI_API_KEY`
-   - Value: your Google AI Studio API key
-3. Enable **Settings → Pages → Deploy from a branch (`main` / `/root`)**.
-4. Copy your Pages URL into `mock_prep/lib/main.dart`:
-   ```dart
-   remoteBaseUrl: 'https://<your-username>.github.io/preporbit-content/packs'
-   ```
-
-## Run Locally (Optional)
-```powershell
-$env:GEMINI_API_KEY="YOUR_KEY"
-node scripts/scrape_and_generate.mjs --kind learn --id learn_js_guide --url "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types" --gemini
-node scripts/scrape_and_generate.mjs --kind exam --id js_coding_quiz --topic "JavaScript closures, promises, and array methods" --gemini
+## Folder Structure
+```text
+preporbit-content/
+├── start-studio.bat   # Double-click to open the local Content Studio UI
+├── studio/            # Local web admin UI (server.mjs + index.html)
+├── tools/             # ai-generator.mjs, pdf-extractor.mjs, quality-check.mjs
+├── syllabuses/        # Clean topic curricula (javascript, playwright, linux, git-actions, ai-roadmap)
+└── packs/             # Published OTA JSONs served via GitHub Pages
 ```
+
+## GitHub Actions (Cloud Automation)
+Go to **Actions → Update PrepOrbit Content Packs → Run workflow**, pick a **Module** from the dropdown, and click **Run workflow**.

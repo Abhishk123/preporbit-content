@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import {
   cleanAndValidateLesson,
   cleanAndValidateQuestion,
-} from './analyze_content.mjs';
+} from './quality-check.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -355,7 +355,7 @@ async function main() {
   if (args.discover) {
     const defaultMenuPath = args.menu
       ? path.resolve(ROOT_DIR, args.menu)
-      : path.join(ROOT_DIR, 'menus', `${id}.json`);
+      : path.join(ROOT_DIR, 'syllabuses', `${id}.json`);
     let scrapedIndexText = '';
     if (args.url) {
       const page = await fetchCleanPage(args.url);

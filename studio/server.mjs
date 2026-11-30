@@ -1,0 +1,163 @@
+#!/usr/bin/env node
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
+const PACKS_DIR = path.join(ROOT_DIR, 'packs');
+const PORT = 4173;
+
+const MODULES = [
+  { name: 'JavaScript Complete Guide', kind: 'learn', id: 'learn_js_guide', syllabus: 'syllabuses/javascript.json' },
+  { name: 'Playwright with JavaScript', kind: 'learn', id: 'learn_playwright_js_guide', syllabus: 'syllabuses/playwright.json' },
+  { name: 'Linux Essentials', kind: 'learn', id: 'learn_linux_guide', syllabus: 'syllabuses/linux.json' },
+  { name: 'Git & GitHub Actions', kind: 'learn', id: 'learn_git_actions_guide', syllabus: 'syllabuses/git-actions.json' },
+  { name: 'AI Engineering Roadmap', kind: 'learn', id: 'learn_ai_roadmap_guide', syllabus: 'syllabuses/ai-roadmap.json' },
+  { name: 'JS Coding Quiz (MCQs)', kind: 'exam', id: 'js_coding_quiz', syllabus: '' },
+  { name: 'RTO Driving Quiz (MCQs)', kind: 'exam', id: 'llr_rto_in', syllabus: '' },
+];
+
+function runCmd(cmd, args, extraEnv = {}) {
+  return new Promise((resolve) => {
+    execFile(
+      cmd,
+      args,
+      { cwd: ROOT_DIR, env: { ...process.env, ...extraEnv }, maxBuffer: 1024 * 1024 * 4 },
+      (error, stdout, stderr) => {
+        resolve({
+          ok: !error,
+          code: error ? error.code ?? 1 : 0,
+          output: [stdout, stderr].filter(Boolean).join('\n').trim(),
+        });
+      }
+    );
+  });
+}
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 1024 * 1024) req.destroy();
+    });
+    req.on('end', () => {
+      try {
+        resolve(body ? JSON.parse(body) : {});
+      } catch (e) {
+        reject(e);
+      }
+    });
+  });
+}
+
+function sendJson(res, status, data) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(data));
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, `http://localhost:${PORT}`);
+
+  if (req.method === 'GET' && url.pathname === '/') {
+    const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(html);
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/modules') {
+    const list = MODULES.map((m) => {
+      const p = path.join(PACKS_DIR, `${m.id}.json`);
+      let count = 0;
+      if (fs.existsSync(p)) {
+        const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+        count = (d.lessons ?? d.questions ?? []).length;
+      }
+      return { ...m, count };
+    });
+    return sendJson(res, 200, { modules: list, hasEnvKey: Boolean(process.env.GEMINI_API_KEY) });
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/pack') {
+    const id = url.searchParams.get('id');
+    const mod = MODULES.find((m) => m.id === id);
+    if (!mod) return sendJson(res, 404, { error: 'Unknown module' });
+    const p = path.join(PACKS_DIR, `${mod.id}.json`);
+    if (!fs.existsSync(p)) return sendJson(res, 200, { items: [] });
+    const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return sendJson(res, 200, { items: d.lessons ?? d.questions ?? [] });
+  }
+
+  try {
+    if (req.method === 'POST' && url.pathname === '/api/delete-item') {
+      const { id, itemId } = await readJsonBody(req);
+      const mod = MODULES.find((m) => m.id === id);
+      if (!mod) return sendJson(res, 404, { error: 'Unknown module' });
+      const p = path.join(PACKS_DIR, `${mod.id}.json`);
+      const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+      const key = mod.kind === 'exam' ? 'questions' : 'lessons';
+      d[key] = (d[key] ?? []).filter((x) => x.id !== itemId);
+      d.updatedAt = new Date().toISOString();
+      fs.writeFileSync(p, JSON.stringify(d, null, 2) + '\n', 'utf8');
+      return sendJson(res, 200, { ok: true, output: `Deleted "${itemId}". Remaining: ${d[key].length}` });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/scan-pdfs') {
+      const { dir } = await readJsonBody(req);
+      if (!dir) return sendJson(res, 400, { error: 'Folder path is required' });
+      const r = await runCmd(process.execPath, ['tools/pdf-extractor.mjs', '--dir', dir, '--scan-only']);
+      return sendJson(res, 200, r);
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/extract-pdfs') {
+      const { dir, id, apiKey } = await readJsonBody(req);
+      if (!dir || !id) return sendJson(res, 400, { error: 'Folder path and module are required' });
+      const env = apiKey ? { GEMINI_API_KEY: apiKey } : {};
+      const r = await runCmd(process.execPath, ['tools/pdf-extractor.mjs', '--dir', dir, '--id', id, '--gemini'], env);
+      return sendJson(res, 200, r);
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/ai-generate') {
+      const { id, discover, url: targetUrl, topic, apiKey } = await readJsonBody(req);
+      const mod = MODULES.find((m) => m.id === id);
+      if (!mod) return sendJson(res, 400, { error: 'Unknown module' });
+      const args = ['tools/ai-generator.mjs', '--kind', mod.kind, '--id', mod.id, '--gemini'];
+      if (mod.syllabus) args.push('--menu', mod.syllabus);
+      if (discover) args.push('--discover', '--subject', mod.name);
+      if (targetUrl) args.push('--url', targetUrl);
+      else if (topic) args.push('--topic', topic);
+      const env = apiKey ? { GEMINI_API_KEY: apiKey } : {};
+      const r = await runCmd(process.execPath, args, env);
+      return sendJson(res, 200, r);
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/quality-check') {
+      const r = await runCmd(process.execPath, ['tools/quality-check.mjs']);
+      return sendJson(res, 200, r);
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/publish') {
+      const check = await runCmd(process.execPath, ['tools/quality-check.mjs']);
+      if (!check.ok) return sendJson(res, 200, { ok: false, output: `Quality check failed:\n${check.output}` });
+      const add = await runCmd('git', ['add', 'packs/', 'syllabuses/']);
+      if (!add.ok) return sendJson(res, 200, add);
+      const commit = await runCmd('git', ['commit', '-m', 'chore: update content via PrepOrbit Studio']);
+      const push = await runCmd('git', ['push', 'origin', 'main']);
+      return sendJson(res, 200, {
+        ok: push.ok,
+        output: [check.output, commit.output, push.output].filter(Boolean).join('\n\n'),
+      });
+    }
+  } catch (err) {
+    return sendJson(res, 500, { ok: false, output: err.message });
+  }
+
+  sendJson(res, 404, { error: 'Not found' });
+});
+
+server.listen(PORT, '127.0.0.1', () => {
+  console.log(`PrepOrbit Content Studio running at http://localhost:${PORT}`);
+});

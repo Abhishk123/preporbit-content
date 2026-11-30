@@ -4,7 +4,8 @@
   "description": "This repository powers **Over-the-Air (OTA)** exam questions and study modules for **PrepOrbit**—with **zero backend server required**.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "studio": "node studio/server.mjs",
+    "check": "node tools/quality-check.mjs"
   },
   "keywords": [],
   "author": "",

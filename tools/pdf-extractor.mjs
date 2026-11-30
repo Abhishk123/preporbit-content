@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
-import { cleanAndValidateLesson } from './analyze_content.mjs';
+import { cleanAndValidateLesson } from './quality-check.mjs';
 
 const require = createRequire(import.meta.url);
 const pdfParse = require('pdf-parse');

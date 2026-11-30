@@ -235,7 +235,7 @@ export function analyzePackFile(filePath, { fix = false } = {}) {
   return report;
 }
 
-if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('analyze_content.mjs')) {
+if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('quality-check.mjs')) {
   const fix = process.argv.includes('--fix');
   const files = fs
     .readdirSync(PACKS_DIR)
