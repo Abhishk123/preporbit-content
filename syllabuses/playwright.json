@@ -5,25 +5,130 @@
     {
       "section": "Setup & Architecture",
       "topics": [
-        { "title": "Playwright Architecture & Project Setup", "hint": "browser contexts, pages, npm init playwright" },
-        { "title": "Locators & Auto-Waiting", "hint": "getByRole, getByText, getByTestId, why avoid sleep" },
-        { "title": "Web-First Assertions (expect)", "hint": "toBeVisible, toHaveText, toHaveURL auto-retry" }
+        {
+          "title": "Playwright Architecture & Project Setup",
+          "hint": "browser contexts, pages, npm init playwright"
+        },
+        {
+          "title": "Locators & Auto-Waiting",
+          "hint": "getByRole, getByText, getByTestId, why avoid sleep"
+        },
+        {
+          "title": "Web-First Assertions (expect)",
+          "hint": "toBeVisible, toHaveText, toHaveURL auto-retry"
+        }
       ]
     },
     {
       "section": "Framework Design & Patterns",
       "topics": [
-        { "title": "Page Object Model (POM) in JS", "hint": "clean page classes, reusable actions & locators" },
-        { "title": "Custom Fixtures & Test Hooks", "hint": "test.extend, beforeEach, authenticated page fixture" },
-        { "title": "Authentication State Reuse (storageState)", "hint": "login once, reuse cookies/localStorage across tests" }
+        {
+          "title": "Page Object Model (POM) in JS",
+          "hint": "clean page classes, reusable actions & locators"
+        },
+        {
+          "title": "Custom Fixtures & Test Hooks",
+          "hint": "test.extend, beforeEach, authenticated page fixture"
+        },
+        {
+          "title": "Authentication State Reuse (storageState)",
+          "hint": "login once, reuse cookies/localStorage across tests"
+        }
       ]
     },
     {
       "section": "API, Network & CI Debugging",
       "topics": [
-        { "title": "API Testing & Network Mocking (page.route)", "hint": "request fixture, intercepting & mocking JSON responses" },
-        { "title": "Handling Popups, Frames & File Uploads", "hint": "frameLocator, waitForEvent('popup'), setInputFiles" },
-        { "title": "Parallelism, Retries & Trace Viewer", "hint": "workers, trace: on-first-retry, HTML reporter in CI" }
+        {
+          "title": "API Testing & Network Mocking (page.route)",
+          "hint": "request fixture, intercepting & mocking JSON responses"
+        },
+        {
+          "title": "Handling Popups, Frames & File Uploads",
+          "hint": "frameLocator, waitForEvent('popup'), setInputFiles"
+        },
+        {
+          "title": "Parallelism, Retries & Trace Viewer",
+          "hint": "workers, trace: on-first-retry, HTML reporter in CI"
+        }
+      ]
+    },
+    {
+      "section": "JavaScript Mastery for Automation",
+      "topics": [
+        {
+          "title": "Async/Await & Promise Management",
+          "hint": "Handling asynchronous flows, Promise.all for concurrent actions, and try-catch error boundaries in test scripts."
+        },
+        {
+          "title": "ES6+ Syntax for Test Scripts",
+          "hint": "Object destructuring for fixtures, template literals for dynamic locators, and arrow functions for concise code."
+        }
+      ]
+    },
+    {
+      "section": "Advanced Locator Strategies",
+      "topics": [
+        {
+          "title": "Complex Filtering & Chaining",
+          "hint": "Using locator.filter() with hasText, hasNot, and nested locator logic for identifying elements in dynamic tables."
+        },
+        {
+          "title": "Shadow DOM & Deep Nesting",
+          "hint": "Interacting with elements inside open/closed shadow roots and multi-level iframe traversal techniques."
+        }
+      ]
+    },
+    {
+      "section": "Data-Driven & Visual Testing",
+      "topics": [
+        {
+          "title": "Parameterized Testing with JSON",
+          "hint": "Using test.describe.each() and external JSON/CSV files to run the same test logic with multiple datasets."
+        },
+        {
+          "title": "Visual Regression Testing",
+          "hint": "Implementing expect(page).toHaveScreenshot() with custom pixel thresholds, masking, and snapshot management."
+        }
+      ]
+    },
+    {
+      "section": "Advanced Configuration & Lifecycle",
+      "topics": [
+        {
+          "title": "Global Setup & Teardown",
+          "hint": "Configuring globalSetup and globalTeardown for database seeding, environment cleanup, and one-time tasks."
+        },
+        {
+          "title": "Environment Variable Management",
+          "hint": "Using dotenv for multi-environment support (QA, Staging, Prod) and conditional logic in playwright.config.js."
+        }
+      ]
+    },
+    {
+      "section": "Emulation & Specialized Testing",
+      "topics": [
+        {
+          "title": "Mobile & Geolocation Emulation",
+          "hint": "Simulating mobile devices, touch events, GPS coordinates, and timezone overrides for localized testing."
+        },
+        {
+          "title": "Automated Accessibility Testing",
+          "hint": "Integrating @axe-core/playwright to scan pages for WCAG compliance violations and generating accessibility reports."
+        }
+      ]
+    },
+    {
+      "section": "Reporting & CI/CD Pipelines",
+      "topics": [
+        {
+          "title": "Allure & Custom Reporting",
+          "hint": "Generating Allure reports, adding metadata, attaching screenshots on failure, and custom step annotations."
+        },
+        {
+          "title": "GitHub Actions & Dockerization",
+          "hint": "Creating YAML workflows, caching dependencies, and running tests inside official Playwright Docker images."
+        }
       ]
     }
   ]

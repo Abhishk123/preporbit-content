@@ -2,7 +2,7 @@
   "id": "learn_playwright_js_guide",
   "title": "Playwright with JavaScript",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T07:43:19.013Z",
+  "updatedAt": "2026-11-30T10:50:05.827Z",
   "lessons": [
     {
       "id": "pw_001",
@@ -240,6 +240,242 @@
       "codeLanguage": "bash",
       "proTip": "In docker-compose.yml, add shm_size: \"2gb\" to your playwright service to prevent tab crashes.",
       "hash": "c9a8febb129f"
+    },
+    {
+      "id": "learn_playwright_js_guide_013",
+      "section": "JavaScript Mastery for Automation",
+      "title": "Async/Await & Promise Management",
+      "summary": "Playwright is built on asynchronous execution, meaning every browser interaction returns a Promise that must be resolved. Mastering async/await ensures your test steps execute in the correct sequence and allows for sophisticated error handling using try-catch blocks.",
+      "bullets": [
+        "Always use the await keyword before Playwright actions to prevent the script from outrunning the browser.",
+        "Use Promise.all() to handle concurrent events, such as clicking a button while simultaneously waiting for a network response.",
+        "Wrap critical test blocks in try-catch boundaries to provide custom error messages when elements fail to appear."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const { test, expect } = require('@playwright/test');\n\ntest('handle async flows', async ({ page }) => {\n  await page.goto('https://example.com');\n  \n  try {\n    // Wait for navigation and click simultaneously to avoid race conditions\n    await Promise.all([\n      page.waitForNavigation(),\n      page.click('#submit-button')\n    ]);\n  } catch (error) {\n    console.log('Navigation failed or timed out');\n  }\n});",
+      "codeLanguage": "javascript",
+      "proTip": "Avoid using forEach with async/await; use a for...of loop instead to ensure each iteration completes before the next one starts.",
+      "hash": "4df28fa28a87",
+      "sectionOrder": 4,
+      "order": 1
+    },
+    {
+      "id": "learn_playwright_js_guide_015",
+      "section": "JavaScript Mastery for Automation",
+      "title": "ES6+ Syntax for Test Scripts",
+      "summary": "Modern JavaScript features like object destructuring and template literals make Playwright scripts cleaner and more maintainable. These features allow you to extract specific test fixtures and build dynamic selectors without messy string concatenation.",
+      "bullets": [
+        "Use object destructuring in the test function signature to pull only the fixtures you need, like { page } or { request }.",
+        "Utilize template literals with backticks to inject variables directly into CSS or XPath strings.",
+        "Apply arrow functions for concise helper methods and cleaner hook definitions like beforeAll or afterEach."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const { test } = require('@playwright/test');\n\ntest('dynamic locators with ES6', async ({ page }) => {\n  const username = 'test_user_88';\n  \n  // Using template literals for dynamic IDs\n  const userRow = page.locator(`#user-row-${username}`);\n  \n  // Destructuring an object returned from a helper\n  const { id, status } = { id: 1, status: 'active' };\n  console.log(`User ${id} is ${status}`);\n});",
+      "codeLanguage": "javascript",
+      "output": "User 1 is active",
+      "proTip": "Use destructuring for Page Objects to keep your test steps readable and focused on the action rather than the object reference.",
+      "hash": "6a22fb34ac36",
+      "sectionOrder": 4,
+      "order": 2
+    },
+    {
+      "id": "learn_playwright_js_guide_017",
+      "section": "Advanced Locator Strategies",
+      "title": "Complex Filtering & Chaining",
+      "summary": "When dealing with dynamic tables or lists, simple selectors often fail. Playwright allows you to chain locators and apply filters based on internal text or the presence of specific child elements to pinpoint the exact target.",
+      "bullets": [
+        "Chain locators using .locator() to narrow the search area from a parent container to a specific child.",
+        "Use .filter({ hasText: '...' }) to select an element from a list based on its visible content.",
+        "Apply .filter({ has: page.locator('...') }) to find a parent element that contains a specific sub-element, like a row with a 'Delete' button."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "const { test } = require('@playwright/test');\n\ntest('filter dynamic table', async ({ page }) => {\n  await page.goto('https://example.com/users');\n\n  // Find the row containing 'John Doe' and click the 'Edit' button inside it\n  const targetRow = page.locator('tr').filter({\n    hasText: 'John Doe',\n    has: page.locator('button.edit-icon')\n  });\n\n  await targetRow.locator('button.edit-icon').click();\n});",
+      "codeLanguage": "javascript",
+      "proTip": "Chaining locators is safer than using complex XPath axes because Playwright can re-evaluate each part of the chain if the DOM changes.",
+      "hash": "cde260c28866",
+      "sectionOrder": 5,
+      "order": 1
+    },
+    {
+      "id": "learn_playwright_js_guide_019",
+      "section": "Advanced Locator Strategies",
+      "title": "Shadow DOM & Deep Nesting",
+      "summary": "Modern web components often hide elements inside Shadow Roots or iframes, which standard selectors cannot always reach. Playwright simplifies this by piercing open Shadow DOMs automatically and providing specialized locators for iframe traversal.",
+      "bullets": [
+        "Playwright's CSS engines pierce open Shadow DOM by default; no special 'shadow' keyword is usually required.",
+        "Use frameLocator() to switch context into an iframe before attempting to locate elements inside it.",
+        "For deeply nested structures, chain frameLocator calls to navigate through multiple levels of embedded documents."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "const { test } = require('@playwright/test');\n\ntest('interact with shadow and iframes', async ({ page }) => {\n  // Piercing Shadow DOM automatically\n  await page.locator('settings-menu >> #save-button').click();\n\n  // Accessing an element inside a nested iframe\n  const myFrame = page.frameLocator('#payment-gateway-frame');\n  await myFrame.locator('#card-number').fill('424242424242');\n});",
+      "codeLanguage": "javascript",
+      "proTip": "If a locator fails to find an element that clearly exists, check the 'Elements' tab in DevTools to see if it is wrapped in an <iframe>; if so, you must use frameLocator.",
+      "hash": "ec6ab3f38c5e",
+      "sectionOrder": 5,
+      "order": 2
+    },
+    {
+      "id": "learn_playwright_js_guide_021",
+      "section": "Data-Driven & Visual Testing",
+      "title": "Parameterized Testing with JSON",
+      "summary": "Parameterized testing allows you to run the same test logic multiple times using different data inputs from external sources like JSON files. This approach reduces code duplication and makes it easy to scale test coverage across various user scenarios or edge cases.",
+      "bullets": [
+        "Import JSON data directly into your test file using standard JavaScript imports.",
+        "Iterate over the data array using a for...of loop or test.describe.each().",
+        "Dynamically name tests using template literals to distinguish between different data iterations."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "const { test, expect } = require('@playwright/test');\nconst testData = [\n  { user: 'admin', role: 'SuperUser' },\n  { user: 'guest', role: 'Viewer' }\n];\n\nfor (const data of testData) {\n  test(`Login test for ${data.user}`, async ({ page }) => {\n    await page.goto('https://example.com/login');\n    await page.fill('#username', data.user);\n    await expect(page.locator('#role-display')).toHaveText(data.role);\n  });\n}",
+      "codeLanguage": "javascript",
+      "output": "2 passed (1.2s)",
+      "proTip": "Always include a unique identifier from your dataset in the test title so you can easily identify which specific data row failed in the report.",
+      "hash": "dd36665efab6",
+      "sectionOrder": 6,
+      "order": 1
+    },
+    {
+      "id": "learn_playwright_js_guide_023",
+      "section": "Data-Driven & Visual Testing",
+      "title": "Visual Regression Testing",
+      "summary": "Visual regression testing captures screenshots of your application and compares them against baseline images to detect UI changes. Playwright's built-in matcher handles pixel-by-pixel comparisons and allows for specific configurations like masking dynamic content.",
+      "bullets": [
+        "Use expect(page).toHaveScreenshot() to automatically compare the current view with a stored baseline.",
+        "Configure maxDiffPixels or threshold to allow for minor rendering variations.",
+        "Mask dynamic elements like dates or IDs to prevent false positives during visual comparisons."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const { test, expect } = require('@playwright/test');\n\ntest('Visual comparison of homepage', async ({ page }) => {\n  await page.goto('https://example.com');\n  // Masking a dynamic element like a clock to avoid false failures\n  await expect(page).toHaveScreenshot('homepage.png', {\n    mask: [page.locator('#current-time')],\n    threshold: 0.2\n  });\n});",
+      "codeLanguage": "javascript",
+      "output": "Screenshot comparison passed",
+      "proTip": "Run visual tests in a consistent environment like a Docker container because font rendering and anti-aliasing can vary between macOS, Windows, and Linux.",
+      "hash": "a2c985babe42",
+      "sectionOrder": 6,
+      "order": 2
+    },
+    {
+      "id": "learn_playwright_js_guide_025",
+      "section": "Advanced Configuration & Lifecycle",
+      "title": "Global Setup & Teardown",
+      "summary": "Global setup and teardown scripts run exactly once before all tests start and after all tests finish, respectively. This is ideal for heavy tasks like database seeding, starting a local server, or cleaning up environment-wide resources.",
+      "bullets": [
+        "Define globalSetup and globalTeardown paths in your playwright.config.js file.",
+        "Export a single default function from these files to handle the initialization logic.",
+        "Use global setup to perform one-time authentication and save the state for all subsequent tests."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "// global-setup.js\nasync function globalSetup(config) {\n  console.log('Seeding Database...');\n  // Logic to seed DB or start server goes here\n}\nmodule.exports = globalSetup;\n\n// playwright.config.js\nmodule.exports = {\n  globalSetup: require.resolve('./global-setup'),\n  globalTeardown: require.resolve('./global-teardown'),\n};",
+      "codeLanguage": "javascript",
+      "output": "Seeding Database...",
+      "proTip": "Avoid putting test-specific logic in global setup; keep it strictly for environment-level preparation to ensure tests remain independent.",
+      "hash": "108def41b471",
+      "sectionOrder": 7,
+      "order": 1
+    },
+    {
+      "id": "learn_playwright_js_guide_027",
+      "section": "Advanced Configuration & Lifecycle",
+      "title": "Environment Variable Management",
+      "summary": "Managing environment variables allows you to switch between QA, Staging, and Production environments without changing your test code. By using the dotenv package, you can load specific configurations based on a shell variable or a .env file.",
+      "bullets": [
+        "Install and require dotenv at the top of your playwright.config.js to load local variables.",
+        "Access variables using process.env.VARIABLE_NAME throughout your tests and configuration.",
+        "Set default values or conditional logic to handle missing environment variables gracefully."
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 4,
+      "code": "// playwright.config.js\nrequire('dotenv').config();\n\nmodule.exports = {\n  use: {\n    baseURL: process.env.STAGING === 'true' \n      ? 'https://staging.example.com' \n      : 'https://qa.example.com',\n    headless: true,\n  },\n};\n\n// In a test file:\n// console.log('Testing with API Key:', process.env.API_KEY);",
+      "codeLanguage": "javascript",
+      "proTip": "Never commit your .env files containing secrets or passwords to version control; always use a .env.example template instead.",
+      "hash": "9c8141795919",
+      "sectionOrder": 7,
+      "order": 2
+    },
+    {
+      "id": "learn_playwright_js_guide_029",
+      "section": "Emulation & Specialized Testing",
+      "title": "Mobile & Geolocation Emulation",
+      "summary": "Playwright allows you to simulate specific devices, viewports, and geographic locations to test responsive design and localized content. This ensures your application behaves correctly for mobile users and users in different timezones or regions.",
+      "bullets": [
+        "Use devices from playwright.devices to mimic specific hardware like iPhones.",
+        "Override geolocation and permissions to test location-based features.",
+        "Set timezoneId to verify date and time formatting for global users."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const { test, expect, devices } = require('@playwright/test');\n\ntest.use({\n  ...devices['iPhone 13'],\n  geolocation: { longitude: 12.4924, latitude: 41.8902 },\n  permissions: ['geolocation'],\n  timezoneId: 'Europe/Rome'\n});\n\ntest('check localized content', async ({ page }) => {\n  await page.goto('https://www.google.com/maps');\n  // Logic to verify location-specific UI\n});",
+      "codeLanguage": "javascript",
+      "output": "1 passed",
+      "proTip": "Always grant 'geolocation' permissions in the test context to avoid manual browser prompts during automation.",
+      "hash": "41caeed09b53",
+      "sectionOrder": 8,
+      "order": 1
+    },
+    {
+      "id": "learn_playwright_js_guide_031",
+      "section": "Emulation & Specialized Testing",
+      "title": "Automated Accessibility Testing",
+      "summary": "Accessibility testing ensures your web application is usable by everyone, including people with disabilities. By integrating @axe-core/playwright, you can automatically scan your pages for WCAG compliance violations during your test execution.",
+      "bullets": [
+        "Install @axe-core/playwright to perform automated accessibility audits.",
+        "Scan the entire page or specific components for accessibility violations.",
+        "Generate detailed reports identifying impact levels and remediation steps."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const { test, expect } = require('@playwright/test');\nconst AxeBuilder = require('@axe-core/playwright');\n\ntest('accessibility scan', async ({ page }) => {\n  await page.goto('https://example.com');\n  const accessibilityScanResults = await new AxeBuilder({ page }).analyze();\n  expect(accessibilityScanResults.violations).toEqual([]);\n});",
+      "codeLanguage": "javascript",
+      "output": "Error: expect(received).toEqual(expected) // if violations found",
+      "proTip": "Use accessibility scans on individual components during development to catch issues before they reach the production environment.",
+      "hash": "15660ba0f1be",
+      "sectionOrder": 8,
+      "order": 2
+    },
+    {
+      "id": "learn_playwright_js_guide_033",
+      "section": "Reporting & CI/CD Pipelines",
+      "title": "Allure & Custom Reporting",
+      "summary": "Allure is a flexible multi-language test report tool that provides a clear graphical representation of test results. It allows you to attach screenshots, videos, and custom metadata to help debug failures and track project health.",
+      "bullets": [
+        "Install allure-playwright and configure it in playwright.config.js.",
+        "Use allure.label and allure.description to add rich metadata to tests.",
+        "Automatically attach screenshots and traces on test failure for easier debugging."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "const { test } = require('@playwright/test');\nconst { allure } = require('allure-playwright');\n\ntest('reporting test', async ({ page }) => {\n  allure.label('severity', 'critical');\n  allure.link('https://jira.com/issue-1', 'Jira Ticket');\n  await page.goto('https://playwright.dev');\n  await allure.step('Check title', async () => {\n    // test logic\n  });\n});",
+      "codeLanguage": "javascript",
+      "output": "Allure report generated at ./allure-results",
+      "proTip": "Use custom steps (allure.step) to break down complex tests into readable logical blocks in the final report.",
+      "hash": "e7b96b0eec4f",
+      "sectionOrder": 9,
+      "order": 1
+    },
+    {
+      "id": "learn_playwright_js_guide_035",
+      "section": "Reporting & CI/CD Pipelines",
+      "title": "GitHub Actions & Dockerization",
+      "summary": "Continuous Integration (CI) ensures tests run automatically on every code change. Using GitHub Actions with Playwright's official Docker images provides a consistent, isolated environment that prevents 'it works on my machine' issues.",
+      "bullets": [
+        "Define a YAML workflow in .github/workflows to trigger tests on push or PR.",
+        "Use the official mcr.microsoft.com/playwright Docker image for environment consistency.",
+        "Cache npm dependencies and Playwright browsers to speed up CI execution times."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 6,
+      "code": "name: Playwright Tests\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    container: mcr.microsoft.com/playwright:v1.40.0-jammy\n    steps:\n      - uses: actions/checkout@v3\n      - name: Install dependencies\n        run: npm ci\n      - name: Run tests\n        run: npx playwright test",
+      "codeLanguage": "yaml",
+      "output": "Job 'test' completed successfully on GitHub Actions",
+      "proTip": "Always pin your Docker image version to match your local Playwright version to avoid unexpected browser compatibility issues.",
+      "hash": "b019ebb6f2d5",
+      "sectionOrder": 9,
+      "order": 2
     }
   ]
 }
