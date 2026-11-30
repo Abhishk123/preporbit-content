@@ -2,7 +2,7 @@
   "id": "learn_ai_roadmap_guide",
   "title": "AI Engineering & Automation Roadmap",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T13:26:26.674Z",
+  "updatedAt": "2026-11-30T15:01:10.341Z",
   "lessons": [
     {
       "id": "ai_001",
@@ -245,20 +245,6 @@
       "hash": "e545ef1fb5ad"
     },
     {
-      "id": "learn_ai_roadmap_guide_pdf_13",
-      "section": "AI & GenAI Master Guide for SDET",
-      "title": "AI & GenAI Master Guide for SDET Overview",
-      "summary": "Artificial Intelligence, GenAI & Agentic Systems Guide for SDET Foundations, Evaluation Frameworks, RAG, and Testing AI Systems for Senior SDETs & QA Architects. AI is transforming quality engineering in two fundamental ways: (1) Testing AI/LLM-powered features (evaluation, safety, hallucination detection), and (2) Using AI agents to accelerate test authoring, root-cause analysis, and self- healing automation.",
-      "bullets": [
-        "Artificial Intelligence, GenAI & Agentic Systems Guide for SDET",
-        "Foundations, Evaluation Frameworks, RAG, and Testing AI Systems for Senior SDETs & QA Architects.",
-        "AI is transforming quality engineering in two fundamental ways: (1) Testing AI/LLM-powered features (evaluation,"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 3,
-      "hash": "ae9b43c575f5"
-    },
-    {
       "id": "learn_ai_roadmap_guide_pdf_15",
       "section": "AI & GenAI Master Guide for SDET",
       "title": "Core LLM & GenAI Fundamentals",
@@ -299,34 +285,6 @@
       "difficulty": "Intermediate",
       "readMinutes": 2,
       "hash": "d9ac9f905930"
-    },
-    {
-      "id": "learn_ai_roadmap_guide_pdf_21",
-      "section": "AI & GenAI Master Guide for SDET",
-      "title": "Compare retrieved chunks against query using",
-      "summary": "cross-encoders or LLM-as-a-judge. Groundedness (Faithfulness)",
-      "bullets": [
-        "cross-encoders or LLM-as-a-judge.",
-        "Groundedness",
-        "(Faithfulness)"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 2,
-      "hash": "3a60768508c8"
-    },
-    {
-      "id": "learn_ai_roadmap_guide_pdf_23",
-      "section": "AI & GenAI Master Guide for SDET",
-      "title": "Is the LLM response strictly derived from the",
-      "summary": "retrieved context (no hallucinations)? Verify every factual claim in the response maps to an evidence sentence in retrieved context. Answer Relevance Does the response directly answer what the user asked?",
-      "bullets": [
-        "retrieved context (no hallucinations)?",
-        "Verify every factual claim in the response maps to",
-        "an evidence sentence in retrieved context."
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 2,
-      "hash": "ef2a370b135f"
     },
     {
       "id": "learn_ai_roadmap_guide_pdf_25",
@@ -385,22 +343,6 @@
       "hash": "325da822eb4d"
     },
     {
-      "id": "learn_js_guide_pdf_120",
-      "section": "INTERVIEW PREP CHEATSHEET",
-      "title": "INTERVIEW PREP CHEATSHEET Overview",
-      "summary": "Senior SDET Fast-Track Interview Recall Cheatsheet Senior Fast-Track Active Recall Blueprint (5 YOE SDET & Automation Architect) Do not panic. You have already worked with these technologies, so your brain has dormant neural pathways. You do not need months of bottom-up reading. You only need Active Recall and Pattern Recognition to trigger your muscle memory.",
-      "bullets": [
-        "Senior SDET Fast-Track Interview Recall Cheatsheet",
-        "Senior Fast-Track Active Recall Blueprint (5 YOE SDET & Automation Architect)",
-        "Do not panic. You have already worked with these technologies, so your brain has dormant neural pathways. You"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 3,
-      "hash": "265daac5620c",
-      "sectionOrder": 999,
-      "order": 1100
-    },
-    {
       "id": "learn_js_guide_pdf_122",
       "section": "INTERVIEW PREP CHEATSHEET",
       "title": "The 4-Week Reverse-Engineering Sprint",
@@ -447,22 +389,6 @@
       "hash": "70143b566b18",
       "sectionOrder": 999,
       "order": 1110
-    },
-    {
-      "id": "learn_js_guide_pdf_142",
-      "section": "ROADMAP",
-      "title": "ROADMAP Overview",
-      "summary": "Senior Automation, Full-Stack QA & AI Roadmap (5+ YOE SDET) > Profile: 5+ YOE Senior SDET / QA Automation Architect > Core Stack: Playwright (TypeScript/JavaScript), Angular, Node.js, SQL & PostgreSQL, Linux, Git, Docker & Cloud CI/CD, GenAI & Agents. > Print Edition: High-contrast, formatted for clear physical printing and zero eye strain.",
-      "bullets": [
-        "Senior Automation, Full-Stack QA & AI Roadmap (5+ YOE SDET)",
-        "> Profile: 5+ YOE Senior SDET / QA Automation Architect",
-        "> Core Stack: Playwright (TypeScript/JavaScript), Angular, Node.js, SQL & PostgreSQL, Linux, Git, Docker & Cloud CI/CD,"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 2,
-      "hash": "e300ae598503",
-      "sectionOrder": 999,
-      "order": 1111
     },
     {
       "id": "learn_js_guide_pdf_144",

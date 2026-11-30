@@ -74,6 +74,9 @@ export function cleanAndValidateLesson(raw) {
   const codeLanguage = cleanText(raw?.codeLanguage || 'javascript').toLowerCase();
   const output = cleanText(raw?.output);
   const proTip = cleanText(raw?.proTip);
+  const syntax = cleanCodeBlock(raw?.syntax);
+  const realWorldExample = cleanCodeBlock(raw?.realWorldExample);
+  const commonMistake = cleanText(raw?.commonMistake);
   const rawDiff = cleanText(raw?.difficulty || 'Beginner').toLowerCase();
   const difficulty =
     rawDiff === 'intermediate'
@@ -83,8 +86,11 @@ export function cleanAndValidateLesson(raw) {
         : 'Beginner';
   const readMinutes = Math.min(15, Math.max(1, Number(raw?.readMinutes) || 2));
 
-  if (title.length < 3 || title.length > 90) {
+  if (title.length < 4 || title.length > 90) {
     errors.push(`Invalid title length (${title.length})`);
+  }
+  if (/(?:^RUN\s|\b(?:using|from|the|in|for|of|with|and|to|or|a|an)$)/i.test(title)) {
+    errors.push(`Fragmented/incomplete title: "${title}"`);
   }
   if (summary.length < 30) {
     errors.push(`Summary too short (${summary.length} chars)`);
@@ -123,6 +129,9 @@ export function cleanAndValidateLesson(raw) {
     ...(code ? { code, codeLanguage } : {}),
     ...(output ? { output } : {}),
     ...(proTip ? { proTip } : {}),
+    ...(syntax ? { syntax } : {}),
+    ...(realWorldExample ? { realWorldExample } : {}),
+    ...(commonMistake ? { commonMistake } : {}),
     ...(raw?.hash ? { hash: String(raw.hash) } : {}),
   };
 

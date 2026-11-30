@@ -2,7 +2,7 @@
   "id": "learn_docker_aws_guide",
   "title": "Docker, CI/CD & Cloud (AWS)",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30T13:04:46.197Z",
+  "updatedAt": "2026-11-30T15:01:10.347Z",
   "lessons": [
     {
       "id": "doc_001",
@@ -65,20 +65,6 @@
       "hash": "doc003aws"
     },
     {
-      "id": "learn_docker_aws_guide_pdf_4",
-      "section": "Docker & CI CD for Playwright Test Grids",
-      "title": "Docker & CI CD for Playwright Test Grids Overview",
-      "summary": "Docker & CI-CD for Playwright Test Grids - Senior Guide 1. Docker Fundamentals for Test Automation Docker packages the entire test execution environment--including browser binaries, operating system font packages, Node.js dependencies, and environment variables--into an immutable, reproducible container. This guarantees zero \"works on my machine\" inconsistencies between local development and CI/CD runners.",
-      "bullets": [
-        "Docker & CI-CD for Playwright Test Grids - Senior Guide",
-        "1. Docker Fundamentals for Test Automation",
-        "Docker packages the entire test execution environment--including browser binaries, operating system font packages,"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 3,
-      "hash": "d1c41a21f85a"
-    },
-    {
       "id": "learn_docker_aws_guide_pdf_6",
       "section": "Docker & CI CD for Playwright Test Grids",
       "title": "The Chromium /dev/shm Shared Memory Crash & Fix",
@@ -91,21 +77,6 @@
       "difficulty": "Intermediate",
       "readMinutes": 3,
       "hash": "55f88fd02632"
-    },
-    {
-      "id": "learn_docker_aws_guide_pdf_8",
-      "section": "Docker & CI CD for Playwright Test Grids",
-      "title": "RUN npm ci",
-      "summary": "COPY . . CMD [\"npx\", \"playwright\", \"test\"] 4. GitHub Actions Parallel Matrix Sharding Running tests sequentially takes too long. Sharding distributes tests across multiple parallel virtual machines simultaneously. name: Playwright Tests on: [push, pull_request] jobs: test: runs-on: ubuntu-latest strategy: fail-fast: false matrix: shardIndex: [1, 2, 3, 4] shardTotal: [4] steps:",
-      "bullets": [
-        "uses: actions/checkout@v4",
-        "uses: actions/setup-node@v4",
-        "run: npm ci",
-        "run: npx playwright install --with-deps"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 3,
-      "hash": "10050d52168e"
     },
     {
       "id": "learn_docker_aws_guide_pdf_10",
@@ -122,22 +93,6 @@
       "hash": "ebf37b0e53e1"
     },
     {
-      "id": "learn_docker_aws_guide_pdf_12",
-      "section": "Docker Interview Questions",
-      "title": "Docker Interview Questions Overview",
-      "summary": "Docker Interview Questions 30 Most Asked Real Interview Questions Q1. What is Docker and why is it used? Answer: Docker is a containerization platform that packages an application along with its dependencies into lightweight, portable containers. It ensures the application behaves consistently across development, testing, and production environments while simplifying deployment and scaling. Q2. What is the difference between a container and a virtual machine? Answer: A virtual machine includes a complete guest oper",
-      "bullets": [
-        "Docker Interview Questions",
-        "30 Most Asked Real Interview Questions",
-        "Q1. What is Docker and why is it used?"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 3,
-      "code": "docker run creates a new container from an image and starts it. docker start only starts an existing\ndocker stop sends a SIGTERM signal and allows the application to shut down gracefully. docker kill",
-      "codeLanguage": "text",
-      "hash": "fd561c59d694"
-    },
-    {
       "id": "learn_docker_aws_guide_pdf_14",
       "section": "Docker Interview Questions",
       "title": "Docker Interview Questions",
@@ -150,20 +105,6 @@
       "difficulty": "Intermediate",
       "readMinutes": 3,
       "hash": "1f372745fb71"
-    },
-    {
-      "id": "learn_docker_aws_guide_pdf_16",
-      "section": "Docker Interview Questions",
-      "title": "Q17. What is the difference between bridge network and host network in",
-      "summary": "Docker? Answer: A bridge network creates an isolated private network for containers and supports port mapping to expose services. A host network shares the host machine's network stack directly, providing better performance but less isolation because no separate network namespace is created. Q18. How do containers communicate with each other in Docker? Answer: Containers connected to the same Docker network can communicate using container names or service names instead of IP addresses. Docker's built-in DNS automat",
-      "bullets": [
-        "Docker?",
-        "Answer:",
-        "A bridge network creates an isolated private network for containers and supports port mapping to"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 3,
-      "hash": "2e94b8002c20"
     },
     {
       "id": "learn_docker_aws_guide_pdf_18",

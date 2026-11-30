@@ -234,12 +234,15 @@ ${sourceBlock}`
 Return ONLY a JSON array of objects with exact keys:
 - "section": string (e.g. "Fundamentals", "Functions & Scope", "Arrays & Objects", "Async JavaScript", "ES6+ & Modern JS")
 - "title": string (concise topic title)
-- "summary": string (clear, practical 2-4 sentence explanation)
+- "summary": string (clear, beginner-friendly "What & Why" explanation in 2-4 simple sentences, W3Schools/MDN style)
+- "syntax": string (short 1-3 line syntax pattern)
 - "bullets": array of 3-4 concise key takeaways
-- "code": string (valid, runnable, copyable code example with no markdown backticks)
+- "code": string (simple, valid, runnable code example with no markdown backticks)
+- "realWorldExample": string (practical real-world usage snippet, or empty string)
 - "codeLanguage": string (e.g. "javascript", "java", "dart")
-- "output": string (exact console/program output for the code example, or empty string)
-- "proTip": string (1 practical best practice or common mistake to avoid)
+- "output": string (exact console/program output for the simple example, or empty string)
+- "commonMistake": string (1 common pitfall beginners make and how to avoid it)
+- "proTip": string (1 practical best practice)
 - "difficulty": string ("Beginner" | "Intermediate" | "Advanced")
 - "readMinutes": integer (1-6)
 

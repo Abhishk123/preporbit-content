@@ -2,13 +2,13 @@
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
   "version": "2.0.0",
-  "updatedAt": "2026-11-30T13:04:46.201Z",
+  "updatedAt": "2026-11-30T15:01:10.372Z",
   "lessons": [
     {
       "id": "js_lesson_001",
       "section": "Fundamentals",
       "title": "Variables: var, let, and const",
-      "summary": "JavaScript provides three ways to declare variables. Modern code uses const by default for values that shouldn't be reassigned, and let when a variable needs to change. Avoid var because it is function-scoped and hoisted in ways that cause subtle bugs.",
+      "summary": "Think of variables as labeled boxes that store data. In modern JavaScript, use const by default when the reference should not change, and use let when you need to reassign a new value (like a score counter). Avoid var because it ignores { } block boundaries and can accidentally overwrite variables.",
       "bullets": [
         "const prevents reassignment, though objects/arrays declared with const can still be mutated",
         "let is block-scoped ({ ... }) and can be reassigned",
@@ -22,13 +22,16 @@
       "proTip": "Always start with const. Switch to let only when you actually need to reassign the variable.",
       "hash": "js01varletconst",
       "sectionOrder": 1,
-      "order": 1
+      "order": 1,
+      "syntax": "const fixedName = value;\nlet changeableValue = value;",
+      "realWorldExample": "// Shopping cart: items array reference stays const, total changes with let\nconst cart = ['Book', 'Pen'];\ncart.push('Notebook'); // Allowed: mutating array contents\nlet total = 0;\ntotal += 250;\nconsole.log(cart, total);",
+      "commonMistake": "Trying to reassign a const variable (const x = 1; x = 2;) throws TypeError: Assignment to constant variable."
     },
     {
       "id": "js_lesson_002",
       "section": "Fundamentals",
       "title": "Data Types & typeof Operator",
-      "summary": "JavaScript has 7 primitive types (string, number, boolean, undefined, null, symbol, bigint) and 1 reference type (object, which includes arrays and functions). Primitives are copied by value, while objects are copied by reference.",
+      "summary": "Every value in JavaScript belongs to a type. Primitives (string, number, boolean, undefined, null, symbol, bigint) hold a single simple value. Objects (including arrays and functions) hold collections of key-value pairs or reusable code. Use typeof to inspect a value type at runtime.",
       "bullets": [
         "typeof null famously returns 'object' — a historical JS quirk",
         "Use Array.isArray(val) instead of typeof to check for arrays",
@@ -42,13 +45,16 @@
       "proTip": "Never rely on typeof x === 'object' alone when checking for plain objects — check x !== null && !Array.isArray(x) too.",
       "hash": "js02datatypes",
       "sectionOrder": 1,
-      "order": 2
+      "order": 2,
+      "syntax": "typeof value  // returns \"string\", \"number\", \"boolean\", \"object\", etc.",
+      "realWorldExample": "function formatPrice(val) {\n  if (typeof val !== 'number') return 'Invalid price';\n  return `₹${val.toFixed(2)}`;\n}\nconsole.log(formatPrice(99));\nconsole.log(formatPrice('99'));",
+      "commonMistake": "Checking typeof null === \"null\" — it actually returns \"object\" due to a 1995 JS bug! Always check val === null directly."
     },
     {
       "id": "js_lesson_003",
       "section": "Fundamentals",
       "title": "Operators & Type Coercion",
-      "summary": "Strict equality (===) checks both value and type without converting operands, whereas loose equality (==) performs implicit type coercion. Modern JS also includes nullish coalescing (??) and optional chaining (?.) for safe property access.",
+      "summary": "Strict equality (===) compares both value AND type, so 5 === \"5\" is false. Loose equality (==) silently converts types first, which causes confusing bugs. Modern JS also gives you ?? (nullish coalescing) for safe defaults and ?. (optional chaining) to read nested properties without crashing.",
       "bullets": [
         "Prefer === and !== over == and != to avoid unexpected type conversions",
         "?? only falls back on null or undefined (unlike ||, which treats 0 and '' as falsy)",
@@ -62,7 +68,10 @@
       "proTip": "Use ?? for numeric defaults like 0 or empty strings '' so valid falsy values are preserved.",
       "hash": "js03operators",
       "sectionOrder": 1,
-      "order": 3
+      "order": 3,
+      "syntax": "a === b          // strict equality\nval ?? fallback  // only if val is null or undefined\nobj?.nested?.key // safe nested read",
+      "realWorldExample": "const apiUser = { name: 'Asha', retries: 0 };\n// 0 is a valid number, so ?? keeps 0 (while || would wrongly return 3)\nconst retries = apiUser.retries ?? 3;\nconst city = apiUser.address?.city ?? 'Not provided';\nconsole.log(retries, city);",
+      "commonMistake": "Using || for numeric defaults like (count || 10) when count can be 0 — || treats 0 as falsy and replaces it with 10!"
     },
     {
       "id": "learn_js_guide_121",
@@ -169,7 +178,7 @@
       "id": "js_fn_arrow",
       "section": "Functions",
       "title": "Arrow Functions",
-      "summary": "Arrow functions (=>) provide shorter syntax than traditional function expressions and support implicit return for single expressions. Crucially, they do not bind their own this — instead, they inherit this lexically from the enclosing scope.",
+      "summary": "Arrow functions (=>) are a shorter, cleaner way to write functions in JavaScript. For a single-line calculation, you can omit { } and the return keyword. Unlike regular functions, arrow functions do NOT create their own \"this\" — they keep the \"this\" from the surrounding code.",
       "bullets": [
         "Single-expression arrows return automatically without curly braces or return",
         "Wrap object literal returns in parentheses: () => ({ id: 1 })",
@@ -183,7 +192,10 @@
       "proTip": "Avoid using arrow functions as object methods when you need this to refer to the object itself.",
       "hash": "jsfnarrow01",
       "sectionOrder": 3,
-      "order": 2
+      "order": 2,
+      "syntax": "const fn = (param1, param2) => expression;\nconst multiLine = (param) => {\n  return result;\n};",
+      "realWorldExample": "const prices = [100, 200, 350];\nconst withTax = prices.map((p) => Math.round(p * 1.18));\nconsole.log(withTax);",
+      "commonMistake": "Writing () => { id: 1 } without parentheses — JS thinks { } is a function body and returns undefined! Wrap objects in (): () => ({ id: 1 })."
     },
     {
       "id": "js_fn_params",
@@ -249,7 +261,7 @@
       "id": "js_lesson_008",
       "section": "Functions",
       "title": "Closures & Lexical Scope",
-      "summary": "A closure is formed when an inner function remembers and accesses variables from its outer function even after the outer function has finished executing. Closures power private state, factory functions, and event callbacks.",
+      "summary": "A closure happens when an inner function remembers variables from its outer function even after the outer function has finished running. Think of it like a backpack of variables that the inner function carries wherever it goes — making private counters, factories, and callbacks possible.",
       "bullets": [
         "Each call to the outer function creates a fresh, isolated lexical scope",
         "Ideal for data privacy without exposing internal state directly",
@@ -263,7 +275,10 @@
       "proTip": "Inside a loop, always use let instead of var so each callback closure captures its own loop value.",
       "hash": "js08closures",
       "sectionOrder": 3,
-      "order": 6
+      "order": 6,
+      "syntax": "function outer() {\n  let secret = 0;\n  return () => ++secret;\n}",
+      "realWorldExample": "// Playwright / API retry helper using closure to remember maxRetries\nfunction makeLimiter(maxCalls) {\n  let calls = 0;\n  return () => (++calls <= maxCalls ? 'Allowed' : 'Blocked');\n}\nconst check = makeLimiter(2);\nconsole.log(check(), check(), check());",
+      "commonMistake": "Using var inside a for loop with setTimeout(() => console.log(i), 100) — all callbacks share the same i! Use let instead."
     },
     {
       "id": "js_lesson_009",
@@ -371,7 +386,7 @@
       "id": "js_lesson_010",
       "section": "Arrays & Objects",
       "title": "Array Essentials: map, filter & reduce",
-      "summary": "Modern JavaScript favors immutable array methods over manual index loops. map transforms every element, filter keeps matching elements, and reduce combines an array into a single value or summary object.",
+      "summary": "Instead of writing manual for-loops with i++, modern JS gives you three clean array methods: filter() picks matching items, map() transforms every item into a new shape, and reduce() combines all items into one final value (like a sum or summary object). None of them modify the original array.",
       "bullets": [
         "map() and filter() always return a new array without mutating the original",
         "reduce() takes an accumulator and current item plus an initial value",
@@ -385,7 +400,10 @@
       "proTip": "Always pass an initial value (like 0 or {}) as the second argument to reduce() to prevent errors on empty arrays.",
       "hash": "js10arrays",
       "sectionOrder": 4,
-      "order": 1
+      "order": 1,
+      "syntax": "arr.filter(item => condition)\n   .map(item => transformed)\n   .reduce((acc, item) => acc + item, initialValue)",
+      "realWorldExample": "const tests = [\n  { name: 'Login', passed: true, ms: 420 },\n  { name: 'Cart', passed: false, ms: 900 },\n  { name: 'Checkout', passed: true, ms: 610 },\n];\nconst passedMs = tests.filter(t => t.passed).reduce((sum, t) => sum + t.ms, 0);\nconsole.log('Passed duration:', passedMs);",
+      "commonMistake": "Forgetting to return a value inside .map(x => { x * 2 }) when using curly braces { } — without return, you get [undefined, undefined]."
     },
     {
       "id": "learn_js_guide_125",
@@ -492,7 +510,7 @@
       "id": "js_lesson_015",
       "section": "Async JavaScript",
       "title": "Async / Await with Error Handling",
-      "summary": "async/await provides clean, top-to-bottom syntax over Promises. Marking a function async makes it always return a Promise, and await pauses execution inside that function until the awaited Promise settles.",
+      "summary": "JavaScript runs network requests and timers asynchronously so the app never freezes. Marking a function async lets you write await before a Promise, making asynchronous code read top-to-bottom like normal synchronous code. Always wrap await calls in try/catch so network failures are handled gracefully.",
       "bullets": [
         "Always wrap awaited network or I/O calls in try/catch blocks",
         "Check response.ok when using fetch() because HTTP 404/500 does not reject automatically",
@@ -506,7 +524,10 @@
       "proTip": "Don't put await inside a forEach callback — use for...of for sequential awaits or Promise.all(arr.map(...)) for parallel awaits.",
       "hash": "js15asyncawait",
       "sectionOrder": 5,
-      "order": 3
+      "order": 3,
+      "syntax": "async function load() {\n  try {\n    const data = await fetchSomething();\n  } catch (err) { /* handle error */ }\n}",
+      "realWorldExample": "async function fetchUsersParallel(ids) {\n  const tasks = ids.map((id) => Promise.resolve({ id, ok: true }));\n  return Promise.all(tasks);\n}\nfetchUsersParallel([1, 2, 3]).then(console.log);",
+      "commonMistake": "Using await inside array.forEach(...) — forEach does not wait for async callbacks! Use for...of for sequential awaits or Promise.all(arr.map(...)) for parallel."
     },
     {
       "id": "learn_js_guide_127",
