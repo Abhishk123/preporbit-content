@@ -7,40 +7,67 @@
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --primary: #2563eb; --text: #0f172a; --muted: #64748b; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
-    .wrap { max-width: 1020px; margin: 0 auto; display: grid; gap: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 16px; }
     header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     h1 { margin: 0; font-size: 22px; }
     .sub { color: var(--muted); font-size: 13px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #dbeafe; color: #1d4ed8; margin-left: 8px; vertical-align: middle; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .card h2 { margin: 0 0 12px; font-size: 16px; }
+    .card h2 { margin: 0 0 10px; font-size: 16px; }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
     input, select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
     button { border: 0; border-radius: 9px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; background: var(--primary); color: #fff; }
     button.secondary { background: #e2e8f0; color: var(--text); }
     button.success { background: #0f766e; }
     button.danger { background: #dc2626; padding: 5px 10px; font-size: 12px; }
     button:disabled { opacity: 0.55; cursor: wait; }
     pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 10px; font-size: 12.5px; max-height: 240px; overflow: auto; white-space: pre-wrap; margin: 0; }
-    .list { max-height: 300px; overflow: auto; display: grid; gap: 8px; margin-top: 10px; }
+    .list { max-height: 320px; overflow: auto; display: grid; gap: 8px; margin-top: 10px; }
     .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; }
     .pill { font-size: 11px; background: #eff6ff; color: #1d4ed8; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
-        <h1>PrepOrbit Content Studio</h1>
+        <h1>PrepOrbit Content Studio <span id="modeBadge" class="badge">Detecting...</span></h1>
         <div class="sub">Manage topics, extract PDFs without duplicates, check quality &amp; publish OTA updates</div>
       </div>
       <div class="row" style="margin:0">
         <button class="secondary" onclick="runCheck()">Run Quality Check</button>
-        <button class="success" onclick="publish()">Publish to GitHub</button>
+        <button id="publishBtn" class="success" onclick="publish()">Publish to GitHub</button>
       </div>
     </header>
+
+    <div id="cloudAuthCard" class="card hidden">
+      <h2>GitHub Cloud Access (Stored Only in Your Browser)</h2>
+      <div class="grid">
+        <div>
+          <label>GitHub Fine-Grained Token (scoped ONLY to preporbit-content: Contents + Actions R/W)</label>
+          <input id="ghToken" type="password" placeholder="github_pat_..." oninput="saveKeys()" />
+        </div>
+        <div>
+          <label>Gemini API Key (only needed for browser PDF extraction; Actions uses your GitHub Secret)</label>
+          <input id="cloudGeminiKey" type="password" placeholder="AIza... (optional)" oninput="saveKeys()" />
+        </div>
+      </div>
+      <div class="row">
+        <label style="margin:0; display:flex; align-items:center; gap:6px; font-weight:500;">
+          <input id="rememberKeys" type="checkbox" style="width:auto" onchange="saveKeys()" />
+          Remember in this browser (uncheck to clear when tab closes)
+        </label>
+        <button class="secondary" onclick="clearKeys()">Clear Saved Tokens</button>
+      </div>
+      <div class="hint">
+        Security tip: Create a <strong>Fine-Grained PAT</strong> on GitHub restricted <strong>only</strong> to <code>Abhishk123/preporbit-content</code> with <strong>Contents (Read &amp; Write)</strong> and <strong>Actions (Read &amp; Write)</strong>.
+      </div>
+    </div>
 
     <div class="card">
       <div class="grid">
@@ -48,8 +75,8 @@
           <label>1. Select Module</label>
           <select id="moduleSelect" onchange="loadItems()"></select>
         </div>
-        <div>
-          <label>2. Gemini API Key (only needed for AI / PDF extraction)</label>
+        <div id="localKeyWrap">
+          <label>2. Gemini API Key (only needed for local AI / PDF extraction)</label>
           <input id="apiKey" type="password" placeholder="Paste key or leave blank if GEMINI_API_KEY is set" />
         </div>
       </div>
@@ -57,12 +84,22 @@
 
     <div class="grid">
       <div class="card">
-        <h2>Extract from Local PDFs</h2>
-        <label>PDF Folder Path</label>
-        <input id="pdfDir" value="C:\Learning Notes" />
-        <div class="row">
-          <button class="secondary" onclick="scanPdfs()">Scan Duplicates</button>
-          <button onclick="extractPdfs()">Extract Unique Lessons</button>
+        <h2>Extract from PDFs (Duplicate-Safe)</h2>
+        <div id="localPdfWrap">
+          <label>PDF Folder Path</label>
+          <input id="pdfDir" value="C:\Learning Notes" />
+          <div class="row">
+            <button class="secondary" onclick="scanPdfs()">Scan Duplicates</button>
+            <button onclick="extractPdfs()">Extract Unique Lessons</button>
+          </div>
+        </div>
+        <div id="cloudPdfWrap" class="hidden">
+          <label>Select PDF File(s) from Your Device</label>
+          <input id="pdfFiles" type="file" accept=".pdf" multiple />
+          <div class="row">
+            <button class="secondary" onclick="scanCloudPdfs()">Check Duplicate PDFs</button>
+            <button onclick="extractCloudPdfs()">Extract &amp; Save to GitHub</button>
+          </div>
         </div>
       </div>
 
@@ -70,7 +107,10 @@
         <h2>AI Topic Discovery &amp; Web Scraper</h2>
         <label>Optional Webpage URL (leave blank for AI syllabus)</label>
         <input id="scrapeUrl" placeholder="https://playwright.dev/docs/locators" />
-        <label><input id="discover" type="checkbox" checked style="width:auto;margin-right:6px" />Auto-discover missing topics first</label>
+        <label style="display:flex; align-items:center; gap:6px;">
+          <input id="discover" type="checkbox" checked style="width:auto;" />
+          Auto-discover missing topics first
+        </label>
         <div class="row">
           <button onclick="runAi()">Discover &amp; Generate</button>
         </div>
@@ -89,12 +129,81 @@
   </div>
 
   <script>
+    const REPO_OWNER = 'Abhishk123';
+    const REPO_NAME = 'preporbit-content';
+    const BRANCH = 'main';
+    const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
+    const CLOUD_MODULES = [
+      { name: 'JavaScript Complete Guide', actionName: 'JavaScript', kind: 'learn', id: 'learn_js_guide' },
+      { name: 'Playwright with JavaScript', actionName: 'Playwright', kind: 'learn', id: 'learn_playwright_js_guide' },
+      { name: 'Linux Essentials', actionName: 'Linux', kind: 'learn', id: 'learn_linux_guide' },
+      { name: 'Git & GitHub Actions', actionName: 'Git & Actions', kind: 'learn', id: 'learn_git_actions_guide' },
+      { name: 'AI Engineering Roadmap', actionName: 'AI Roadmap', kind: 'learn', id: 'learn_ai_roadmap_guide' },
+      { name: 'JS Coding Quiz (MCQs)', actionName: 'JS Quiz', kind: 'exam', id: 'js_coding_quiz' },
+      { name: 'RTO Driving Quiz (MCQs)', actionName: 'RTO Quiz', kind: 'exam', id: 'llr_rto_in' },
+    ];
+
     const logBox = document.getElementById('consoleBox');
     const modSelect = document.getElementById('moduleSelect');
     const log = (msg) => { logBox.textContent = msg; };
+    let currentPackItems = [];
+    let pendingCloudChanges = false;
 
-    async function api(path, body) {
-      document.querySelectorAll('button').forEach((b) => (b.disabled = true));
+    function setBusy(busy) {
+      document.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+    }
+
+    function initMode() {
+      document.getElementById('modeBadge').textContent = IS_LOCAL ? 'Local Studio' : 'GitHub Cloud Mode';
+      if (!IS_LOCAL) {
+        document.getElementById('cloudAuthCard').classList.remove('hidden');
+        document.getElementById('localKeyWrap').classList.add('hidden');
+        document.getElementById('localPdfWrap').classList.add('hidden');
+        document.getElementById('cloudPdfWrap').classList.remove('hidden');
+        document.getElementById('publishBtn').textContent = 'Save Pending Changes to GitHub';
+        loadSavedKeys();
+      }
+    }
+
+    function saveKeys() {
+      const gh = document.getElementById('ghToken').value.trim();
+      const gm = document.getElementById('cloudGeminiKey').value.trim();
+      const remember = document.getElementById('rememberKeys').checked;
+      sessionStorage.setItem('po_gh', gh);
+      sessionStorage.setItem('po_gm', gm);
+      if (remember) {
+        localStorage.setItem('po_gh', gh);
+        localStorage.setItem('po_gm', gm);
+        localStorage.setItem('po_rem', '1');
+      } else {
+        localStorage.removeItem('po_gh');
+        localStorage.removeItem('po_gm');
+        localStorage.removeItem('po_rem');
+      }
+    }
+
+    function loadSavedKeys() {
+      const rem = localStorage.getItem('po_rem') === '1';
+      document.getElementById('rememberKeys').checked = rem;
+      document.getElementById('ghToken').value = (rem ? localStorage.getItem('po_gh') : sessionStorage.getItem('po_gh')) || '';
+      document.getElementById('cloudGeminiKey').value = (rem ? localStorage.getItem('po_gm') : sessionStorage.getItem('po_gm')) || '';
+    }
+
+    function clearKeys() {
+      sessionStorage.removeItem('po_gh');
+      sessionStorage.removeItem('po_gm');
+      localStorage.removeItem('po_gh');
+      localStorage.removeItem('po_gm');
+      localStorage.removeItem('po_rem');
+      document.getElementById('ghToken').value = '';
+      document.getElementById('cloudGeminiKey').value = '';
+      document.getElementById('rememberKeys').checked = false;
+      log('Cleared all saved tokens from browser storage.');
+    }
+
+    async function localApi(path, body) {
+      setBusy(true);
       log('Working... please wait.');
       try {
         const res = await fetch(path, {
@@ -104,52 +213,155 @@
         });
         return await res.json();
       } finally {
-        document.querySelectorAll('button').forEach((b) => (b.disabled = false));
+        setBusy(false);
       }
     }
 
+    function renderItemsList(items) {
+      currentPackItems = items;
+      document.getElementById('itemCount').textContent = String(items.length);
+      const container = document.getElementById('itemList');
+      container.replaceChildren();
+
+      for (const item of items) {
+        const row = document.createElement('div');
+        row.className = 'item';
+
+        const left = document.createElement('div');
+        const pill = document.createElement('span');
+        pill.className = 'pill';
+        pill.textContent = item.section || item.topic || 'General';
+
+        const title = document.createElement('strong');
+        title.style.marginLeft = '6px';
+        title.textContent = item.title || item.question || '';
+
+        left.append(pill, title);
+
+        const btn = document.createElement('button');
+        btn.className = 'danger';
+        btn.textContent = 'Delete';
+        btn.addEventListener('click', () => deleteItem(item.id));
+
+        row.append(left, btn);
+        container.appendChild(row);
+      }
+    }
+
+    async function fetchCloudPack(id) {
+      const url = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/packs/${encodeURIComponent(id)}.json?t=${Date.now()}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function commitCloudPack(id, packObj, message) {
+      const token = document.getElementById('ghToken').value.trim();
+      if (!token) throw new Error('Enter your GitHub Fine-Grained Token first.');
+
+      const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/packs/${encodeURIComponent(id)}.json`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      };
+
+      const metaRes = await fetch(`${apiUrl}?ref=${BRANCH}`, { headers });
+      const meta = metaRes.ok ? await metaRes.json() : {};
+      const jsonText = JSON.stringify(packObj, null, 2) + '\n';
+      const bytes = new TextEncoder().encode(jsonText);
+      let bin = '';
+      for (const b of bytes) bin += String.fromCharCode(b);
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message,
+          content: btoa(bin),
+          sha: meta.sha,
+          branch: BRANCH,
+        }),
+      });
+      if (!putRes.ok) {
+        const err = await putRes.text();
+        throw new Error(`GitHub save failed (${putRes.status}): ${err}`);
+      }
+      pendingCloudChanges = false;
+      return putRes.json();
+    }
+
     async function loadModules() {
-      const data = await (await fetch('/api/modules')).json();
-      modSelect.innerHTML = data.modules
-        .map((m) => `<option value="${m.id}">${m.name} (${m.count})</option>`)
-        .join('');
-      if (data.hasEnvKey) {
-        document.getElementById('apiKey').placeholder = 'GEMINI_API_KEY detected in environment';
+      modSelect.replaceChildren();
+      if (IS_LOCAL) {
+        const data = await (await fetch('/api/modules')).json();
+        for (const m of data.modules) {
+          const opt = document.createElement('option');
+          opt.value = m.id;
+          opt.textContent = `${m.name} (${m.count})`;
+          modSelect.appendChild(opt);
+        }
+        if (data.hasEnvKey) {
+          document.getElementById('apiKey').placeholder = 'GEMINI_API_KEY detected in environment';
+        }
+      } else {
+        for (const m of CLOUD_MODULES) {
+          const opt = document.createElement('option');
+          opt.value = m.id;
+          opt.textContent = m.name;
+          modSelect.appendChild(opt);
+        }
       }
       await loadItems();
     }
 
     async function loadItems() {
       const id = modSelect.value;
-      const data = await (await fetch(`/api/pack?id=${encodeURIComponent(id)}`)).json();
-      const items = data.items || [];
-      document.getElementById('itemCount').textContent = items.length;
-      document.getElementById('itemList').innerHTML = items
-        .map((item) => `
-          <div class="item">
-            <div>
-              <span class="pill">${item.section || item.topic || 'General'}</span>
-              <strong style="margin-left:6px">${item.title || item.question}</strong>
-            </div>
-            <button class="danger" onclick="deleteItem('${item.id}')">Delete</button>
-          </div>
-        `)
-        .join('');
+      if (IS_LOCAL) {
+        const data = await (await fetch(`/api/pack?id=${encodeURIComponent(id)}`)).json();
+        renderItemsList(data.items || []);
+      } else {
+        try {
+          const d = await fetchCloudPack(id);
+          renderItemsList(d.lessons ?? d.questions ?? []);
+        } catch (err) {
+          log(`Unable to load ${id}: ${err.message}`);
+          renderItemsList([]);
+        }
+      }
     }
 
     async function deleteItem(itemId) {
-      const r = await api('/api/delete-item', { id: modSelect.value, itemId });
-      log(r.output || r.error);
-      await loadModules();
+      const id = modSelect.value;
+      if (IS_LOCAL) {
+        const r = await localApi('/api/delete-item', { id, itemId });
+        log(r.output || r.error);
+        await loadModules();
+      } else {
+        setBusy(true);
+        try {
+          const d = await fetchCloudPack(id);
+          const key = Array.isArray(d.questions) ? 'questions' : 'lessons';
+          d[key] = (d[key] ?? []).filter((x) => x.id !== itemId);
+          d.updatedAt = new Date().toISOString();
+          await commitCloudPack(id, d, `chore: remove ${itemId} via Cloud Studio`);
+          renderItemsList(d[key]);
+          log(`Deleted "${itemId}" and committed to GitHub (${d[key].length} remaining).`);
+        } catch (err) {
+          log(`Delete error: ${err.message}`);
+        } finally {
+          setBusy(false);
+        }
+      }
     }
 
     async function scanPdfs() {
-      const r = await api('/api/scan-pdfs', { dir: document.getElementById('pdfDir').value });
+      const r = await localApi('/api/scan-pdfs', { dir: document.getElementById('pdfDir').value });
       log(r.output || r.error);
     }
 
     async function extractPdfs() {
-      const r = await api('/api/extract-pdfs', {
+      const r = await localApi('/api/extract-pdfs', {
         dir: document.getElementById('pdfDir').value,
         id: modSelect.value,
         apiKey: document.getElementById('apiKey').value,
@@ -158,27 +370,190 @@
       await loadModules();
     }
 
+    async function sha256Buffer(buf) {
+      const digest = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function scanCloudPdfs() {
+      const files = Array.from(document.getElementById('pdfFiles').files || []);
+      if (files.length === 0) return log('Select one or more PDF files first.');
+      const seen = new Map();
+      const lines = [`Checking ${files.length} PDF(s) for duplicates...`];
+      let dups = 0;
+      for (const f of files) {
+        const h = await sha256Buffer(await f.arrayBuffer());
+        if (seen.has(h)) {
+          dups++;
+          lines.push(`DUPLICATE: ${f.name} == ${seen.get(h)}`);
+        } else {
+          seen.set(h, f.name);
+        }
+      }
+      lines.push(`Unique: ${seen.size} | Exact Duplicates: ${dups}`);
+      log(lines.join('\n'));
+    }
+
+    async function extractCloudPdfs() {
+      const files = Array.from(document.getElementById('pdfFiles').files || []);
+      if (files.length === 0) return log('Select one or more PDF files first.');
+      const geminiKey = document.getElementById('cloudGeminiKey').value.trim();
+      const ghToken = document.getElementById('ghToken').value.trim();
+      if (!geminiKey || !ghToken) return log('Both GitHub Token and Gemini API Key are required for browser PDF extraction.');
+
+      setBusy(true);
+      try {
+        log('Loading browser PDF parser...');
+        const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs');
+        pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs';
+
+        const id = modSelect.value;
+        const pack = await fetchCloudPack(id);
+        const existingTitles = new Set((pack.lessons ?? []).map((l) => String(l.title).toLowerCase().trim()));
+        const seenHashes = new Set();
+        let added = 0;
+
+        for (const f of files) {
+          const buf = await f.arrayBuffer();
+          const hash = await sha256Buffer(buf);
+          if (seenHashes.has(hash)) {
+            log(`Skipped duplicate PDF: ${f.name}`);
+            continue;
+          }
+          seenHashes.add(hash);
+
+          log(`Reading ${f.name}...`);
+          const pdf = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+          let fullText = '';
+          for (let p = 1; p <= Math.min(pdf.numPages, 25); p++) {
+            const page = await pdf.getPage(p);
+            const tc = await page.getTextContent();
+            fullText += tc.items.map((it) => it.str).join(' ') + '\n';
+          }
+
+          log(`Extracting unique lessons from ${f.name} via Gemini...`);
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
+          const prompt = `Extract unique study lessons from this PDF for "${pack.title}". DO NOT repeat: ${Array.from(existingTitles).join(', ')}. Return ONLY a JSON array of objects with keys: section, title, summary, bullets (2-4), code, codeLanguage, output, proTip, difficulty, readMinutes.\n\n${fullText.slice(0, 22000)}`;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json', temperature: 0.15 },
+            }),
+          });
+          if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${await res.text()}`);
+          const data = await res.json();
+          const items = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '[]');
+          for (const raw of Array.isArray(items) ? items : []) {
+            const title = String(raw?.title ?? '').trim();
+            if (!title || existingTitles.has(title.toLowerCase())) continue;
+            existingTitles.add(title.toLowerCase());
+            pack.lessons.push({
+              id: `${id}_pdf_${pack.lessons.length + 1}`,
+              section: String(raw.section || 'Core Concepts').trim(),
+              title,
+              summary: String(raw.summary || '').trim(),
+              bullets: Array.isArray(raw.bullets) ? raw.bullets : [],
+              difficulty: raw.difficulty || 'Beginner',
+              readMinutes: Number(raw.readMinutes) || 2,
+              ...(raw.code ? { code: String(raw.code).trim(), codeLanguage: raw.codeLanguage || 'javascript' } : {}),
+              ...(raw.output ? { output: String(raw.output).trim() } : {}),
+              ...(raw.proTip ? { proTip: String(raw.proTip).trim() } : {}),
+            });
+            added++;
+          }
+        }
+
+        if (added > 0) {
+          pack.updatedAt = new Date().toISOString();
+          await commitCloudPack(id, pack, `feat: add ${added} PDF lessons via Cloud Studio`);
+          renderItemsList(pack.lessons);
+        }
+        log(`Done! Added ${added} unique lessons to ${id}.`);
+      } catch (err) {
+        log(`PDF Extract error: ${err.message}`);
+      } finally {
+        setBusy(false);
+      }
+    }
+
     async function runAi() {
-      const r = await api('/api/ai-generate', {
-        id: modSelect.value,
-        discover: document.getElementById('discover').checked,
-        url: document.getElementById('scrapeUrl').value.trim(),
-        apiKey: document.getElementById('apiKey').value,
-      });
-      log(r.output || r.error);
-      await loadModules();
+      const id = modSelect.value;
+      if (IS_LOCAL) {
+        const r = await localApi('/api/ai-generate', {
+          id,
+          discover: document.getElementById('discover').checked,
+          url: document.getElementById('scrapeUrl').value.trim(),
+          apiKey: document.getElementById('apiKey').value,
+        });
+        log(r.output || r.error);
+        await loadModules();
+      } else {
+        const token = document.getElementById('ghToken').value.trim();
+        if (!token) return log('Enter your GitHub Fine-Grained Token to trigger GitHub Actions.');
+        const mod = CLOUD_MODULES.find((m) => m.id === id);
+        setBusy(true);
+        try {
+          const res = await fetch(
+            `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/auto-update.yml/dispatches`,
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                ref: BRANCH,
+                inputs: {
+                  module: mod.actionName,
+                  discover: String(document.getElementById('discover').checked),
+                  url: document.getElementById('scrapeUrl').value.trim(),
+                },
+              }),
+            }
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+          log(`Triggered GitHub Action for "${mod.actionName}"! Check the Actions tab in ~30-60s.`);
+        } catch (err) {
+          log(`Trigger error: ${err.message}`);
+        } finally {
+          setBusy(false);
+        }
+      }
     }
 
     async function runCheck() {
-      const r = await api('/api/quality-check', {});
-      log(r.output || r.error);
+      if (IS_LOCAL) {
+        const r = await localApi('/api/quality-check', {});
+        log(r.output || r.error);
+      } else {
+        const seen = new Set();
+        let failed = 0;
+        const issues = [];
+        for (const item of currentPackItems) {
+          const title = String(item.title || item.question || '').trim();
+          if (!title || seen.has(title.toLowerCase())) {
+            failed++;
+            issues.push(`Duplicate/empty: ${title}`);
+          }
+          seen.add(title.toLowerCase());
+        }
+        log(`Cloud Check (${modSelect.value}): ${currentPackItems.length - failed}/${currentPackItems.length} valid.\n${issues.join('\n')}`);
+      }
     }
 
     async function publish() {
-      const r = await api('/api/publish', {});
-      log(r.output || r.error);
+      if (IS_LOCAL) {
+        const r = await localApi('/api/publish', {});
+        log(r.output || r.error);
+      } else {
+        log('Cloud Mode commits each Delete/Extract directly to GitHub. Use "Discover & Generate" to trigger Actions.');
+      }
     }
 
+    initMode();
     loadModules();
   </script>
 </body>
