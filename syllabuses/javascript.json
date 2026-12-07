@@ -196,6 +196,18 @@
         {
           "title": "Beacon API and Background Sync",
           "hint": "Sending non-blocking analytics data on page unload and scheduling tasks with Service Workers."
+        },
+        {
+          "title": "Web Animations API (WAAPI)",
+          "hint": "Controlling CSS animations via JS with element.animate(), KeyframeEffect, and playback controls."
+        },
+        {
+          "title": "Cookie Store API",
+          "hint": "Modern asynchronous cookie management as an alternative to the synchronous document.cookie."
+        },
+        {
+          "title": "The Sanitizer API",
+          "hint": "Safely inserting untrusted HTML strings into the DOM to prevent Cross-Site Scripting (XSS)."
         }
       ]
     },
@@ -350,6 +362,62 @@
         {
           "title": "Web Components & Shadow DOM",
           "hint": "Custom Elements, HTML Templates, and CSS encapsulation using the Shadow Root."
+        }
+      ]
+    },
+    {
+      "section": "Modern Syntax & Safety",
+      "topics": [
+        {
+          "title": "Nullish Coalescing and Optional Chaining",
+          "hint": "Using ?? to handle null/undefined vs falsy values, and ?. for safe deep property access."
+        },
+        {
+          "title": "Private Class Fields and Methods",
+          "hint": "Encapsulation using the # prefix, private static properties, and internal helper methods."
+        }
+      ]
+    },
+    {
+      "section": "Functional Programming Patterns",
+      "topics": [
+        {
+          "title": "Currying and Partial Application",
+          "hint": "Transforming multi-argument functions into unary sequences and pre-filling arguments."
+        },
+        {
+          "title": "Function Composition and Pipelining",
+          "hint": "Building complex logic by combining pure functions using pipe and compose utilities."
+        }
+      ]
+    },
+    {
+      "section": "Advanced Memory & Module Loading",
+      "topics": [
+        {
+          "title": "WeakRef and FinalizationRegistry",
+          "hint": "Managing memory-sensitive caches and running cleanup logic after garbage collection."
+        },
+        {
+          "title": "Dynamic Imports and Top-Level Await",
+          "hint": "Code-splitting with import(), conditional module loading, and module-level asynchronous initialization."
+        }
+      ]
+    },
+    {
+      "section": "Design Patterns & Low-Level Logic",
+      "topics": [
+        {
+          "title": "The Module and Singleton Patterns",
+          "hint": "Implementing structural patterns for state management and global instance control."
+        },
+        {
+          "title": "The Observer and Factory Patterns",
+          "hint": "Decoupling object creation and implementing event-driven subscription architectures."
+        },
+        {
+          "title": "Bitwise Operators and Binary Logic",
+          "hint": "Using &, |, ^, and bit-shifting for high-performance flags and binary data manipulation."
         }
       ]
     }
