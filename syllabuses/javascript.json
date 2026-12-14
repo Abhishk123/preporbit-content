@@ -420,6 +420,74 @@
           "hint": "Using &, |, ^, and bit-shifting for high-performance flags and binary data manipulation."
         }
       ]
+    },
+    {
+      "section": "Advanced Language Fundamentals",
+      "topics": [
+        {
+          "title": "Tagged Template Literals",
+          "hint": "Custom string processing functions, escaping HTML, and usage in libraries like styled-components."
+        },
+        {
+          "title": "Variable Shadowing and Scope Pollution",
+          "hint": "Understanding identifier precedence in nested scopes and avoiding global namespace pollution."
+        },
+        {
+          "title": "Object.is and Same-Value Equality",
+          "hint": "Comparing values where === fails, specifically handling NaN, +0, and -0."
+        }
+      ]
+    },
+    {
+      "section": "Memory & Performance Optimization",
+      "topics": [
+        {
+          "title": "Memory Leak Identification",
+          "hint": "Detecting leaks from detached DOM nodes, forgotten intervals, and global variables using DevTools."
+        },
+        {
+          "title": "Atomics and SharedArrayBuffer",
+          "hint": "Managing thread-safe communication and preventing race conditions in multi-threaded environments."
+        },
+        {
+          "title": "Resource Hints and Module Loading",
+          "hint": "Optimizing performance with link rel modulepreload, prefetch, and dns-prefetch."
+        }
+      ]
+    },
+    {
+      "section": "Browser Architecture & Advanced Web APIs",
+      "topics": [
+        {
+          "title": "Event Propagation: Bubbling and Capturing",
+          "hint": "Deep dive into the three phases of event flow and the use of event delegation for performance."
+        },
+        {
+          "title": "Service Worker Lifecycle and Cache Storage",
+          "hint": "Installation, activation, and fetch interception for offline-first web applications."
+        },
+        {
+          "title": "Permissions API and Feature Policy",
+          "hint": "Programmatically checking and requesting access to browser features like Geolocation or Camera."
+        },
+        {
+          "title": "Shadow DOM Slots and CSS Parts",
+          "hint": "Advanced composition in Web Components using <slot> and styling encapsulated elements with ::part."
+        }
+      ]
+    },
+    {
+      "section": "Modern Syntax & System APIs",
+      "topics": [
+        {
+          "title": "JavaScript Decorators",
+          "hint": "Using the Stage 3 proposal for class and member annotations to modify behavior declaratively."
+        },
+        {
+          "title": "File System Access API",
+          "hint": "Reading and writing directly to the user's local file system with showOpenFilePicker."
+        }
+      ]
     }
   ]
 }

@@ -2,7 +2,7 @@
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
   "version": "2.0.0",
-  "updatedAt": "2026-12-07T12:19:08.252Z",
+  "updatedAt": "2026-12-14T18:08:06.847Z",
   "lessons": [
     {
       "id": "js_lesson_001",
@@ -1787,6 +1787,320 @@
       "hash": "4812f979262b",
       "sectionOrder": 22,
       "order": 2
+    },
+    {
+      "id": "learn_js_guide_107",
+      "section": "Design Patterns & Low-Level Logic",
+      "title": "The Module and Singleton Patterns",
+      "summary": "The Module pattern uses closures to create private and public members, while the Singleton pattern ensures a class has only one instance. These patterns help organize code and manage global state safely without polluting the global namespace.",
+      "bullets": [
+        "Encapsulates private data to prevent external interference",
+        "Prevents global namespace pollution by grouping related code",
+        "Ensures a single source of truth for application-wide state",
+        "Improves code maintainability through clear public interfaces"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const Database = (function() { let instance; function createInstance() { return { connection: 'Connected to DB' }; } return { getInstance: function() { if (!instance) { instance = createInstance(); } return instance; } }; })(); const db1 = Database.getInstance(); const db2 = Database.getInstance(); console.log(db1 === db2);",
+      "codeLanguage": "javascript",
+      "output": "true",
+      "proTip": "In modern JavaScript, ES6 Modules (export/import) are often a cleaner alternative to the traditional IIFE Module pattern.",
+      "syntax": "const Module = (function() { let privateVar = 0; return { publicMethod: () => privateVar++ }; })();",
+      "realWorldExample": "Managing a single shared configuration object or a database connection pool across an entire application.",
+      "commonMistake": "Overusing Singletons, which can make unit testing difficult because state is shared across different tests.",
+      "howItWorks": [
+        "Use an IIFE (Immediately Invoked Function Expression) or ES6 modules to encapsulate variables.",
+        "Return an object containing only the methods or properties you want to expose to the outside world.",
+        "For Singletons, check if an internal instance already exists before creating a new one to ensure uniqueness."
+      ],
+      "hash": "b31b88508401",
+      "sectionOrder": 23,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_109",
+      "section": "Design Patterns & Low-Level Logic",
+      "title": "The Observer and Factory Patterns",
+      "summary": "The Observer pattern allows objects to subscribe to events and get notified of changes, while the Factory pattern provides a way to create objects without specifying the exact class. These patterns promote loose coupling and flexibility in your architecture.",
+      "bullets": [
+        "Decouples object creation logic from the rest of the application",
+        "Enables event-driven architectures where components react to changes",
+        "Simplifies complex object instantiation by centralizing logic",
+        "Supports dynamic updates across multiple UI components simultaneously"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "class Subject { constructor() { this.observers = []; } subscribe(fn) { this.observers.push(fn); } notify(data) { this.observers.forEach(fn => fn(data)); } } const news = new Subject(); news.subscribe(msg => console.log('Subscriber 1: ' + msg)); news.notify('New Article Published!');",
+      "codeLanguage": "javascript",
+      "output": "Subscriber 1: New Article Published!",
+      "proTip": "Use the Factory pattern when your object creation logic is complex or depends on environment variables.",
+      "syntax": "class Factory { create(type) { return type === 'A' ? new ProductA() : new ProductB(); } }",
+      "realWorldExample": "A UI button that notifies multiple charts to redraw themselves whenever new data is uploaded.",
+      "commonMistake": "Forgetting to unsubscribe observers when they are no longer needed, which can lead to memory leaks.",
+      "howItWorks": [
+        "The Subject maintains a list of observers and provides methods to add or remove them.",
+        "When the Subject's state changes, it loops through the list and calls a notify method on each observer.",
+        "The Factory uses a central method to return different object instances based on input parameters."
+      ],
+      "hash": "dd9419fa5033",
+      "sectionOrder": 23,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_111",
+      "section": "Design Patterns & Low-Level Logic",
+      "title": "Bitwise Operators and Binary Logic",
+      "summary": "Bitwise operators treat operands as a set of 32 bits rather than decimal numbers. They are used for low-level tasks like setting flags, permissions, or optimizing performance in specific mathematical algorithms.",
+      "bullets": [
+        "Extremely fast for flag-based logic and permission systems",
+        "Uses significantly less memory for storing multiple boolean states",
+        "Useful for color manipulation (extracting RGB values from hex)",
+        "Essential for binary file processing and cryptography"
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "const READ = 1; const WRITE = 2; const EXECUTE = 4; let myPerms = READ | WRITE; console.log('Has Read:', (myPerms & READ) !== 0); console.log('Has Execute:', (myPerms & EXECUTE) !== 0);",
+      "codeLanguage": "javascript",
+      "output": "Has Read: true\nHas Execute: false",
+      "proTip": "Use the bitwise OR operator (| 0) to quickly floor a positive number, as it removes the fractional part.",
+      "syntax": "let result = a & b; // Bitwise AND; let shifted = a << 1; // Left shift",
+      "realWorldExample": "Managing user permissions (Read/Write/Admin) using a single integer instead of multiple boolean columns.",
+      "commonMistake": "Using bitwise operators on numbers larger than 32 bits, as JavaScript truncates them to 32-bit signed integers.",
+      "howItWorks": [
+        "Numbers are converted to 32-bit binary representations internally.",
+        "Operations like AND (&), OR (|), and XOR (^) are performed bit by bit on the binary strings.",
+        "The resulting binary sequence is converted back into a standard JavaScript number for the output."
+      ],
+      "hash": "72fd873745a4",
+      "sectionOrder": 23,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_113",
+      "section": "Advanced Language Fundamentals",
+      "title": "Tagged Template Literals",
+      "summary": "Tagged templates allow you to parse template literals with a custom function. The function receives the string parts and the evaluated expressions separately, allowing for advanced string manipulation.",
+      "bullets": [
+        "Enables custom string processing and formatting",
+        "Useful for sanitizing HTML to prevent XSS attacks",
+        "Powers popular libraries like styled-components for CSS-in-JS",
+        "Allows for easy localization and translation of dynamic strings"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "function highlight(strings, ...values) { return strings.reduce((acc, str, i) => `${acc}${str}${values[i] ? '*' + values[i] + '*' : ''}`, ''); } const user = 'Alice'; console.log(highlight`Hello ${user}!`);",
+      "codeLanguage": "javascript",
+      "output": "Hello *Alice*!",
+      "proTip": "You can return objects, functions, or even React components from a tagged template, not just strings.",
+      "syntax": "function myTag(strings, ...values) { return 'Result'; } const out = myTag`Hello ${name}`;",
+      "realWorldExample": "Automatically escaping user input in HTML templates to prevent malicious scripts from running.",
+      "commonMistake": "Forgetting that the 'strings' array always has one more element than the 'values' array, even if the string is empty.",
+      "howItWorks": [
+        "Define a function (the tag) that accepts an array of strings and a spread of values.",
+        "Place the function name immediately before a template literal (no parentheses needed).",
+        "The function processes the parts and returns a custom result, which doesn't even have to be a string."
+      ],
+      "hash": "78d2f24d61bc",
+      "sectionOrder": 24,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_115",
+      "section": "Advanced Language Fundamentals",
+      "title": "Variable Shadowing and Scope Pollution",
+      "summary": "Variable shadowing occurs when a variable declared in an inner scope has the same name as one in an outer scope, effectively hiding the outer variable. Scope pollution happens when too many variables are added to the global namespace, increasing the risk of name collisions and bugs.",
+      "bullets": [
+        "Shadowing makes the outer variable inaccessible within the inner block.",
+        "Pollution clutters the global object (window or global).",
+        "Use block scoping (let/const) to minimize the footprint of variables."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "let name = \"Global\";\nfunction greet() {\n  let name = \"Local\";\n  console.log(\"Inside:\", name);\n}\ngreet();\nconsole.log(\"Outside:\", name);",
+      "codeLanguage": "javascript",
+      "output": "Inside: Local\nOutside: Global",
+      "proTip": "Always wrap your code in modules or immediately invoked function expressions (IIFE) to keep the global namespace clean.",
+      "syntax": "let x = 'outer'; { let x = 'inner'; }",
+      "realWorldExample": "Using a generic variable name like 'data' in a global script that gets overwritten by a third-party library using the same name.",
+      "commonMistake": "Accidentally omitting let, const, or var inside a function, which creates a global variable and pollutes the global scope.",
+      "howItWorks": [
+        "The JavaScript engine searches for a variable starting from the innermost scope and moving outward.",
+        "If an inner scope declares a variable with an existing name, the engine uses that local version first.",
+        "Global variables remain in memory for the life of the application, potentially conflicting with other scripts."
+      ],
+      "hash": "e16c3f910811",
+      "sectionOrder": 24,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_117",
+      "section": "Advanced Language Fundamentals",
+      "title": "Object.is and Same-Value Equality",
+      "summary": "Object.is is a method used to determine if two values are the same value. It behaves similarly to the strict equality operator (===) but handles special cases like NaN and signed zeros more predictably.",
+      "bullets": [
+        "Returns true if both values are NaN.",
+        "Returns false when comparing +0 and -0.",
+        "Useful for functional programming and deep equality checks."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 2,
+      "code": "console.log(NaN === NaN);\nconsole.log(Object.is(NaN, NaN));\nconsole.log(0 === -0);\nconsole.log(Object.is(0, -0));",
+      "codeLanguage": "javascript",
+      "output": "false\ntrue\ntrue\nfalse",
+      "proTip": "Use Object.is when you need to reliably detect NaN values without using the global isNaN() function.",
+      "syntax": "Object.is(value1, value2);",
+      "realWorldExample": "Validating mathematical results where distinguishing between a positive and negative zero is critical for directional logic.",
+      "commonMistake": "Assuming Object.is performs a deep comparison of object properties; it only checks if the references are identical.",
+      "howItWorks": [
+        "It checks if both values are the same primitive or reference the same object in memory.",
+        "Unlike ===, it considers NaN to be equal to another NaN.",
+        "It distinguishes between positive zero (+0) and negative zero (-0)."
+      ],
+      "hash": "19bb1e0f147f",
+      "sectionOrder": 24,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_119",
+      "section": "Memory & Performance Optimization",
+      "title": "Memory Leak Identification",
+      "summary": "Memory leaks occur when memory that is no longer needed is not released by the garbage collector. Identifying these leaks involves finding 'detached' elements or references that prevent the engine from cleaning up unused data.",
+      "bullets": [
+        "Forgotten timers (setInterval) are a common source of leaks.",
+        "Global variables stay in memory forever unless manually cleared.",
+        "Closures can unintentionally hold onto large objects in their parent scope."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "let leakedData = [];\nfunction createLeak() {\n  setInterval(() => {\n    const data = new Array(1000000).fill('leak');\n    leakedData.push(data);\n  }, 1000);\n}",
+      "codeLanguage": "javascript",
+      "proTip": "Use the 'Allocation Instrumentation on Timeline' in DevTools to see memory being allocated in real-time.",
+      "syntax": "// Identify leaks by checking the 'Retainers' tree in DevTools",
+      "realWorldExample": "A Single Page Application (SPA) that slows down over time because event listeners are never removed when switching views.",
+      "commonMistake": "Setting an interval in a component but forgetting to call clearInterval when the component is destroyed.",
+      "howItWorks": [
+        "Open Chrome DevTools and navigate to the Memory tab to take a Heap Snapshot.",
+        "Compare two snapshots to see which objects are increasing in count or size.",
+        "Look for 'Detached' DOM nodes which are elements removed from the UI but still referenced in JavaScript."
+      ],
+      "hash": "e80248694f32",
+      "sectionOrder": 25,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_121",
+      "section": "Memory & Performance Optimization",
+      "title": "Atomics and SharedArrayBuffer",
+      "summary": "SharedArrayBuffer allows multiple threads (Web Workers) to share the same memory space for high-performance tasks. The Atomics object provides static methods to perform thread-safe operations on this shared memory, preventing data corruption.",
+      "bullets": [
+        "Enables true multi-threaded data manipulation in JavaScript.",
+        "Atomics.wait() and Atomics.notify() allow threads to sleep and wake each other.",
+        "Requires specific security headers (COOP/COEP) to be enabled on the server."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 6,
+      "code": "const buffer = new SharedArrayBuffer(16);\nconst uint8 = new Uint8Array(buffer);\nAtomics.store(uint8, 0, 10);\nAtomics.add(uint8, 0, 5);\nconsole.log(Atomics.load(uint8, 0));",
+      "codeLanguage": "javascript",
+      "output": "15",
+      "proTip": "Only use Atomics and SharedArrayBuffer for extremely performance-sensitive tasks; standard message passing is safer for most apps.",
+      "syntax": "Atomics.add(typedArray, index, value);",
+      "realWorldExample": "A web-based video editor using multiple workers to process pixel data simultaneously without overwriting each other's progress.",
+      "commonMistake": "Trying to use standard array operations on shared memory, which leads to unpredictable results in multi-threaded environments.",
+      "howItWorks": [
+        "A SharedArrayBuffer is created and passed to different workers via postMessage.",
+        "Atomics methods ensure that operations like adding or loading data are completed fully before another thread can access the same memory.",
+        "This prevents 'race conditions' where two threads try to update the same value simultaneously."
+      ],
+      "hash": "2fbf55461e86",
+      "sectionOrder": 25,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_123",
+      "section": "Browser Architecture & Advanced Web APIs",
+      "title": "Event Propagation: Bubbling and Capturing",
+      "summary": "Event propagation is the process that determines the order in which event handlers are executed when an element is nested inside other elements. Understanding this flow is essential for managing complex user interactions and optimizing performance through event delegation.",
+      "bullets": [
+        "By default, events bubble up from the child to the parent.",
+        "The stopPropagation() method prevents the event from moving further up or down the DOM tree.",
+        "Event delegation allows you to use one listener on a parent to manage events for all its children.",
+        "Capturing is rarely used but is helpful for intercepting events before they reach child elements."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "document.querySelector(\"ul\").addEventListener(\"click\", (event) => {\n  if (event.target.tagName === \"LI\") {\n    console.log(\"Clicked item: \" + event.target.textContent);\n  }\n});",
+      "codeLanguage": "javascript",
+      "output": "Clicked item: Home",
+      "proTip": "Use event delegation to save memory and improve performance when dealing with large lists or elements that are added dynamically.",
+      "syntax": "element.addEventListener(type, listener, { capture: boolean });",
+      "realWorldExample": "Creating a single click listener on a navigation menu instead of adding individual listeners to every single link inside it.",
+      "commonMistake": "Forgetting that some events like 'focus', 'blur', and 'scroll' do not bubble, which can break event delegation logic.",
+      "howItWorks": [
+        "Capturing Phase: The event starts at the Window and moves down the DOM tree to the target element.",
+        "Target Phase: The event reaches the specific element that was clicked or interacted with.",
+        "Bubbling Phase: The event 'bubbles' back up from the target element to the Window, triggering parent handlers."
+      ],
+      "hash": "b911b28455cd",
+      "sectionOrder": 26,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_125",
+      "section": "Browser Architecture & Advanced Web APIs",
+      "title": "Service Worker Lifecycle and Cache Storage",
+      "summary": "A Service Worker is a script that runs in the background, enabling features like offline support and background sync. It acts as a proxy between your web app and the network, allowing you to cache assets for instant loading.",
+      "bullets": [
+        "Service workers require HTTPS to prevent 'man-in-the-middle' attacks.",
+        "They run in a separate thread and cannot access the DOM directly.",
+        "The Cache Storage API allows you to programmatically manage file versions and storage.",
+        "They enable 'Offline-First' experiences where the app works without an internet connection."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 6,
+      "code": "self.addEventListener(\"install\", (event) => {\n  event.waitUntil(\n    caches.open(\"v1\").then((cache) => cache.addAll([\"/index.html\", \"/styles.css\"]))\n  );\n});",
+      "codeLanguage": "javascript",
+      "proTip": "Use the 'stale-while-revalidate' strategy to show cached content immediately while updating the cache in the background for the next visit.",
+      "syntax": "navigator.serviceWorker.register('/sw.js');",
+      "realWorldExample": "A mobile news app that downloads the day's top stories in the background so you can read them while on a plane with no Wi-Fi.",
+      "commonMistake": "Not updating the cache version name when you update your files, causing users to be stuck with old cached versions of your site.",
+      "howItWorks": [
+        "Registration: The browser is told where the service worker file is located.",
+        "Installation: The worker installs and typically caches static assets like CSS and images.",
+        "Activation: The worker takes control of the page and cleans up old, outdated caches.",
+        "Fetch Interception: The worker listens to network requests and decides whether to serve them from the cache or the internet."
+      ],
+      "hash": "01ed94c4ac61",
+      "sectionOrder": 26,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_127",
+      "section": "Browser Architecture & Advanced Web APIs",
+      "title": "Permissions API and Feature Policy",
+      "summary": "The Permissions API allows developers to check the status of browser permissions (like camera or location) without actually triggering a prompt. Feature Policy (Permissions Policy) allows you to control which browser features are allowed to run on your site.",
+      "bullets": [
+        "It provides a consistent way to handle permissions across different browser features.",
+        "The 'onchange' event allows you to react if a user changes their permissions in the browser settings.",
+        "Permissions Policy headers can block features like the microphone in iframes for better security.",
+        "It helps avoid 'permission fatigue' by only asking for access when the user is ready."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "navigator.permissions.query({ name: \"geolocation\" }).then((result) => {\n  console.log(\"Permission state: \" + result.state);\n  result.onchange = () => console.log(\"State changed to: \" + result.state);\n});",
+      "codeLanguage": "javascript",
+      "output": "Permission state: prompt",
+      "proTip": "Always provide a fallback UI or explanation for users who have 'denied' permissions so they know how to re-enable them if needed.",
+      "syntax": "navigator.permissions.query({ name: 'permission_name' });",
+      "realWorldExample": "Checking if a user has already granted notification access before showing a 'Subscribe to Updates' toggle in your app settings.",
+      "commonMistake": "Assuming a permission is granted just because the API call didn't throw an error; always check the state explicitly.",
+      "howItWorks": [
+        "The query() method is called with the name of the permission you want to check.",
+        "The browser returns a status of 'granted', 'denied', or 'prompt'.",
+        "Developers use this information to adjust the UI, such as hiding a 'Find Me' button if the user has blocked location."
+      ],
+      "hash": "820d6881a04f",
+      "sectionOrder": 26,
+      "order": 3
     },
     {
       "id": "learn_js_guide_021",
