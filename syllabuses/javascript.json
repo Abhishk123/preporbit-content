@@ -488,6 +488,84 @@
           "hint": "Reading and writing directly to the user's local file system with showOpenFilePicker."
         }
       ]
+    },
+    {
+      "section": "Real-Time Communication",
+      "topics": [
+        {
+          "title": "WebSockets API",
+          "hint": "Full-duplex communication, the WebSocket constructor, handling onopen, onmessage, and binary data types."
+        },
+        {
+          "title": "Server-Sent Events (SSE)",
+          "hint": "Unidirectional streaming with EventSource, message formats, and automatic reconnection logic."
+        }
+      ]
+    },
+    {
+      "section": "Browser Data & Networking",
+      "topics": [
+        {
+          "title": "Web Storage API",
+          "hint": "Synchronous key-value storage using localStorage and sessionStorage, including storage event listeners."
+        },
+        {
+          "title": "Fetch API: Request and Response Objects",
+          "hint": "Advanced usage of the Request and Response constructors, cloning streams, and manipulating Headers."
+        },
+        {
+          "title": "FormData and Multipart Data",
+          "hint": "Programmatic form construction, handling file uploads, and sending multipart/form-data via Fetch."
+        }
+      ]
+    },
+    {
+      "section": "Advanced Event Architecture",
+      "topics": [
+        {
+          "title": "Event Delegation Pattern",
+          "hint": "Optimizing memory by using a single listener for multiple children and identifying event targets."
+        },
+        {
+          "title": "Custom Events and Event Dispatching",
+          "hint": "Creating synthetic events with the CustomEvent constructor and using dispatchEvent for component communication."
+        }
+      ]
+    },
+    {
+      "section": "Graphics and Media",
+      "topics": [
+        {
+          "title": "Canvas API: 2D Context and Drawing",
+          "hint": "Rendering shapes, paths, and images; managing the coordinate system and pixel manipulation."
+        },
+        {
+          "title": "Web Audio API: Nodes and Oscillators",
+          "hint": "The AudioContext graph, creating oscillators, gain nodes, and processing audio data in real-time."
+        }
+      ]
+    },
+    {
+      "section": "Security and Optimization",
+      "topics": [
+        {
+          "title": "Content Security Policy (CSP) for JS",
+          "hint": "Understanding script-src, nonces, and hashes to prevent Cross-Site Scripting (XSS) in JavaScript."
+        },
+        {
+          "title": "Tree Shaking and Module Optimization",
+          "hint": "Writing side-effect-free code and understanding how static analysis removes unused exports during bundling."
+        }
+      ]
+    },
+    {
+      "section": "Testing and Quality",
+      "topics": [
+        {
+          "title": "Unit Testing: Mocks, Spies, and Assertions",
+          "hint": "Core concepts of testing logic in isolation, stubbing dependencies, and verifying function calls."
+        }
+      ]
     }
   ]
 }

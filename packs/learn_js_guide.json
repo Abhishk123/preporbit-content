@@ -2,7 +2,7 @@
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
   "version": "2.0.0",
-  "updatedAt": "2026-12-14T18:08:06.847Z",
+  "updatedAt": "2026-12-21T09:52:22.768Z",
   "lessons": [
     {
       "id": "js_lesson_001",
@@ -672,27 +672,6 @@
       "hash": "3e16f20d6577",
       "sectionOrder": 5,
       "order": 174
-    },
-    {
-      "id": "learn_js_guide_039",
-      "section": "Async JavaScript",
-      "title": "WebSockets API",
-      "summary": "WebSockets provide a persistent connection between a client and server, allowing for real-time, two-way data exchange. Unlike standard HTTP requests, WebSockets stay open, making them ideal for live chat applications, gaming, and financial tickers.",
-      "bullets": [
-        "Establishes a persistent full-duplex TCP connection",
-        "Uses event listeners like onopen, onmessage, and onerror",
-        "Reduces overhead by eliminating the need for constant HTTP headers",
-        "Heartbeat mechanisms (ping/pong) ensure the connection remains active"
-      ],
-      "difficulty": "Intermediate",
-      "readMinutes": 4,
-      "code": "const socket = new WebSocket('wss://echo.websocket.org');\n\nsocket.onopen = () => {\n  console.log('Connected');\n  socket.send('Hello Server!');\n};\n\nsocket.onmessage = (event) => {\n  console.log('Received:', event.data);\n  socket.close();\n};\n\nsocket.onclose = () => console.log('Disconnected');",
-      "codeLanguage": "javascript",
-      "output": "Connected\nReceived: Hello Server!\nDisconnected",
-      "proTip": "Always implement a heartbeat or 'ping' interval to detect 'ghost' connections where the socket appears open but the network path is actually broken.",
-      "hash": "3476e35e02c5",
-      "sectionOrder": 5,
-      "order": 175
     },
     {
       "id": "learn_js_guide_127",
@@ -2101,6 +2080,314 @@
       "hash": "820d6881a04f",
       "sectionOrder": 26,
       "order": 3
+    },
+    {
+      "id": "learn_js_guide_118",
+      "section": "Browser Architecture & Advanced Web APIs",
+      "title": "Shadow DOM Slots and CSS Parts",
+      "summary": "Slots and CSS Parts are tools for building flexible Web Components. Slots allow you to place external HTML inside a component's template, while CSS Parts let you safely expose internal elements for external styling without breaking encapsulation.",
+      "bullets": [
+        "Enables powerful component composition and reusability.",
+        "Maintains strict style encapsulation while allowing controlled customization.",
+        "Separates the component's internal logic from its external content."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 5,
+      "code": "class MyCard extends HTMLElement {\n  constructor() {\n    super().attachShadow({mode: 'open'}).innerHTML = `\n      <div style='border: 1px solid black'>\n        <slot name='title'></slot>\n        <button part='action-btn'>Click Me</button>\n      </div>`;\n  }\n}\ncustomElements.define('my-card', MyCard);",
+      "codeLanguage": "javascript",
+      "proTip": "Use the ::slotted() pseudo-element inside your component to apply default styles to any content that gets placed in a slot.",
+      "syntax": "<slot name=\"content\"></slot> | element::part(inner-btn) { ... }",
+      "realWorldExample": "Creating a generic modal component where the user can inject their own header and body text via slots, while styling the 'Close' button via a CSS part.",
+      "commonMistake": "Trying to style slotted content using internal component CSS; slotted elements actually retain their styles from the outer document.",
+      "howItWorks": [
+        "1. A <slot> element acts as a placeholder inside a component's Shadow Root.",
+        "2. The browser 'projects' light DOM children into these slots based on their name attribute.",
+        "3. The ::part() pseudo-element allows global CSS to target specific internal elements marked with a part attribute."
+      ],
+      "hash": "a21c0684e006",
+      "sectionOrder": 26,
+      "order": 4
+    },
+    {
+      "id": "learn_js_guide_120",
+      "section": "Modern Syntax & System APIs",
+      "title": "File System Access API",
+      "summary": "The File System Access API allows web applications to read and write directly to files and folders on a user's local device. This enables web-based editors and productivity tools to function more like native desktop applications.",
+      "bullets": [
+        "Supports reading, writing, and saving changes to the local file system.",
+        "Requires a secure context (HTTPS) and user activation (like a click).",
+        "Provides a more performant way to handle large files than traditional uploads."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 6,
+      "code": "async function writeFile(content) {\n  const handle = await window.showSaveFilePicker();\n  const writable = await handle.createWritable();\n  await writable.write(content);\n  await writable.close();\n  console.log('File saved!');\n}",
+      "codeLanguage": "javascript",
+      "output": "File saved!",
+      "proTip": "Always use a try/catch block because the user might cancel the file picker, which throws an 'AbortError'.",
+      "syntax": "const handle = await window.showOpenFilePicker();",
+      "realWorldExample": "A web-based Markdown editor that allows users to open a .md file from their desktop, edit it, and save changes directly back to the same file.",
+      "commonMistake": "Forgetting that file handles are not automatically saved; you must store them in IndexedDB if you want to access the same file again after a refresh.",
+      "howItWorks": [
+        "1. The app calls a picker method which triggers a secure browser-native file selection dialog.",
+        "2. The user explicitly grants permission to the app to access the specific file or directory.",
+        "3. The app uses a FileSystemHandle to stream data to or from the local disk."
+      ],
+      "hash": "93a972860d19",
+      "sectionOrder": 27,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_039",
+      "section": "Real-Time Communication",
+      "title": "WebSockets API",
+      "summary": "WebSockets provide a persistent connection between a client and server, allowing for real-time, two-way data exchange. Unlike standard HTTP requests, WebSockets stay open, making them ideal for live chat applications, gaming, and financial tickers.",
+      "bullets": [
+        "Establishes a persistent full-duplex TCP connection",
+        "Uses event listeners like onopen, onmessage, and onerror",
+        "Reduces overhead by eliminating the need for constant HTTP headers",
+        "Heartbeat mechanisms (ping/pong) ensure the connection remains active"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const socket = new WebSocket('wss://echo.websocket.org');\n\nsocket.onopen = () => {\n  console.log('Connected');\n  socket.send('Hello Server!');\n};\n\nsocket.onmessage = (event) => {\n  console.log('Received:', event.data);\n  socket.close();\n};\n\nsocket.onclose = () => console.log('Disconnected');",
+      "codeLanguage": "javascript",
+      "output": "Connected\nReceived: Hello Server!\nDisconnected",
+      "proTip": "Always implement a heartbeat or 'ping' interval to detect 'ghost' connections where the socket appears open but the network path is actually broken.",
+      "hash": "3476e35e02c5",
+      "sectionOrder": 28,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_122",
+      "section": "Real-Time Communication",
+      "title": "Server-Sent Events (SSE)",
+      "summary": "Server-Sent Events (SSE) allow a server to push real-time updates to a web page over a single, long-lived HTTP connection. Unlike WebSockets, SSE is unidirectional, meaning data only flows from the server to the client. It is a lightweight and efficient choice for live feeds like news updates or stock prices.",
+      "bullets": [
+        "Uses standard HTTP protocol instead of custom protocols",
+        "Automatic reconnection logic is built-in by default",
+        "Unidirectional communication (Server to Client only)",
+        "Native support for event IDs to track message history"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const source = new EventSource('https://api.example.com/stream');\nsource.onmessage = function(event) {\n  const data = JSON.parse(event.data);\n  console.log('Update received:', data.message);\n};\nsource.onerror = function() {\n  console.log('Connection failed or closed');\n};",
+      "codeLanguage": "javascript",
+      "output": "Update received: New follower alert!",
+      "proTip": "Always call source.close() when the user navigates away or the component unmounts to save server resources.",
+      "syntax": "const source = new EventSource('url');\nsource.onmessage = (event) => { console.log(event.data); };",
+      "realWorldExample": "Displaying a live Twitter feed or a real-time notification bell on a dashboard without polling the server.",
+      "commonMistake": "Trying to send data from the client to the server using the EventSource object; SSE is strictly for receiving data.",
+      "howItWorks": [
+        "1. The browser creates an EventSource object pointing to a specific server URL.",
+        "2. The server keeps the HTTP connection open and sends data in a specific text/event-stream format.",
+        "3. The browser automatically handles reconnections if the connection is interrupted, ensuring a continuous stream."
+      ],
+      "hash": "ddcbe657e157",
+      "sectionOrder": 28,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_124",
+      "section": "Browser Data & Networking",
+      "title": "Web Storage API",
+      "summary": "The Web Storage API provides a way for browsers to store key-value pairs locally in a much more intuitive way than cookies. It consists of localStorage, which persists even after the browser is closed, and sessionStorage, which clears when the page session ends. It is ideal for saving user preferences and temporary application state.",
+      "bullets": [
+        "Synchronous API that blocks the main thread during execution",
+        "Storage limit is typically 5MB to 10MB per origin",
+        "Only strings can be stored; objects must be serialized to JSON",
+        "Data is scoped to the specific protocol and domain (Origin)"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 3,
+      "code": "localStorage.setItem('userTheme', 'dark');\nconst theme = localStorage.getItem('userTheme');\nconsole.log('Current theme:', theme);\nwindow.onstorage = (e) => {\n  console.log('Storage updated:', e.key, e.newValue);\n};",
+      "codeLanguage": "javascript",
+      "output": "Current theme: dark",
+      "proTip": "Use JSON.stringify() when saving objects and JSON.parse() when retrieving them to maintain data structures.",
+      "syntax": "localStorage.setItem('key', 'value');\nconst data = localStorage.getItem('key');",
+      "realWorldExample": "Storing a user's shopping cart items so they remain available if the user refreshes the page or returns later.",
+      "commonMistake": "Forgetting that all values are stored as strings; saving the number 10 will result in the string '10' when retrieved.",
+      "howItWorks": [
+        "1. Data is stored as simple strings in the browser's internal database associated with the website's origin.",
+        "2. The setItem and getItem methods are used to save and retrieve data synchronously.",
+        "3. A 'storage' event is fired across all tabs of the same site whenever localStorage is updated."
+      ],
+      "hash": "170a46923f3c",
+      "sectionOrder": 29,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_126",
+      "section": "Browser Data & Networking",
+      "title": "Fetch API: Request and Response Objects",
+      "summary": "The Fetch API uses dedicated Request and Response objects to handle network interactions. By manually constructing these objects, developers gain fine-grained control over headers, request methods, and body content. This approach makes network logic more modular and reusable across an application.",
+      "bullets": [
+        "Request objects can be cloned to be used in multiple fetch calls",
+        "The Headers interface allows for easy manipulation of HTTP headers",
+        "Response objects include metadata like status, statusText, and ok",
+        "Body streams can only be read once unless the clone() method is used"
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "const myHeaders = new Headers();\nmyHeaders.append('Authorization', 'Bearer token123');\nconst myReq = new Request('https://api.example.com/user', {\n  method: 'GET',\n  headers: myHeaders\n});\nfetch(myReq).then(response => {\n  console.log('Success:', response.ok);\n  return response.json();\n}).then(data => console.log(data));",
+      "codeLanguage": "javascript",
+      "output": "Success: true",
+      "proTip": "Use the 'signal' property in the Request constructor to allow requests to be cancelled via AbortController.",
+      "syntax": "const req = new Request(url, options);\nfetch(req).then(res => res.json());",
+      "realWorldExample": "Creating a centralized API utility where a base Request object is modified with auth tokens before every call.",
+      "commonMistake": "Trying to read the response body twice (e.g., calling .json() then .text()) which throws an error because the stream is exhausted.",
+      "howItWorks": [
+        "1. A Request object is initialized with a URL and a configuration object containing methods and headers.",
+        "2. The fetch() function processes the Request and returns a Promise resolving to a Response object.",
+        "3. The Response object provides methods like .json() or .blob() to consume the data stream exactly once."
+      ],
+      "hash": "154184e656c4",
+      "sectionOrder": 29,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_128",
+      "section": "Browser Data & Networking",
+      "title": "FormData and Multipart Data",
+      "summary": "FormData is a specialized object used to capture HTML form fields and their values into a format easily sent via Fetch or XHR. It is the standard way to handle file uploads and complex forms because it automatically formats data as 'multipart/form-data'. This removes the need to manually set complex boundary headers.",
+      "bullets": [
+        "Simplifies sending files and binary data to a server",
+        "Automatically handles the 'multipart/form-data' encoding",
+        "Can be iterated using for...of loops to inspect data",
+        "Values are always converted to strings unless they are Blobs/Files"
+      ],
+      "difficulty": "Beginner",
+      "readMinutes": 4,
+      "code": "const formData = new FormData();\nformData.append('username', 'dev_user');\nformData.append('profile_pic', fileInput.files[0]);\nfetch('/api/upload', {\n  method: 'POST',\n  body: formData\n}).then(res => console.log('Upload status:', res.status));",
+      "codeLanguage": "javascript",
+      "output": "Upload status: 200",
+      "proTip": "Use formData.set() instead of append() if you want to ensure a key only has one value, as it replaces existing entries.",
+      "syntax": "const fd = new FormData(formElement);\nfd.append('extra', 'value');",
+      "realWorldExample": "Building a profile settings page where a user uploads a new avatar image along with their updated bio text.",
+      "commonMistake": "Manually setting the 'Content-Type' header to 'multipart/form-data'; this breaks the request because the browser needs to append a unique boundary string.",
+      "howItWorks": [
+        "1. A FormData instance is created, either empty or by passing an existing HTML form element.",
+        "2. Developers use .append() to add key-value pairs, including File or Blob objects for uploads.",
+        "3. When passed to fetch(), the browser automatically generates the correct multipart boundary and Content-Type."
+      ],
+      "hash": "4dba1806e11f",
+      "sectionOrder": 29,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_130",
+      "section": "Advanced Event Architecture",
+      "title": "Event Delegation Pattern",
+      "summary": "Event delegation is a performance-driven technique where a single event listener is attached to a parent element to manage events for all its current and future children. Instead of adding listeners to every individual item, it uses 'event bubbling' to catch events as they travel up the DOM tree.",
+      "bullets": [
+        "Significantly reduces memory consumption by using fewer event listeners.",
+        "Automatically handles dynamically added elements without needing to re-bind listeners.",
+        "Simplifies code maintenance by centralizing event logic in one place."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const list = document.querySelector('#user-list');\nlist.addEventListener('click', (event) => {\n  if (event.target.tagName === 'LI') {\n    console.log('Selected user:', event.target.textContent);\n  }\n});",
+      "codeLanguage": "javascript",
+      "output": "Selected user: John Doe",
+      "proTip": "Use delegation for any list or grid with more than 10 items to keep your application's memory footprint low.",
+      "syntax": "parentElement.addEventListener('click', (event) => { if (event.target.matches('.child-selector')) { ... } });",
+      "realWorldExample": "Managing click events on a dynamic navigation menu or a long list of search results where items are added via AJAX.",
+      "commonMistake": "Forgetting that event.target might be a nested element inside the child you want; use event.target.closest() to ensure you find the right element.",
+      "howItWorks": [
+        "Attach a single event listener to a common container or parent element.",
+        "When a child is clicked, the event 'bubbles' up to the parent.",
+        "The parent listener checks 'event.target' to see which specific child triggered the event.",
+        "Logic is executed only if the target matches the desired criteria (like a specific class or tag)."
+      ],
+      "hash": "bed95e7d22cf",
+      "sectionOrder": 30,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_132",
+      "section": "Advanced Event Architecture",
+      "title": "Custom Events and Event Dispatching",
+      "summary": "Custom Events allow developers to define and trigger their own unique event types beyond standard browser events like 'click' or 'submit'. This enables decoupled communication between different parts of an application, allowing components to 'talk' to each other without being directly linked.",
+      "bullets": [
+        "Facilitates clean communication between independent UI components.",
+        "Allows passing complex data objects through the 'detail' property.",
+        "Follows the standard DOM event lifecycle, including bubbling and cancellation."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "const loginBtn = document.querySelector('#login');\nloginBtn.addEventListener('userLogin', (e) => {\n  console.log('Welcome, ' + e.detail.username);\n});\n\nconst event = new CustomEvent('userLogin', { detail: { username: 'Alice' } });\nloginBtn.dispatchEvent(event);",
+      "codeLanguage": "javascript",
+      "output": "Welcome, Alice",
+      "proTip": "Set 'bubbles: true' in the CustomEvent options if you want the event to be catchable by parent containers.",
+      "syntax": "const myEvent = new CustomEvent('myType', { detail: { key: 'value' } });\nelement.dispatchEvent(myEvent);",
+      "realWorldExample": "A 'cartUpdated' event that triggers a refresh in both the header icon and the checkout sidebar simultaneously.",
+      "commonMistake": "Trying to pass data directly in the event object instead of nesting it inside the required 'detail' property.",
+      "howItWorks": [
+        "Initialize a new event using the 'CustomEvent' constructor with a unique name.",
+        "Optionally pass data to the event using the 'detail' property in the configuration object.",
+        "Trigger the event on a specific DOM element using the 'dispatchEvent' method.",
+        "Listen for the custom event elsewhere in your code using the standard 'addEventListener' method."
+      ],
+      "hash": "6fba7364bbdd",
+      "sectionOrder": 30,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_134",
+      "section": "Graphics and Media",
+      "title": "Canvas API: 2D Context and Drawing",
+      "summary": "The Canvas API provides a powerful way to draw 2D graphics, shapes, and images directly in the browser using JavaScript. It works by manipulating a grid of pixels within an HTML <canvas> element, making it ideal for games, data visualizations, and photo editing.",
+      "bullets": [
+        "High-performance rendering suitable for real-time animations and games.",
+        "Provides full control over every pixel on the drawing surface.",
+        "Supports complex operations like gradients, shadows, and image transformations."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "const canvas = document.createElement('canvas');\nconst ctx = canvas.getContext('2d');\nctx.fillStyle = 'blue';\nctx.beginPath();\nctx.arc(50, 50, 40, 0, Math.PI * 2);\nctx.fill();\nconsole.log('Circle rendered');",
+      "codeLanguage": "javascript",
+      "output": "Circle rendered",
+      "proTip": "Always use requestAnimationFrame() for animations to ensure smooth movement and better battery life.",
+      "syntax": "const ctx = canvas.getContext('2d');\nctx.fillStyle = 'red';\nctx.fillRect(x, y, width, height);",
+      "realWorldExample": "Creating a signature pad for a web form or building a real-time weather chart with custom styling.",
+      "commonMistake": "Scaling a canvas using CSS instead of setting its 'width' and 'height' attributes, which results in blurry or distorted graphics.",
+      "howItWorks": [
+        "Access the <canvas> element from the DOM and obtain its '2d' rendering context.",
+        "Set drawing styles like 'fillStyle' for colors or 'lineWidth' for borders.",
+        "Use path methods like 'beginPath' and 'moveTo' to define complex shapes.",
+        "Execute drawing commands like 'fillRect' or 'stroke' to render the shapes onto the screen."
+      ],
+      "hash": "6a9cdbe9c7c2",
+      "sectionOrder": 31,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_136",
+      "section": "Graphics and Media",
+      "title": "Web Audio API: Nodes and Oscillators",
+      "summary": "The Web Audio API is a sophisticated system for controlling audio on the web, allowing for the creation and manipulation of sound in real-time. It operates on an 'audio graph' concept where various nodes (sources, effects, destinations) are connected together to process sound.",
+      "bullets": [
+        "Enables low-latency audio processing required for interactive applications.",
+        "Modular architecture allows for complex sound synthesis and filtering.",
+        "Can analyze audio data in real-time to create visualizers."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 6,
+      "code": "const ctx = new (window.AudioContext || window.webkitAudioContext)();\nconst osc = ctx.createOscillator();\nconst gain = ctx.createGain();\nosc.type = 'square';\nosc.frequency.value = 440;\ngain.gain.value = 0.1;\nosc.connect(gain);\ngain.connect(ctx.destination);\nosc.start();\nosc.stop(ctx.currentTime + 1);\nconsole.log('Audio playing...');",
+      "codeLanguage": "javascript",
+      "output": "Audio playing...",
+      "proTip": "Always use a GainNode as your final connection point before the destination to act as a master volume control.",
+      "syntax": "const audioCtx = new AudioContext();\nconst oscillator = audioCtx.createOscillator();\noscillator.connect(audioCtx.destination);",
+      "realWorldExample": "Building a browser-based musical instrument, adding sound effects to a game, or creating a white noise generator.",
+      "commonMistake": "Attempting to start audio before a user interacts with the page; browsers block auto-playing audio to prevent annoyance.",
+      "howItWorks": [
+        "Create an 'AudioContext' which acts as the container for all audio operations.",
+        "Generate a source node, such as an 'OscillatorNode' for synthesized tones.",
+        "Connect the source node to effect nodes (like Gain for volume) or directly to the 'destination' (speakers).",
+        "Start the source node to begin audio playback and stop it when finished."
+      ],
+      "hash": "697b9476ec22",
+      "sectionOrder": 31,
+      "order": 2
     },
     {
       "id": "learn_js_guide_021",
