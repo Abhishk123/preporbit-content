@@ -2,7 +2,7 @@
   "id": "learn_js_guide",
   "title": "JavaScript Complete Guide",
   "version": "2.0.0",
-  "updatedAt": "2026-12-21T09:52:22.768Z",
+  "updatedAt": "2026-12-28T10:32:58.365Z",
   "lessons": [
     {
       "id": "js_lesson_001",
@@ -1995,6 +1995,33 @@
       "order": 2
     },
     {
+      "id": "learn_js_guide_128",
+      "section": "Memory & Performance Optimization",
+      "title": "Resource Hints and Module Loading",
+      "summary": "Resource hints are instructions given to the browser to prioritize the fetching of specific files. By telling the browser what it will need in the future, you can significantly reduce loading times and improve the user experience.",
+      "bullets": [
+        "modulepreload specifically optimizes the loading and parsing of JavaScript modules.",
+        "dns-prefetch resolves domain names in the background to save time on future API calls.",
+        "prefetch downloads resources that might be needed for the next page navigation."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "<link rel=\"dns-prefetch\" href=\"https://api.example.com\">\n<link rel=\"modulepreload\" href=\"/js/main.mjs\">\n<link rel=\"prefetch\" href=\"/images/next-page-hero.jpg\">",
+      "codeLanguage": "html",
+      "proTip": "Use modulepreload for your main application logic to ensure the browser starts parsing the JavaScript as soon as it arrives.",
+      "syntax": "<link rel=\"modulepreload\" href=\"script.js\">",
+      "realWorldExample": "Preloading a heavy data-visualization module while a user is still filling out a filter form so the chart appears instantly when they click submit.",
+      "commonMistake": "Using prefetch for every single asset, which can clog the network and actually slow down the initial page load.",
+      "howItWorks": [
+        "The browser identifies link tags with specific rel attributes in the HTML head.",
+        "It initiates early connections or downloads for these resources before they are explicitly requested by the code.",
+        "The resources are stored in the local cache, making them instantly available when the script or page needs them."
+      ],
+      "hash": "de20eda763f8",
+      "sectionOrder": 25,
+      "order": 3
+    },
+    {
       "id": "learn_js_guide_123",
       "section": "Browser Architecture & Advanced Web APIs",
       "title": "Event Propagation: Bubbling and Capturing",
@@ -2388,6 +2415,290 @@
       "hash": "697b9476ec22",
       "sectionOrder": 31,
       "order": 2
+    },
+    {
+      "id": "learn_js_guide_130",
+      "section": "Security and Optimization",
+      "title": "Content Security Policy (CSP) for JS",
+      "summary": "Content Security Policy is a security layer that helps prevent Cross-Site Scripting (XSS) and data injection attacks. It allows site administrators to declare which dynamic resources are allowed to load and execute.",
+      "bullets": [
+        "script-src defines which domains can provide executable scripts.",
+        "Nonces (number used once) allow specific inline scripts to run while blocking others.",
+        "Hashes can be used to verify that the content of a script hasn't been tampered with."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "<meta http-equiv=\"Content-Security-Policy\" \ncontent=\"default-src 'self'; script-src 'self' https://trusted.cdn.com;\">\n<script src=\"https://trusted.cdn.com/library.js\"></script>",
+      "codeLanguage": "html",
+      "proTip": "Use the Content-Security-Policy-Report-Only header first to find policy violations without breaking your site for users.",
+      "syntax": "Content-Security-Policy: script-src 'self' https://apis.google.com;",
+      "realWorldExample": "A bank website using CSP to ensure that only scripts from their own domain can run, preventing a hacker's injected script from stealing login cookies.",
+      "commonMistake": "Using 'unsafe-inline' in a production CSP, which effectively disables the protection against most XSS attacks.",
+      "howItWorks": [
+        "The server sends a CSP header or the HTML includes a meta tag defining the policy.",
+        "The browser parses the policy and creates a list of trusted sources for scripts and styles.",
+        "If a script tries to run from an untrusted source or an inline block without a valid nonce, the browser blocks it."
+      ],
+      "hash": "47f81578b1a4",
+      "sectionOrder": 32,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_132",
+      "section": "Security and Optimization",
+      "title": "Tree Shaking and Module Optimization",
+      "summary": "Tree shaking is a form of dead-code elimination used to optimize JavaScript bundles. It removes unused code from the final file, ensuring that users only download the logic that is actually executed.",
+      "bullets": [
+        "It relies on the static structure of ES6 modules (import/export).",
+        "It significantly reduces the payload size for mobile users and slow networks.",
+        "Side-effect-free code is the easiest for bundlers to 'shake' away."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "// utils.js\nexport const used = () => 'I am used';\nexport const unused = () => 'I am ignored';\n\n// main.js\nimport { used } from './utils.js';\nconsole.log(used());",
+      "codeLanguage": "javascript",
+      "output": "I am used",
+      "proTip": "Set 'sideEffects': false in your package.json to tell bundlers that your files don't do anything special just by being imported.",
+      "syntax": "import { specificFunction } from './large-library.js';",
+      "realWorldExample": "Importing only the 'map' function from a utility library like Lodash-es instead of the entire 500KB library.",
+      "commonMistake": "Using CommonJS 'require()' syntax, which is dynamic and prevents the bundler from safely performing tree shaking.",
+      "howItWorks": [
+        "The bundler analyzes the static 'import' and 'export' statements in your code.",
+        "It builds a dependency graph to see which functions and variables are actually referenced.",
+        "Any code that is not reachable or marked as having no side effects is excluded from the final bundle."
+      ],
+      "hash": "0b9c78069be2",
+      "sectionOrder": 32,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_134",
+      "section": "Testing and Quality",
+      "title": "Unit Testing: Mocks, Spies, and Assertions",
+      "summary": "Unit testing is the practice of testing small, isolated pieces of code to ensure they behave as expected. By using assertions to check values and mocks to simulate complex dependencies, developers can catch bugs early and document how their code should work.",
+      "bullets": [
+        "Assertions are the core 'checks' that determine if a test passes or fails.",
+        "Spies record information about how a function was called, such as arguments and frequency.",
+        "Mocks provide fake implementations of complex objects to keep tests fast and predictable."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "const calculateTotal = (price, tax) => price + tax; const result = calculateTotal(10, 2); if (result === 12) { console.log('Test Passed'); } else { console.log('Test Failed'); }",
+      "codeLanguage": "javascript",
+      "output": "Test Passed",
+      "proTip": "Keep your unit tests 'pure' by ensuring they don't rely on external factors like network connectivity or specific file system states.",
+      "syntax": "expect(actualValue).toBe(expectedValue);",
+      "realWorldExample": "Mocking a payment gateway API during a checkout test so you can verify your code handles a 'Success' response without actually charging a real credit card.",
+      "commonMistake": "Testing implementation details (how the code works) instead of behavior (what the code does), which makes tests break easily when you refactor.",
+      "howItWorks": [
+        "1. Define a specific input and the expected output for a single function.",
+        "2. Use a spy to track if internal functions were called or a mock to replace external services like databases.",
+        "3. Execute the test and use an assertion to compare the actual result against the expected outcome."
+      ],
+      "hash": "a4003f317958",
+      "sectionOrder": 33,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_136",
+      "section": "Modern Date & Time Management",
+      "title": "The Temporal API",
+      "summary": "The Temporal API is a modern, robust replacement for the legacy Date object in JavaScript. it provides immutable objects and specialized types that make date math, time zones, and calendar logic much easier and less error-prone.",
+      "bullets": [
+        "Temporal objects are immutable, meaning they cannot be changed after they are created.",
+        "It separates dates from times, preventing common bugs where time zones shift your date by one day.",
+        "It provides a dedicated Duration type for representing spans of time like '2 hours and 30 minutes'."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "const today = Temporal.Now.plainDateISO(); const nextWeek = today.add({ days: 7 }); console.log('Today:', today.toString()); console.log('Next Week:', nextWeek.toString());",
+      "codeLanguage": "javascript",
+      "output": "Today: 2023-10-27\nNext Week: 2023-11-03",
+      "proTip": "Use PlainDate whenever you are dealing with birthdays or calendar events that don't depend on a specific time of day or time zone.",
+      "syntax": "Temporal.Now.plainDateISO().add({ days: 5 });",
+      "realWorldExample": "Calculating a user's subscription expiration date exactly 30 days from today without worrying about whether the current month has 28, 30, or 31 days.",
+      "commonMistake": "Trying to use old Date methods like .getFullYear() on Temporal objects; Temporal uses a completely different and more descriptive method naming system.",
+      "howItWorks": [
+        "1. Access the current time or date using the Temporal.Now object.",
+        "2. Create specific types like PlainDate for dates without times or ZonedDateTime for specific locations.",
+        "3. Use built-in methods like .add() or .subtract() to perform calculations that automatically handle month lengths and leap years."
+      ],
+      "hash": "216ed2c9465b",
+      "sectionOrder": 34,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_138",
+      "section": "Advanced Module & Resource Management",
+      "title": "Import Maps",
+      "summary": "Import Maps allow developers to control how the browser resolves JavaScript module imports. By mapping 'bare specifiers' (like library names) to specific URLs, you can write clean code that works directly in the browser without needing a complex build tool.",
+      "bullets": [
+        "Enables 'bare imports' like import { x } from 'my-lib' directly in the browser.",
+        "Centralizes dependency versions in the HTML, making it easier to update libraries across multiple files.",
+        "Reduces the reliance on bundlers like Webpack or Vite for smaller, modern web projects."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 3,
+      "code": "// In HTML: <script type=\"importmap\"> { \"imports\": { \"logger\": \"data:text/javascript,export const log = (m) => console.log(m);\" } } </script> // In JS: import { log } from 'logger'; log('Import Map working!');",
+      "codeLanguage": "javascript",
+      "output": "Import Map working!",
+      "proTip": "Use import maps to create 'scopes' that allow different parts of your application to use different versions of the same library.",
+      "syntax": "<script type=\"importmap\"> { \"imports\": { \"app\": \"./js/main.js\" } } </script>",
+      "realWorldExample": "Mapping the string 'react' to a specific version on a CDN like Unpkg, allowing you to use standard React import syntax in a simple HTML file.",
+      "commonMistake": "Placing the import map script after other module scripts; the browser must see the map before it attempts to load any modules that use it.",
+      "howItWorks": [
+        "1. Define a JSON object inside a script tag with the type 'importmap' in your HTML file.",
+        "2. Map a short name (key) to a full URL or file path (value).",
+        "3. Use that short name in your JavaScript import statements as if it were a local module."
+      ],
+      "hash": "a94fc7e62793",
+      "sectionOrder": 35,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_140",
+      "section": "Advanced Module & Resource Management",
+      "title": "Web Locks API",
+      "summary": "The Web Locks API provides a way for scripts running in different tabs, windows, or workers to coordinate access to shared resources. It ensures that only one process can perform a specific task at a time, preventing data corruption and race conditions.",
+      "bullets": [
+        "Prevents multiple tabs from trying to write to the same IndexedDB record simultaneously.",
+        "Locks are origin-scoped, meaning they are shared across all tabs of the same website.",
+        "Supports both 'exclusive' locks (one user) and 'shared' locks (multiple readers, no writers)."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 6,
+      "code": "console.log('Requesting lock...'); navigator.locks.request('db_sync', async (lock) => { console.log('Lock acquired! Syncing data...'); await new Promise(resolve => setTimeout(resolve, 500)); console.log('Sync complete. Lock released.'); });",
+      "codeLanguage": "javascript",
+      "output": "Requesting lock...\nLock acquired! Syncing data...\nSync complete. Lock released.",
+      "proTip": "Use the 'ifAvailable' option to try and get a lock immediately; if it's busy, you can skip the task or try again later instead of waiting.",
+      "syntax": "navigator.locks.request('my_resource', async (lock) => { /* critical code */ });",
+      "realWorldExample": "Ensuring that if a user has five tabs of your email app open, only one tab is responsible for downloading new messages to avoid duplicate notifications.",
+      "commonMistake": "Creating a 'deadlock' by requesting a second lock inside a first lock without careful planning, causing the script to hang forever.",
+      "howItWorks": [
+        "1. Request a lock by providing a unique name to the navigator.locks.request() method.",
+        "2. Provide a callback function that contains the code requiring exclusive access.",
+        "3. The browser grants the lock when available and automatically releases it when your callback function finishes executing."
+      ],
+      "hash": "e9a219f4ce01",
+      "sectionOrder": 35,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_142",
+      "section": "JavaScript Engine Internals",
+      "title": "V8 Pipeline: Ignition & TurboFan",
+      "summary": "The V8 engine, which powers Chrome and Node.js, uses a sophisticated pipeline to execute JavaScript efficiently. It combines an interpreter for fast startup with a compiler that optimizes frequently used code during execution.",
+      "bullets": [
+        "Ignition provides fast startup by avoiding full compilation initially.",
+        "TurboFan uses Just-In-Time (JIT) compilation for peak performance.",
+        "The engine uses profiling data to decide which code paths to optimize.",
+        "Bytecode is a middle-ground between source code and machine code."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "function add(a, b) { return a + b; }\nfor (let i = 0; i < 10000; i++) {\n  add(i, i); // This function becomes 'hot' and gets optimized by TurboFan\n}",
+      "codeLanguage": "javascript",
+      "proTip": "Keep your functions small and focused to help the V8 engine analyze and optimize them more effectively.",
+      "syntax": "function hotFunction() { /* Optimized by TurboFan */ }",
+      "realWorldExample": "Node.js servers rely on the V8 pipeline to handle thousands of requests per second by optimizing the most frequent execution paths.",
+      "commonMistake": "Assuming JavaScript is a purely interpreted language; it is actually compiled JIT, which is why performance can change during runtime.",
+      "howItWorks": [
+        "The Parser converts source code into an Abstract Syntax Tree (AST) to understand the program structure.",
+        "The Ignition interpreter generates bytecode from the AST, allowing the code to start running almost immediately.",
+        "The TurboFan compiler identifies 'hot' functions that run often and recompiles them into highly optimized machine code.",
+        "If the optimized code encounters unexpected data types, it performs a 'deoptimization' and falls back to the interpreter."
+      ],
+      "hash": "ff37b1a02449",
+      "sectionOrder": 36,
+      "order": 1
+    },
+    {
+      "id": "learn_js_guide_144",
+      "section": "JavaScript Engine Internals",
+      "title": "Hidden Classes and Inline Caching",
+      "summary": "JavaScript objects are dynamic, but engines optimize them by creating internal 'Hidden Classes' (or Shapes). This allows the engine to treat dynamic objects like fixed structures for faster property access.",
+      "bullets": [
+        "Hidden classes map property names to specific memory locations.",
+        "Inline Caching speeds up repeated property access in loops.",
+        "Objects with the same properties in the same order share the same hidden class.",
+        "Changing property order creates different hidden classes, hurting performance."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 4,
+      "code": "function Point(x, y) {\n  this.x = x;\n  this.y = y;\n}\nconst p1 = new Point(1, 2);\nconst p2 = new Point(3, 4); // p1 and p2 share the same hidden class",
+      "codeLanguage": "javascript",
+      "proTip": "Always initialize all properties in the constructor to maintain a consistent object shape and maximize performance.",
+      "syntax": "const obj = { x: 1 }; // Hidden Class A\nobj.y = 2; // Transition to Hidden Class B",
+      "realWorldExample": "High-performance libraries like Three.js initialize all object properties in constructors to ensure stable hidden classes for 3D calculations.",
+      "commonMistake": "Initializing object properties in different orders, which forces the engine to create multiple redundant hidden classes.",
+      "howItWorks": [
+        "When an object is created, V8 assigns it a hidden class to track the memory offset of its properties.",
+        "Adding a new property triggers a transition to a new hidden class, creating a chain of shapes.",
+        "Inline Caching (IC) stores the result of property lookups directly in the calling code for future use.",
+        "If multiple objects share the same hidden class, the engine can skip expensive hash-table lookups entirely."
+      ],
+      "hash": "3be874cb990c",
+      "sectionOrder": 36,
+      "order": 2
+    },
+    {
+      "id": "learn_js_guide_146",
+      "section": "JavaScript Engine Internals",
+      "title": "Deoptimization and Type Cranking",
+      "summary": "Deoptimization occurs when the engine's optimistic assumptions about your code's data types are proven wrong. The engine must discard optimized machine code and revert to slower bytecode execution.",
+      "bullets": [
+        "Deoptimization is a performance penalty that happens at runtime.",
+        "Polymorphic code (handling many types) is harder to optimize than monomorphic code.",
+        "Type cranking refers to the engine constantly trying to re-optimize unstable code.",
+        "Consistent types allow the compiler to generate the most efficient machine code."
+      ],
+      "difficulty": "Intermediate",
+      "readMinutes": 5,
+      "code": "function multiply(a, b) { return a * b; }\nfor(let i=0; i<100; i++) multiply(i, 2); // Optimized for integers\nmultiply(5, '2'); // Deoptimization: the engine expected two numbers",
+      "codeLanguage": "javascript",
+      "proTip": "Use TypeScript to enforce type consistency, which naturally helps the JavaScript engine stay in an optimized state.",
+      "syntax": "function add(a, b) { return a + b; }\nadd(1, 2); // Optimized for numbers\nadd('1', '2'); // Triggers deoptimization",
+      "realWorldExample": "In a financial app, passing a string '100' instead of the number 100 to a calculation loop can cause a significant performance drop due to deoptimization.",
+      "commonMistake": "Writing 'polymorphic' functions that accept many different types of arguments in performance-critical sections of code.",
+      "howItWorks": [
+        "TurboFan optimizes code based on 'speculation' (e.g., assuming a variable is always an integer).",
+        "The engine inserts 'guards' to check if the incoming data matches the expected type.",
+        "If a guard fails (e.g., receiving a string instead of an integer), a 'bailout' occurs.",
+        "The engine reverts to the Ignition interpreter and may re-optimize later with broader assumptions."
+      ],
+      "hash": "c19fe69f9e98",
+      "sectionOrder": 36,
+      "order": 3
+    },
+    {
+      "id": "learn_js_guide_148",
+      "section": "Hardware & Specialized Web APIs",
+      "title": "Web Bluetooth API",
+      "summary": "The Web Bluetooth API allows web applications to communicate with Bluetooth Low Energy (BLE) devices directly from the browser. This bridges the gap between web software and physical hardware like sensors and smart devices.",
+      "bullets": [
+        "Requires a secure context (HTTPS) to function.",
+        "Must be triggered by a user gesture like a button click.",
+        "Uses GATT services and characteristics to organize device data.",
+        "Currently supported primarily in Chromium-based browsers (Chrome, Edge)."
+      ],
+      "difficulty": "Advanced",
+      "readMinutes": 6,
+      "code": "async function getBattery() {\n  const device = await navigator.bluetooth.requestDevice({ filters: [{ services: ['battery_service'] }] });\n  const server = await device.gatt.connect();\n  const service = await server.getPrimaryService('battery_service');\n  const char = await service.getCharacteristic('battery_level');\n  const value = await char.readValue();\n  console.log('Battery is ' + value.getUint8(0) + '%');\n}",
+      "codeLanguage": "javascript",
+      "output": "Battery is 85%",
+      "proTip": "Always check if 'navigator.bluetooth' is defined before running your code to provide a fallback for unsupported browsers.",
+      "syntax": "navigator.bluetooth.requestDevice({ filters: [{ services: ['battery_service'] }] })",
+      "realWorldExample": "A web-based fitness dashboard that connects to a Bluetooth heart rate monitor to display live pulse data without installing an app.",
+      "commonMistake": "Trying to call the Bluetooth API on page load; it will fail because it requires an explicit user gesture (like a click).",
+      "howItWorks": [
+        "The browser requests a device using a filter for specific GATT (Generic Attribute Profile) services.",
+        "The user must manually select the device from a browser-provided security dialog.",
+        "The application establishes a connection to the device's GATT server to access its data.",
+        "The app reads from or writes to 'characteristics' to exchange data with the hardware."
+      ],
+      "hash": "ac79c04035f2",
+      "sectionOrder": 37,
+      "order": 1
     },
     {
       "id": "learn_js_guide_021",

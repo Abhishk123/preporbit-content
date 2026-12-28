@@ -566,6 +566,79 @@
           "hint": "Core concepts of testing logic in isolation, stubbing dependencies, and verifying function calls."
         }
       ]
+    },
+    {
+      "section": "Modern Date & Time Management",
+      "topics": [
+        {
+          "title": "The Temporal API",
+          "hint": "Replacing the Date object with Temporal.Now, ZonedDateTime, PlainDate, and Duration for robust time math."
+        }
+      ]
+    },
+    {
+      "section": "Advanced Module & Resource Management",
+      "topics": [
+        {
+          "title": "Import Maps",
+          "hint": "Mapping bare specifiers to URLs and controlling module resolution without build tools."
+        },
+        {
+          "title": "Web Locks API",
+          "hint": "Managing mutual exclusion for resources across multiple tabs, windows, or workers."
+        }
+      ]
+    },
+    {
+      "section": "JavaScript Engine Internals",
+      "topics": [
+        {
+          "title": "V8 Pipeline: Ignition & TurboFan",
+          "hint": "Understanding Just-In-Time (JIT) compilation, bytecode generation, and optimization phases."
+        },
+        {
+          "title": "Hidden Classes and Inline Caching",
+          "hint": "How engines optimize object property access and why consistent object shapes matter for performance."
+        },
+        {
+          "title": "Deoptimization and Type Cranking",
+          "hint": "Identifying code patterns that trigger bailouts from the optimizing compiler back to the interpreter."
+        }
+      ]
+    },
+    {
+      "section": "Hardware & Specialized Web APIs",
+      "topics": [
+        {
+          "title": "Web Bluetooth API",
+          "hint": "Connecting to and interacting with Low Energy (BLE) devices using GATT services and characteristics."
+        },
+        {
+          "title": "Web HID and Web Serial",
+          "hint": "Communicating with specialized peripherals like gamepads, sensors, and microcontrollers directly from JS."
+        },
+        {
+          "title": "Payment Request API",
+          "hint": "Implementing standardized, browser-native checkout flows and handling payment methods."
+        }
+      ]
+    },
+    {
+      "section": "Advanced Functional & Security Patterns",
+      "topics": [
+        {
+          "title": "Algebraic Data Types (ADTs) in JS",
+          "hint": "Implementing Result and Option patterns to handle nulls and errors without exceptions."
+        },
+        {
+          "title": "Trusted Types API",
+          "hint": "Enforcing security policies to prevent DOM-based Cross-Site Scripting (XSS) by restricting string sinks."
+        },
+        {
+          "title": "JavaScript-Wasm Interop",
+          "hint": "Loading WebAssembly modules, sharing memory buffers, and calling exported functions from JavaScript."
+        }
+      ]
     }
   ]
 }
